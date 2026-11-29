@@ -1,10 +1,15 @@
 # ContuSeguro · rediseño de la página de inicio
 
+**Vista previa en línea:** https://sebastianisazaj.github.io/contuseguro/
+
+Es una demostración del rediseño, no el sitio publicado (que sigue en contuseguro.com). Los botones de WhatsApp de la vista previa escriben al número real.
+
 ## Qué hay en esta carpeta
 
 | Archivo | Para qué sirve |
 | --- | --- |
 | `vista-previa.html` | Ábrelo con doble clic para ver el resultado. No se sube al sitio. |
+| `index.html` | La misma vista previa; es la que muestra el enlace de arriba. |
 | `wordpress/1-encabezado.html` | Barra superior nueva (va en la parte de plantilla "Cabecera / Header"). |
 | `wordpress/2-inicio.html` | Contenido de la página de inicio (va en su bloque "HTML personalizado"). |
 | `wordpress/3-pie-de-pagina.html` | Pie nuevo (va en la parte de plantilla "Pie de página / Footer"). |

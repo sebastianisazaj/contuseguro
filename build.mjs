@@ -73,7 +73,9 @@ const preview = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ContuSeguro | Seguros para ti y tu familia</title>
-<!-- VISTA PREVIA LOCAL. Este archivo no se pega en WordPress: usa los de la carpeta "wordpress". -->
+<!-- VISTA PREVIA. Este archivo no se pega en WordPress: usa los de la carpeta "wordpress". -->
+<!-- Es una demostración: se pide a los buscadores que no la indexen, para no competir con el sitio real. -->
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
@@ -108,4 +110,6 @@ document.addEventListener('click', function (e) {
 </html>
 `;
 writeFileSync(join(here, 'vista-previa.html'), preview);
-console.log(`vista-previa.html  ${(Buffer.byteLength(preview) / 1024).toFixed(1)} KB`);
+// La misma vista previa como portada del enlace público (GitHub Pages sirve index.html).
+writeFileSync(join(here, 'index.html'), preview);
+console.log(`vista-previa.html e index.html  ${(Buffer.byteLength(preview) / 1024).toFixed(1)} KB`);
