@@ -1,0 +1,450 @@
+<div class="cs cs-home alignfull" id="cs-home">
+{{sprite}}
+
+  <!-- ================= Hero ================= -->
+  <section class="cs-hero" aria-labelledby="cs-hero-title">
+    <div class="cs-wrap cs-hero__grid">
+
+      <div class="cs-hero__copy">
+        <p class="cs-eyebrow cs-glass cs-enter" style="--i:0">{{i:shield-check}}Seguros simples para decisiones importantes</p>
+        <h1 id="cs-hero-title">
+          <span class="cs-h1-line"><span style="--i:1">Encuentra el seguro</span></span>
+          <span class="cs-h1-line"><span style="--i:2">ideal <span class="cs-hl" id="cs-hl">para ti</span></span></span>
+        </h1>
+        <p class="cs-lead cs-enter" style="--i:4">Protege lo que más te importa con la tranquilidad de estar siempre cubierto.</p>
+
+        <div class="cs-quick cs-glass cs-enter" style="--i:5">
+          <p class="cs-quick__label" id="cs-quick-label">¿Qué quieres proteger?</p>
+          <div class="cs-chips" role="group" aria-labelledby="cs-quick-label">
+            <button type="button" class="cs-chip" data-cs-pick="carro" aria-pressed="false">{{i:car}}<span>Carro</span></button>
+            <button type="button" class="cs-chip" data-cs-pick="moto" aria-pressed="false">{{i:motorbike}}<span>Moto</span></button>
+            <button type="button" class="cs-chip" data-cs-pick="hogar" aria-pressed="false">{{i:home}}<span>Hogar</span></button>
+            <button type="button" class="cs-chip" data-cs-pick="salud" aria-pressed="false">{{i:heartbeat}}<span>Salud</span></button>
+            <button type="button" class="cs-chip" data-cs-pick="vida" aria-pressed="false">{{i:users}}<span>Vida</span></button>
+            <button type="button" class="cs-chip" data-cs-pick="pyme" aria-pressed="false">{{i:store}}<span>PYME</span></button>
+          </div>
+          <div class="cs-quick__info" id="cs-quick-info" aria-live="polite">
+            <span class="cs-itile cs-itile--sm"><svg class="cs-i cs-i--clock" id="cs-quick-svg" aria-hidden="true" focusable="false"><use id="cs-quick-icon" href="#cs-i-clock"></use></svg></span>
+            <p><strong id="cs-quick-title">Cotiza tu seguro en minutos</strong><span id="cs-quick-text">Elige una opción y te guiamos paso a paso.</span></p>
+          </div>
+          <div class="cs-quick__actions">
+            <a class="cs-btn cs-btn--primary" href="#cotizador" data-cs-start><span id="cs-quick-cta">Comenzar cotización</span>{{i:arrow-right}}</a>
+            <a class="cs-btn cs-btn--ghost" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa%201%20a%201." data-cs-agenda target="_blank" rel="noopener">{{i:calendar}}Agenda una asesoría</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-hero__media cs-enter cs-enter--zoom" style="--i:3">
+        <div class="cs-hero__frame">
+          <img src="https://storage.googleapis.com/hostinger-agents-public-assets-prod/assets/4a4a2ed7-540e-4cfe-b3ce-e709273c4ee0.png" alt="Familia sonriente en la sala de su casa" width="1536" height="1024" decoding="async" fetchpriority="high">
+        </div>
+        <p class="cs-hero__note cs-glass" style="--i:8">Tu tranquilidad también es <strong>un gran plan</strong></p>
+        <div class="cs-hero__badge cs-glass cs-hov" style="--i:10">
+          <span class="cs-itile cs-itile--sm">{{i:headset}}</span>
+          <p><strong>Asesoría 1 a 1</strong><span>Por llamada o videollamada</span></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= Cotizador ================= -->
+  <section class="cs-section" id="cotizador" aria-labelledby="cs-cot-title">
+    <div class="cs-wrap">
+      <div class="cs-head cs-reveal">
+        <h2 id="cs-cot-title">Cotizador ContuSeguro</h2>
+        <p>Elige el tipo de seguro, completa lo básico y envíanos tu solicitud por WhatsApp.</p>
+      </div>
+
+      <form class="cs-wizard cs-reveal" data-reveal="zoom" id="cs-wizard" novalidate>
+        <ol class="cs-steps" aria-label="Pasos de la cotización">
+          <li class="cs-steps__item is-current" data-step="tipo" aria-current="step"><span class="cs-steps__dot"><span class="cs-steps__num">1</span>{{i:check}}</span><span class="cs-steps__txt">Tipo</span></li>
+          <li class="cs-steps__item" data-step="datos"><span class="cs-steps__dot"><span class="cs-steps__num">2</span>{{i:check}}</span><span class="cs-steps__txt">Datos</span></li>
+          <li class="cs-steps__item" data-step="contacto"><span class="cs-steps__dot"><span class="cs-steps__num">3</span>{{i:check}}</span><span class="cs-steps__txt">Contacto</span></li>
+        </ol>
+
+        <div class="cs-panels" id="cs-panels">
+
+        <!-- Paso 1 · Tipo -->
+        <div class="cs-panel" data-panel="tipo">
+          <h3 class="cs-panel__title" id="cs-tipo-title" tabindex="-1" data-focus>¿Qué tipo de seguro necesitas?</h3>
+          <p class="cs-panel__hint">Elige una opción para empezar.</p>
+          <div class="cs-tiles" role="radiogroup" aria-labelledby="cs-tipo-title">
+            <label class="cs-tile"><input type="radio" name="cs-tipo" value="carro"><span class="cs-tile__box">{{i:car}}<span>Carro</span></span></label>
+            <label class="cs-tile"><input type="radio" name="cs-tipo" value="moto"><span class="cs-tile__box">{{i:motorbike}}<span>Moto</span></span></label>
+            <label class="cs-tile"><input type="radio" name="cs-tipo" value="hogar"><span class="cs-tile__box">{{i:home}}<span>Hogar</span></span></label>
+            <label class="cs-tile"><input type="radio" name="cs-tipo" value="salud"><span class="cs-tile__box">{{i:heartbeat}}<span>Salud</span></span></label>
+            <label class="cs-tile"><input type="radio" name="cs-tipo" value="vida"><span class="cs-tile__box">{{i:users}}<span>Vida</span></span></label>
+            <label class="cs-tile"><input type="radio" name="cs-tipo" value="pyme"><span class="cs-tile__box">{{i:store}}<span>PYME</span></span></label>
+          </div>
+          <div class="cs-actions">
+            <button class="cs-btn cs-btn--primary" type="submit">Continuar{{i:arrow-right}}</button>
+          </div>
+        </div>
+
+        <!-- Paso 2 · Datos -->
+        <div class="cs-panel" data-panel="datos" hidden>
+          <div class="cs-sum">
+            <span class="cs-itile cs-itile--sm"><svg class="cs-i cs-i--car" data-sum-svg aria-hidden="true" focusable="false"><use data-sum-icon href="#cs-i-car"></use></svg></span>
+            <p class="cs-sum__txt"><strong data-sum-title>Seguro de carro</strong><span data-sum-text>Tu vehículo, siempre protegido</span></p>
+            <button type="button" class="cs-link" data-cs-change>Cambiar</button>
+          </div>
+          <h3 class="cs-panel__title" tabindex="-1" data-focus data-datos-title>Datos del vehículo</h3>
+
+          <div class="cs-blocks">
+            <div class="cs-fields" data-flow="vehiculo" hidden>
+              <div class="cs-field" data-field="marca">
+                <span class="cs-label" id="cs-l-marca">Marca</span>
+                <div class="cs-select" data-cs-select data-name="marca" data-placeholder="Selecciona una marca" data-searchable data-custom></div>
+                <p class="cs-msg" id="cs-m-marca"></p>
+              </div>
+              <div class="cs-field" data-field="modelo">
+                <span class="cs-label" id="cs-l-modelo">Modelo</span>
+                <div class="cs-select" data-cs-select data-name="modelo" data-placeholder="Primero selecciona la marca" data-searchable data-custom></div>
+                <p class="cs-msg" id="cs-m-modelo"></p>
+              </div>
+              <div class="cs-field" data-field="anio">
+                <span class="cs-label" id="cs-l-anio">Año del modelo</span>
+                <div class="cs-select" data-cs-select data-name="anio" data-placeholder="Selecciona el año"></div>
+                <p class="cs-msg" id="cs-m-anio"></p>
+              </div>
+              <div class="cs-field" data-field="placa">
+                <label class="cs-label" for="cs-c-placa">Placa</label>
+                <input class="cs-input" id="cs-c-placa" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="ABC123" aria-describedby="cs-h-placa cs-m-placa">
+                <p class="cs-help" id="cs-h-placa">3 letras y 3 números.</p>
+                <p class="cs-msg" id="cs-m-placa"></p>
+              </div>
+            </div>
+
+            <div class="cs-fields" data-flow="hogar" hidden>
+              <div class="cs-field" data-field="cedula" data-digits>
+                <label class="cs-label" for="cs-c-cedula">Cédula</label>
+                <input class="cs-input" id="cs-c-cedula" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Solo números" aria-describedby="cs-m-cedula">
+                <p class="cs-msg" id="cs-m-cedula"></p>
+              </div>
+              <div class="cs-field" data-field="valor" data-digits data-money>
+                <label class="cs-label" for="cs-c-valor">Valor asegurado del inmueble</label>
+                <div class="cs-control cs-control--money">
+                  <span class="cs-control__pre" aria-hidden="true">$</span>
+                  <input class="cs-input" id="cs-c-valor" type="text" inputmode="numeric" autocomplete="off" placeholder="250.000.000" aria-describedby="cs-h-valor cs-m-valor">
+                </div>
+                <p class="cs-help" id="cs-h-valor">En pesos colombianos.</p>
+                <p class="cs-msg" id="cs-m-valor"></p>
+              </div>
+              <div class="cs-field cs-field--full" data-field="direccion">
+                <label class="cs-label" for="cs-c-direccion">Dirección del inmueble</label>
+                <input class="cs-input" id="cs-c-direccion" type="text" autocomplete="street-address" placeholder="Calle, número y barrio" aria-describedby="cs-m-direccion">
+                <p class="cs-msg" id="cs-m-direccion"></p>
+              </div>
+            </div>
+
+            <div class="cs-fields" data-flow="vehiculo hogar" hidden>
+              <div class="cs-field" data-field="departamento">
+                <span class="cs-label" id="cs-l-departamento">Departamento</span>
+                <div class="cs-select" data-cs-select data-name="departamento" data-placeholder="Selecciona el departamento" data-searchable></div>
+                <p class="cs-msg" id="cs-m-departamento"></p>
+              </div>
+              <div class="cs-field" data-field="ciudad">
+                <span class="cs-label" id="cs-l-ciudad">Ciudad o municipio</span>
+                <div class="cs-select" data-cs-select data-name="ciudad" data-placeholder="Primero el departamento" data-searchable data-custom></div>
+                <p class="cs-msg" id="cs-m-ciudad"></p>
+              </div>
+            </div>
+
+            <div class="cs-stack" data-flow="pyme" hidden>
+              <div class="cs-field" data-field="local" role="radiogroup" aria-labelledby="cs-l-local">
+                <span class="cs-label" id="cs-l-local">Tu local es</span>
+                <div class="cs-choices">
+                  <label class="cs-choice"><input type="radio" name="cs-local" value="Propio"><span class="cs-choice__box">Propio</span></label>
+                  <label class="cs-choice"><input type="radio" name="cs-local" value="Arrendado"><span class="cs-choice__box">Arrendado</span></label>
+                </div>
+                <p class="cs-msg" id="cs-m-local"></p>
+              </div>
+              <div class="cs-field" data-field="reconstruccion" data-digits data-money data-when="local=Propio" hidden>
+                <label class="cs-label" for="cs-c-reconstruccion">¿Cuánto costaría reconstruir el local?</label>
+                <div class="cs-control cs-control--money">
+                  <span class="cs-control__pre" aria-hidden="true">$</span>
+                  <input class="cs-input" id="cs-c-reconstruccion" type="text" inputmode="numeric" autocomplete="off" placeholder="Valor aproximado en pesos" aria-describedby="cs-m-reconstruccion">
+                </div>
+                <p class="cs-msg" id="cs-m-reconstruccion"></p>
+              </div>
+              <div class="cs-field" data-field="mercancia" role="radiogroup" aria-labelledby="cs-l-mercancia">
+                <span class="cs-label" id="cs-l-mercancia">¿Cuánto vale la mercancía?</span>
+                <div class="cs-choices">
+                  <label class="cs-choice"><input type="radio" name="cs-mercancia" value="20 millones"><span class="cs-choice__box">20 millones</span></label>
+                  <label class="cs-choice"><input type="radio" name="cs-mercancia" value="50 millones"><span class="cs-choice__box">50 millones</span></label>
+                  <label class="cs-choice"><input type="radio" name="cs-mercancia" value="100 millones"><span class="cs-choice__box">100 millones</span></label>
+                  <label class="cs-choice"><input type="radio" name="cs-mercancia" value="Otro valor"><span class="cs-choice__box">Otro valor</span></label>
+                </div>
+                <p class="cs-msg" id="cs-m-mercancia"></p>
+              </div>
+              <div class="cs-field" data-field="mercanciaOtro" data-digits data-money data-when="mercancia=Otro valor" hidden>
+                <label class="cs-label" for="cs-c-mercanciaOtro">Indica el valor del inventario</label>
+                <div class="cs-control cs-control--money">
+                  <span class="cs-control__pre" aria-hidden="true">$</span>
+                  <input class="cs-input" id="cs-c-mercanciaOtro" type="text" inputmode="numeric" autocomplete="off" placeholder="Valor en pesos" aria-describedby="cs-m-mercanciaOtro">
+                </div>
+                <p class="cs-msg" id="cs-m-mercanciaOtro"></p>
+              </div>
+              <div class="cs-field" data-field="piso" role="radiogroup" aria-labelledby="cs-l-piso">
+                <span class="cs-label" id="cs-l-piso">¿La tienda o local está en un primer piso?</span>
+                <div class="cs-choices">
+                  <label class="cs-choice"><input type="radio" name="cs-piso" value="Sí"><span class="cs-choice__box">Sí</span></label>
+                  <label class="cs-choice"><input type="radio" name="cs-piso" value="No"><span class="cs-choice__box">No</span></label>
+                </div>
+                <p class="cs-msg" id="cs-m-piso"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cs-actions">
+            <button type="button" class="cs-btn cs-btn--ghost" data-cs-back>{{i:arrow-left}}Atrás</button>
+            <button type="submit" class="cs-btn cs-btn--primary">Continuar{{i:arrow-right}}</button>
+          </div>
+        </div>
+
+        <!-- Paso 3 · Contacto -->
+        <div class="cs-panel" data-panel="contacto" hidden>
+          <div class="cs-sum">
+            <span class="cs-itile cs-itile--sm"><svg class="cs-i cs-i--car" data-sum-svg aria-hidden="true" focusable="false"><use data-sum-icon href="#cs-i-car"></use></svg></span>
+            <p class="cs-sum__txt"><strong data-sum-title>Seguro de carro</strong><span data-sum-text>Tu vehículo, siempre protegido</span></p>
+            <button type="button" class="cs-link" data-cs-change>Cambiar</button>
+          </div>
+          <h3 class="cs-panel__title" tabindex="-1" data-focus>Tus datos de contacto</h3>
+          <p class="cs-panel__hint">Con estos datos te respondemos la cotización.</p>
+
+          <div class="cs-fields">
+            <div class="cs-field cs-field--full" data-field="nombre">
+              <label class="cs-label" for="cs-c-nombre">Nombre completo</label>
+              <input class="cs-input" id="cs-c-nombre" type="text" autocomplete="name" placeholder="Tu nombre y apellido" aria-describedby="cs-m-nombre">
+              <p class="cs-msg" id="cs-m-nombre"></p>
+            </div>
+            <div class="cs-field" data-field="telefono" data-digits>
+              <label class="cs-label" for="cs-c-telefono">Número de contacto</label>
+              <div class="cs-control cs-control--pre cs-control--ok">
+                <span class="cs-control__pre" aria-hidden="true">+57</span>
+                <input class="cs-input" id="cs-c-telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="3000000000" aria-describedby="cs-h-telefono cs-m-telefono">
+                <span class="cs-control__ok" aria-hidden="true">{{i:check}}</span>
+              </div>
+              <p class="cs-help" id="cs-h-telefono">Solo números, 10 dígitos.</p>
+              <p class="cs-msg" id="cs-m-telefono"></p>
+            </div>
+            <div class="cs-field" data-field="correo">
+              <label class="cs-label" for="cs-c-correo">Correo electrónico</label>
+              <div class="cs-control cs-control--ok">
+                <input class="cs-input" id="cs-c-correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nombre@correo.com" aria-describedby="cs-m-correo">
+                <span class="cs-control__ok" aria-hidden="true">{{i:check}}</span>
+              </div>
+              <p class="cs-msg" id="cs-m-correo"></p>
+            </div>
+          </div>
+
+          <label class="cs-check" id="cs-consent-box">
+            <input type="checkbox" id="cs-consent">
+            <span class="cs-check__box">{{i:check}}</span>
+            <span class="cs-check__text">Autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012.</span>
+          </label>
+
+          <div class="cs-actions">
+            <button type="button" class="cs-btn cs-btn--ghost" data-cs-back>{{i:arrow-left}}Atrás</button>
+            <a class="cs-btn cs-btn--primary" id="cs-send" href="https://wa.me/573015719459" target="_blank" rel="noopener">{{i:whatsapp}}Enviar por WhatsApp</a>
+          </div>
+          <p class="cs-note">{{i:lock}}Se abre WhatsApp con tu solicitud ya escrita. Solo tienes que enviarla.</p>
+        </div>
+
+        <!-- Final -->
+        <div class="cs-panel cs-done" data-panel="listo" hidden>
+          <span class="cs-done__icon">{{i:circle-check}}</span>
+          <h3 class="cs-panel__title" tabindex="-1" data-focus>Tu solicitud está lista</h3>
+          <p>Abrimos WhatsApp con tus datos. Envía el mensaje y te respondemos con tu cotización.</p>
+          <div class="cs-actions">
+            <a class="cs-btn cs-btn--primary" id="cs-reopen" href="https://wa.me/573015719459" target="_blank" rel="noopener">{{i:whatsapp}}Abrir WhatsApp de nuevo</a>
+            <button type="button" class="cs-btn cs-btn--ghost" data-cs-restart>Hacer otra cotización</button>
+          </div>
+        </div>
+
+        </div>
+
+        <p class="cs-status" id="cs-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= Nuestros seguros ================= -->
+  <section class="cs-section" id="seguros" aria-labelledby="cs-seg-title">
+    <div class="cs-wrap">
+      <div class="cs-head cs-reveal">
+        <h2 id="cs-seg-title">Nuestros seguros</h2>
+        <p>Cobertura para cada etapa de tu vida, en cada camino que elijas.</p>
+      </div>
+      <ul class="cs-cards">
+        <li class="cs-reveal"><a class="cs-card" href="#cotizador" data-cs-tipo="carro">
+          <span class="cs-itile">{{i:car}}</span>
+          <span class="cs-card__body"><strong>Carro</strong><span>Tu vehículo, siempre protegido</span></span>
+          <span class="cs-card__go" aria-hidden="true">{{i:arrow-right}}</span>
+        </a></li>
+        <li class="cs-reveal"><a class="cs-card" href="#cotizador" data-cs-tipo="moto">
+          <span class="cs-itile">{{i:motorbike}}</span>
+          <span class="cs-card__body"><strong>Moto</strong><span>Libertad sobre ruedas</span></span>
+          <span class="cs-card__go" aria-hidden="true">{{i:arrow-right}}</span>
+        </a></li>
+        <li class="cs-reveal"><a class="cs-card" href="#cotizador" data-cs-tipo="hogar">
+          <span class="cs-itile">{{i:home}}</span>
+          <span class="cs-card__body"><strong>Hogar</strong><span>Tu espacio, en buenas manos</span></span>
+          <span class="cs-card__go" aria-hidden="true">{{i:arrow-right}}</span>
+        </a></li>
+        <li class="cs-reveal"><a class="cs-card" href="#cotizador" data-cs-tipo="salud">
+          <span class="cs-itile">{{i:heartbeat}}</span>
+          <span class="cs-card__body"><strong>Salud</strong><span>Bienestar para ti y tu familia</span></span>
+          <span class="cs-card__go" aria-hidden="true">{{i:arrow-right}}</span>
+        </a></li>
+        <li class="cs-reveal"><a class="cs-card" href="#cotizador" data-cs-tipo="vida">
+          <span class="cs-itile">{{i:users}}</span>
+          <span class="cs-card__body"><strong>Vida</strong><span>Hoy y siempre, con vos</span></span>
+          <span class="cs-card__go" aria-hidden="true">{{i:arrow-right}}</span>
+        </a></li>
+        <li class="cs-reveal"><a class="cs-card" href="#cotizador" data-cs-tipo="pyme">
+          <span class="cs-itile">{{i:store}}</span>
+          <span class="cs-card__body"><strong>PYME</strong><span>Tu negocio, siempre respaldado</span></span>
+          <span class="cs-card__go" aria-hidden="true">{{i:arrow-right}}</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= Proceso ================= -->
+  <section class="cs-section" id="proceso" aria-labelledby="cs-pro-title">
+    <div class="cs-wrap">
+      <div class="cs-soft cs-reveal" data-reveal="zoom">
+        <div class="cs-head">
+          <h2 id="cs-pro-title">Un proceso fácil y seguro</h2>
+          <p>En pocos pasos puedes tener la mejor protección.</p>
+        </div>
+        <ol class="cs-flow">
+          <li class="cs-flow__item cs-reveal cs-hov">
+            <span class="cs-flow__icon">{{i:file-text}}</span>
+            <span class="cs-flow__n">Paso 1</span>
+            <h3>Cotiza</h3>
+            <p>Ingresa tus datos y el tipo de seguro.</p>
+          </li>
+          <li class="cs-flow__item cs-reveal cs-hov">
+            <span class="cs-flow__icon">{{i:scale}}</span>
+            <span class="cs-flow__n">Paso 2</span>
+            <h3>Compara</h3>
+            <p>Revisa las opciones disponibles.</p>
+          </li>
+          <li class="cs-flow__item cs-reveal cs-hov">
+            <span class="cs-flow__icon">{{i:headset}}</span>
+            <span class="cs-flow__n">Paso 3</span>
+            <h3>Asesórate</h3>
+            <p>Recibe apoyo cuando lo necesites.</p>
+          </li>
+          <li class="cs-flow__item cs-reveal cs-hov">
+            <span class="cs-flow__icon">{{i:shield-check}}</span>
+            <span class="cs-flow__n">Paso 4</span>
+            <h3>Protege</h3>
+            <p>Confirma y empieza a estar tranquilo.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Asesoría 1 a 1 ================= -->
+  <section class="cs-section cs-section--flush" id="asesoria" aria-labelledby="cs-ase-title">
+    <div class="cs-wrap">
+      <div class="cs-advice cs-reveal" data-reveal="zoom">
+        <div>
+          <p class="cs-kicker cs-kicker--dark">{{i:calendar}}Asesoría 1 a 1</p>
+          <h2 id="cs-ase-title">Agenda una asesoría con un asesor</h2>
+          <p>Elige una llamada o una videollamada y resolvemos tus dudas antes de que tomes una decisión.</p>
+        </div>
+        <div class="cs-advice__opts">
+          <a class="cs-opt" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa%201%20a%201%20por%20videollamada.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" data-cs-agenda target="_blank" rel="noopener">
+            <span class="cs-opt__icon">{{i:video}}</span>
+            <span class="cs-opt__txt"><strong>Agendar videollamada</strong><span>Revisamos tus opciones cara a cara.</span></span>
+            <span class="cs-opt__go" aria-hidden="true">{{i:arrow-right}}</span>
+          </a>
+          <a class="cs-opt" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa%201%20a%201%20por%20llamada.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" data-cs-agenda target="_blank" rel="noopener">
+            <span class="cs-opt__icon">{{i:phone}}</span>
+            <span class="cs-opt__txt"><strong>Agendar llamada</strong><span>Hablas directamente con un asesor.</span></span>
+            <span class="cs-opt__go" aria-hidden="true">{{i:arrow-right}}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Beneficios y opiniones ================= -->
+  <section class="cs-section" id="beneficios" aria-labelledby="cs-ben-title">
+    <div class="cs-wrap">
+      <div class="cs-head cs-reveal">
+        <h2 id="cs-ben-title">Tu tranquilidad, nuestra prioridad</h2>
+        <p>Más que un seguro, es un respaldo para tu vida.</p>
+      </div>
+      <ul class="cs-benefits">
+        <li class="cs-benefit cs-reveal cs-hov">
+          <span class="cs-itile">{{i:umbrella}}</span>
+          <div><h3>Cobertura confiable</h3><p>Las mejores opciones en un solo lugar.</p></div>
+        </li>
+        <li class="cs-benefit cs-reveal cs-hov">
+          <span class="cs-itile">{{i:user-heart}}</span>
+          <div><h3>Atención personalizada</h3><p>Te acompañamos en todo el proceso.</p></div>
+        </li>
+        <li class="cs-benefit cs-reveal cs-hov">
+          <span class="cs-itile">{{i:device-mobile}}</span>
+          <div><h3>Proceso 100% digital</h3><p>Rápido, fácil y seguro.</p></div>
+        </li>
+        <li class="cs-benefit cs-reveal cs-hov">
+          <span class="cs-itile">{{i:pig-money}}</span>
+          <div><h3>Precios competitivos</h3><p>La mejor opción para tu presupuesto.</p></div>
+        </li>
+      </ul>
+
+      <!-- Opiniones como una conversación: cada mensaje "se escribe" y aparece al llegar a la sección -->
+      <div class="cs-opinions" id="opiniones">
+        <h2 class="cs-opinions__title cs-reveal">Lo que dicen nuestros clientes</h2>
+        <ol class="cs-chat" id="cs-chat">
+          <li class="cs-chat__row">
+            <span class="cs-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+            <figure class="cs-bubble cs-hov">
+              {{i:quote}}
+              <blockquote><p>Protegí mi hogar y ahora tengo mucha más tranquilidad.</p></blockquote>
+              <figcaption><span class="cs-avatar" aria-hidden="true">M</span>María G.</figcaption>
+            </figure>
+          </li>
+          <li class="cs-chat__row cs-chat__row--out">
+            <span class="cs-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+            <figure class="cs-bubble cs-hov">
+              {{i:quote}}
+              <blockquote><p>Me ayudaron a encontrar el mejor seguro para mi carro.</p></blockquote>
+              <figcaption><span class="cs-avatar" aria-hidden="true">C</span>Carlos R.</figcaption>
+            </figure>
+          </li>
+          <li class="cs-chat__row">
+            <span class="cs-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+            <figure class="cs-bubble cs-hov">
+              {{i:quote}}
+              <blockquote><p>La atención fue clara y cercana desde el primer momento.</p></blockquote>
+              <figcaption><span class="cs-avatar" aria-hidden="true">L</span>Laura C.</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Cierre ================= -->
+  <section class="cs-section cs-section--flush" aria-labelledby="cs-cta-title">
+    <div class="cs-wrap">
+      <div class="cs-cta cs-reveal" data-reveal="zoom">
+        <div>
+          <h2 id="cs-cta-title">Tu seguridad empieza hoy</h2>
+          <p>Cotiza, compara y elige el seguro que va contigo.</p>
+        </div>
+        <a class="cs-btn cs-btn--primary cs-btn--lg" href="#cotizador" data-cs-start>Cotiza ahora{{i:arrow-right}}</a>
+      </div>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,116 @@
+/* ---------- Encabezado: barra flotante de cristal ---------- */
+:root{--cs-header-h:84px}
+@media (max-width:719px){:root{--cs-header-h:74px}}
+
+/* Modo oscuro: lo que queda fuera de los bloques (fondo de la página, barras de desplazamiento) */
+html[data-cs-theme="dark"]{color-scheme:dark}
+html[data-cs-theme="dark"] body{background:#0D1724}
+/* El cambio de modo se revela en círculo desde el botón (lo anima encabezado.js) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* El contenedor del tema se queda pegado arriba y deja pasar los clics a los lados de la barra */
+.wp-block-template-part:has(> .cs-header){position:sticky;top:0;z-index:500;pointer-events:none}
+.cs-header-host{position:sticky;top:0;z-index:500;pointer-events:none}
+.admin-bar .wp-block-template-part:has(> .cs-header){top:32px}
+.admin-bar .cs-header-host{top:32px}
+@media (max-width:782px){
+  .admin-bar .wp-block-template-part:has(> .cs-header){top:46px}
+  .admin-bar .cs-header-host{top:46px}
+}
+@media (max-width:600px){
+  .admin-bar .wp-block-template-part:has(> .cs-header){top:0}
+  .admin-bar .cs-header-host{top:0}
+}
+
+.cs.cs-header{position:relative;height:var(--cs-header-h);padding:0 var(--cs-gutter);display:flex;align-items:center}
+.cs .cs-header__bar{pointer-events:auto;width:100%;max-width:var(--cs-max);margin-inline:auto;height:64px;display:flex;align-items:center;gap:12px;padding:0 10px 0 18px;border-radius:999px;transition:background-color var(--cs-t2) ease,box-shadow var(--cs-t2) ease;animation:cs-header-in .7s var(--cs-ease) backwards}
+.cs.cs-header.is-scrolled .cs-header__bar{background:var(--cs-glass-2);box-shadow:var(--cs-glass-shadow-2)}
+@keyframes cs-header-in{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+
+/* Navegación (escritorio): la píldora de fondo aparece al pasar el cursor y marca la sección visible */
+.cs .cs-nav{display:none;align-items:center;gap:2px;margin-inline:auto}
+.cs .cs-nav a{position:relative;isolation:isolate;display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--cs-ink);transition:color var(--cs-t1) ease}
+.cs .cs-nav a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--cs-hover);opacity:0;transform:scale(.8);transition:opacity var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-nav a:hover,.cs .cs-nav a[aria-current="true"]{color:var(--cs-heading)}
+.cs .cs-nav a:hover::before,.cs .cs-nav a[aria-current="true"]::before{opacity:1;transform:none}
+
+/* Acciones */
+.cs .cs-header__actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.cs.cs-header .cs-header__upme{display:none}
+.cs.cs-header .cs-header__upme .cs-i{color:var(--cs-accent)}
+.cs.cs-header .cs-header__wa{width:42px;padding:0}
+.cs.cs-header .cs-header__wa span{display:none}
+.cs.cs-header .cs-header__wa .cs-i{width:22px;height:22px;color:var(--cs-wa)}
+.cs.cs-header .cs-header__cta{display:none}
+
+/* Botón de modo claro / oscuro: muestra el modo al que se cambia */
+.cs.cs-header .cs-theme{display:none;position:relative;width:42px;height:42px;border-radius:50%;place-items:center;flex:none;color:var(--cs-heading);background:var(--cs-hover);transition:background-color var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs.cs-header .cs-theme:hover{transform:rotate(20deg) scale(1.08)}
+.cs.cs-header .cs-theme .cs-i{grid-area:1/1;width:21px;height:21px;transition:transform .5s var(--cs-spring),opacity .25s ease}
+html:not([data-cs-theme="dark"]) .cs.cs-header .cs-theme .cs-i--sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transform:rotate(90deg) scale(.4)}
+.cs.cs-header.cs-no-theme .cs-theme,.cs.cs-header.cs-no-theme .cs-menu__theme{display:none}
+
+/* Botón del menú */
+.cs .cs-header__toggle{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--cs-heading);background:var(--cs-hover);transition:background-color var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-header__toggle:hover{transform:scale(1.08)}
+.cs .cs-header__toggle .cs-i{grid-area:1/1;width:22px;height:22px;transition:opacity var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-header__toggle .cs-ico-close{opacity:0;transform:rotate(-90deg) scale(.5)}
+.cs .cs-header__toggle[aria-expanded="true"] .cs-ico-open{opacity:0;transform:rotate(90deg) scale(.5)}
+.cs .cs-header__toggle[aria-expanded="true"] .cs-ico-close{opacity:1;transform:none}
+
+/* Menú desplegable (móvil y tablet): entra con sus filas en cascada y sale con un desvanecido */
+.cs.cs-header .cs-menu{pointer-events:auto;position:absolute;top:calc(100% - 2px);left:var(--cs-gutter);right:var(--cs-gutter);display:grid;gap:2px;padding:10px;border-radius:28px;background:var(--cs-glass-2);max-height:calc(100vh - var(--cs-header-h) - 16px);overflow-y:auto;transform-origin:top right;animation:cs-pop-in .24s var(--cs-ease)}
+.cs.cs-header .cs-menu > *{animation:cs-enter-sm .4s var(--cs-ease) backwards}
+.cs.cs-header .cs-menu > :nth-child(1){animation-delay:.03s}
+.cs.cs-header .cs-menu > :nth-child(2){animation-delay:.06s}
+.cs.cs-header .cs-menu > :nth-child(3){animation-delay:.09s}
+.cs.cs-header .cs-menu > :nth-child(4){animation-delay:.12s}
+.cs.cs-header .cs-menu > :nth-child(5){animation-delay:.15s}
+.cs.cs-header .cs-menu > :nth-child(6){animation-delay:.18s}
+.cs.cs-header .cs-menu > :nth-child(7){animation-delay:.21s}
+.cs.cs-header .cs-menu.is-closing{animation:cs-pop-out .17s ease forwards;pointer-events:none}
+.cs.cs-header .cs-menu.is-closing > *{animation:none}
+.cs .cs-menu__link,.cs .cs-menu__theme{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 10px 0 16px;border-radius:18px;font-weight:700;font-size:16.5px;color:var(--cs-heading);text-align:left;transition:background-color var(--cs-t1) ease}
+.cs .cs-menu__link:hover,.cs .cs-menu__theme:hover{background:var(--cs-hover)}
+.cs .cs-menu__link .cs-i{color:var(--cs-soft);width:20px;height:20px}
+.cs .cs-switch{position:relative;flex:none;width:46px;height:28px;border-radius:999px;background:var(--cs-line-2);transition:background-color var(--cs-t2) ease}
+.cs .cs-switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-menu__theme[aria-checked="true"] .cs-switch{background:var(--cs-amber)}
+.cs .cs-menu__theme[aria-checked="true"] .cs-switch::after{transform:translateX(18px)}
+.cs .cs-menu__actions{display:grid;gap:8px;margin-top:6px;padding:12px 6px 6px;border-top:1px solid var(--cs-line)}
+
+@media (max-width:719px){
+  .cs .cs-header__bar{height:58px;padding:0 8px 0 14px}
+}
+@media (min-width:480px){
+  .cs.cs-header .cs-header__cta{display:inline-flex}
+}
+@media (min-width:560px){
+  .cs.cs-header .cs-theme{display:grid}
+}
+@media (min-width:640px){
+  .cs.cs-header .cs-menu{left:auto;width:360px}
+}
+@media (min-width:860px){
+  .cs.cs-header .cs-header__upme{display:inline-flex}
+}
+@media (min-width:1120px){
+  .cs .cs-nav{display:flex}
+  .cs .cs-header__actions{margin-left:0}
+  .cs .cs-header__toggle{display:none}
+  .cs.cs-header .cs-menu{display:none!important}
+}
+@media (min-width:1240px){
+  .cs.cs-header .cs-header__wa{width:auto;padding:0 16px}
+  .cs.cs-header .cs-header__wa span{display:inline}
+}
+
+/* Teléfonos muy angostos */
+@media (max-width:359px){
+  .cs.cs-header .cs-header__bar{gap:8px;padding:0 6px 0 12px}
+  .cs.cs-header .cs-logo{gap:8px;font-size:18px}
+  .cs.cs-header .cs-logo__mark{width:30px;height:30px;border-radius:10px}
+  .cs.cs-header .cs-header__actions{gap:6px}
+  .cs.cs-header .cs-header__wa,.cs.cs-header .cs-header__toggle{width:40px;height:40px;min-height:40px}
+}

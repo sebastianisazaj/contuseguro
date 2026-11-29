@@ -1,0 +1,380 @@
+<!-- ContuSeguro · Pie de página (parte de plantilla "Footer") -->
+<style>
+/* ContuSeguro · base compartida: variables, reinicio y piezas comunes.
+   Todo vive bajo la clase .cs para no chocar con el tema de WordPress.
+   Este bloque se repite al inicio de cada fragmento (encabezado, inicio, pie), así que en la página
+   aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
+   su regla debe ser más específica, por ejemplo ".cs.cs-header .cs-header__cta"; con ".cs .algo" a secas
+   la pisa la copia de este bloque que viene después.
+   Colores: nunca van fijos en los componentes, siempre por variable, para que el modo oscuro los cambie. */
+@font-face{font-family:"CS Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url("/wp-content/themes/hostinger-ai-theme/assets/fonts/Manrope-Variable.ttf") format("truetype")}
+
+/* ---------- Modo claro ---------- */
+.cs{
+  --cs-page:#fff;
+  --cs-surface:#fff;
+  --cs-surface-2:#F4FAFD;
+  --cs-surface-3:#E8F5FB;
+  --cs-raised:#fff;
+  --cs-track:#D3EBF6;
+  --cs-heading:#0E3A66;
+  --cs-ink:#12314F;
+  --cs-muted:#516B82;
+  --cs-soft:#5C748A;
+  --cs-accent:#0B5E9C;
+  --cs-amber:#F6C231;
+  --cs-amber-2:#FACD4B;
+  --cs-amber-ink:#E3A90F;
+  --cs-on-amber:#0A2A4A;
+  --cs-fill:#0E3A66;
+  --cs-on-fill:#fff;
+  --cs-fill-icon:#F6C231;
+  --cs-done:#0E3A66;
+  --cs-on-done:#fff;
+  --cs-line:rgba(14,58,102,.12);
+  --cs-line-2:rgba(14,58,102,.22);
+  --cs-line-3:rgba(14,58,102,.42);
+  --cs-hover:rgba(14,58,102,.07);
+  --cs-ghost:rgba(255,255,255,.6);
+  --cs-ghost-2:#fff;
+  --cs-glass:rgba(255,255,255,.66);
+  --cs-glass-2:rgba(255,255,255,.9);
+  --cs-glass-line:rgba(255,255,255,.72);
+  --cs-glass-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px rgba(14,58,102,.06),0 18px 40px -22px rgba(10,42,74,.38);
+  --cs-glass-shadow-2:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(14,58,102,.08),0 20px 44px -20px rgba(10,42,74,.45);
+  --cs-chip:rgba(255,255,255,.78);
+  --cs-info:rgba(232,245,251,.8);
+  --cs-field:#fff;
+  --cs-field-off:#F4FAFD;
+  --cs-danger:#BF3320;
+  --cs-danger-bg:#FDF3F1;
+  --cs-danger-ring:rgba(191,51,32,.12);
+  --cs-ok:#0E8A5F;
+  --cs-on-ok:#fff;
+  --cs-ok-bg:#E5F5EE;
+  --cs-wa:#1DAA57;
+  --cs-focus:#1289C9;
+  --cs-ring:rgba(18,137,201,.16);
+  --cs-shadow-sm:0 1px 2px rgba(10,42,74,.05),0 6px 16px -8px rgba(10,42,74,.14);
+  --cs-shadow-md:0 2px 6px rgba(10,42,74,.05),0 24px 48px -24px rgba(10,42,74,.3);
+  --cs-shadow-lg:0 30px 60px -32px rgba(10,42,74,.5);
+  --cs-sky-top:#E3F3FB;
+  --cs-glow-a:rgba(18,165,207,.34);
+  --cs-glow-b:rgba(246,194,49,.3);
+  --cs-mark:rgba(246,194,49,.62);
+  --cs-mark-h:.3em;
+  --cs-mark-y:84%;
+  --cs-band:linear-gradient(180deg,#E6F4FB 0%,#F2F9FD 100%);
+  --cs-dash:rgba(11,94,156,.34);
+  --cs-photo:linear-gradient(160deg,#CDE8F5,#EAF6FB);
+  --cs-bubble:#fff;
+  --cs-bubble-2:#DDF0F9;
+  --cs-panel-1:#0E3A66;
+  --cs-panel-2:#0A2A4A;
+  --cs-panel-line:rgba(255,255,255,0);
+  --cs-backdrop:rgba(10,42,74,.4);
+
+  /* Movimiento: un solo juego de curvas y tiempos para todo el sitio */
+  --cs-ease:cubic-bezier(.2,.7,.2,1);
+  --cs-spring:cubic-bezier(.34,1.56,.64,1);
+  --cs-t1:.16s;
+  --cs-t2:.3s;
+  --cs-t3:.7s;
+
+  --cs-gutter:clamp(16px,4vw,32px);
+  --cs-max:clamp(1180px,70vw,1440px);
+  font-family:"CS Manrope",Manrope,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  font-weight:500;
+  color:var(--cs-ink);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+/* ---------- Modo oscuro (lo activa el encabezado poniendo data-cs-theme="dark" en <html>) ---------- */
+html[data-cs-theme="dark"] .cs{
+  --cs-page:#0D1724;
+  --cs-surface:#15263A;
+  --cs-surface-2:#1A2E45;
+  --cs-surface-3:#203A57;
+  --cs-raised:#24415F;
+  --cs-track:#27405C;
+  --cs-heading:#F3F7FB;
+  --cs-ink:#D9E4EE;
+  --cs-muted:#9DB1C4;
+  --cs-soft:#8097AC;
+  --cs-accent:#79C8F5;
+  --cs-amber:#FFD24A;
+  --cs-amber-2:#FFDD73;
+  --cs-amber-ink:#FFD24A;
+  --cs-on-amber:#0A2A4A;
+  --cs-fill:#FFD24A;
+  --cs-on-fill:#0A2A4A;
+  --cs-fill-icon:#0A2A4A;
+  --cs-done:#2C5480;
+  --cs-on-done:#fff;
+  --cs-line:rgba(255,255,255,.09);
+  --cs-line-2:rgba(255,255,255,.17);
+  --cs-line-3:rgba(255,255,255,.34);
+  --cs-hover:rgba(255,255,255,.08);
+  --cs-ghost:rgba(255,255,255,.05);
+  --cs-ghost-2:rgba(255,255,255,.12);
+  --cs-glass:rgba(21,38,58,.62);
+  --cs-glass-2:rgba(17,31,48,.92);
+  --cs-glass-line:rgba(255,255,255,.12);
+  --cs-glass-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(0,0,0,.2),0 20px 44px -22px rgba(0,0,0,.7);
+  --cs-glass-shadow-2:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(0,0,0,.25),0 24px 48px -20px rgba(0,0,0,.8);
+  --cs-chip:rgba(255,255,255,.05);
+  --cs-info:rgba(255,255,255,.06);
+  --cs-field:#0F1C2B;
+  --cs-field-off:#132335;
+  --cs-danger:#FF8F80;
+  --cs-danger-bg:rgba(255,143,128,.1);
+  --cs-danger-ring:rgba(255,143,128,.18);
+  --cs-ok:#3DD6A0;
+  --cs-on-ok:#06281C;
+  --cs-ok-bg:rgba(61,214,160,.14);
+  --cs-wa:#3BD67B;
+  --cs-focus:#5CC1F5;
+  --cs-ring:rgba(92,193,245,.22);
+  --cs-shadow-sm:0 1px 2px rgba(0,0,0,.3),0 8px 18px -10px rgba(0,0,0,.55);
+  --cs-shadow-md:0 2px 6px rgba(0,0,0,.3),0 28px 56px -26px rgba(0,0,0,.75);
+  --cs-shadow-lg:0 34px 64px -30px rgba(0,0,0,.85);
+  --cs-sky-top:#13273F;
+  --cs-glow-a:rgba(18,165,207,.24);
+  --cs-glow-b:rgba(246,194,49,.11);
+  --cs-mark:#FFD24A;
+  --cs-mark-h:.09em;
+  --cs-mark-y:97%;
+  --cs-band:linear-gradient(180deg,#14263B 0%,#101D2D 100%);
+  --cs-dash:rgba(121,200,245,.4);
+  --cs-photo:linear-gradient(160deg,#1B3550,#12233A);
+  --cs-bubble:#1A2E45;
+  --cs-bubble-2:#1C4460;
+  --cs-panel-1:#17477B;
+  --cs-panel-2:#0F2D50;
+  --cs-panel-line:rgba(255,255,255,.1);
+  --cs-backdrop:rgba(0,0,0,.6);
+}
+
+/* ---------- Reinicio suave (especificidad baja: lo pisa cualquier regla ".cs .algo") ---------- */
+.cs,.cs *,.cs *::before,.cs *::after{box-sizing:border-box}
+.cs :where(h1,h2,h3,h4,p,ul,ol,li,figure,blockquote){margin:0;padding:0;border:0}
+.cs :where(h1,h2,h3,h4){font-family:inherit;font-weight:800;line-height:1.14;letter-spacing:-.022em;color:var(--cs-heading);text-wrap:balance}
+.cs :where(ul,ol){list-style:none}
+.cs :where(a){color:inherit;text-decoration:none}
+.cs :where(img,svg){display:block}
+.cs :where(img){max-width:100%;height:auto}
+.cs :where(button,input){font:inherit;color:inherit;margin:0}
+.cs :where(button){background:none;border:0;padding:0;cursor:pointer}
+.cs :where(strong,b){font-weight:800}
+.cs :where(a,button){-webkit-tap-highlight-color:transparent}
+.cs :where(a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible){outline:3px solid var(--cs-focus);outline-offset:3px}
+.cs [hidden]{display:none!important}
+
+/* ---------- Íconos de línea (sin relleno) ---------- */
+.cs .cs-i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transform-box:fill-box;transform-origin:center;transition:transform var(--cs-t2) var(--cs-spring),color var(--cs-t1) ease,opacity var(--cs-t1) ease}
+
+/* Al pasar el cursor (o llegar con el teclado) el ícono se vuelve a dibujar y hace un gesto corto.
+   Las flechas y los controles (cerrar, buscar, desplegar) no se redibujan: solo se desplazan. */
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i:not(.cs-i--arrow-right,.cs-i--arrow-left,.cs-i--chevron-down,.cs-i--chevron-right,.cs-i--check,.cs-i--x,.cs-i--menu,.cs-i--search,.cs-i--sun,.cs-i--moon){animation:cs-draw .8s var(--cs-ease),cs-g-pop .5s var(--cs-ease)}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i.cs-i--car{animation:cs-draw .8s var(--cs-ease),cs-g-drive .7s var(--cs-ease)}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i.cs-i--motorbike{animation:cs-draw .8s var(--cs-ease),cs-g-wheelie .7s var(--cs-ease)}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i.cs-i--home{animation:cs-draw .8s var(--cs-ease),cs-g-hop .6s var(--cs-ease)}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i.cs-i--heartbeat{animation:cs-draw .8s var(--cs-ease),cs-g-beat .8s ease}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i:is(.cs-i--whatsapp,.cs-i--phone,.cs-i--calendar,.cs-i--certificate){animation:cs-draw .8s var(--cs-ease),cs-g-ring .7s ease}
+.cs :is(a,button):is(:hover,:focus-visible) .cs-i--arrow-right{transform:translateX(4px)}
+.cs :is(a,button):is(:hover,:focus-visible) .cs-i--arrow-left{transform:translateX(-4px)}
+.cs :is(a,button):is(:hover,:focus-visible) .cs-i--chevron-right{transform:translateX(3px)}
+
+@keyframes cs-draw{from{stroke-dasharray:240;stroke-dashoffset:240}to{stroke-dasharray:240;stroke-dashoffset:0}}
+@keyframes cs-g-pop{0%,100%{transform:none}45%{transform:scale(1.14)}}
+@keyframes cs-g-drive{0%,100%{transform:none}35%{transform:translateX(3px) rotate(-4deg)}70%{transform:translateX(-1px)}}
+@keyframes cs-g-wheelie{0%,100%{transform:none}45%{transform:rotate(-14deg) translateY(-1px)}}
+@keyframes cs-g-hop{0%,100%{transform:none}40%{transform:translateY(-3px) scale(1.08)}}
+@keyframes cs-g-beat{0%,100%{transform:none}20%{transform:scale(1.18)}40%{transform:scale(.98)}60%{transform:scale(1.1)}}
+@keyframes cs-g-ring{0%,100%{transform:none}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+
+/* ---------- Ancho de contenido ---------- */
+.cs .cs-wrap{width:100%;max-width:calc(var(--cs-max) + var(--cs-gutter)*2);margin-inline:auto;padding-inline:var(--cs-gutter)}
+
+/* ---------- Botones ---------- */
+.cs .cs-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:transform var(--cs-t2) var(--cs-spring),box-shadow var(--cs-t2) ease,background-color var(--cs-t1) ease,border-color var(--cs-t1) ease,color var(--cs-t1) ease}
+.cs .cs-btn:hover{transform:translateY(-2px)}
+.cs .cs-btn:active{transform:scale(.97);transition-duration:.08s}
+.cs .cs-btn .cs-i{width:1.2em;height:1.2em}
+/* El brillo que cruza el botón es una capa de su propio fondo: así no hay que recortar el botón
+   (recortarlo dejaría que se encogiera por debajo de su texto y lo cortara). */
+.cs .cs-btn--primary{background-color:var(--cs-amber);background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);background-size:250% 100%;background-position:150% 0;background-repeat:no-repeat;color:var(--cs-on-amber);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 20px -12px rgba(214,155,8,.9)}
+.cs .cs-btn--primary:hover{background-color:var(--cs-amber-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 28px -12px rgba(214,155,8,.95);animation:cs-shine .9s var(--cs-ease)}
+.cs .cs-btn--ghost{border-color:var(--cs-line-2);color:var(--cs-heading);background:var(--cs-ghost)}
+.cs .cs-btn--ghost:hover{border-color:var(--cs-heading);background:var(--cs-ghost-2)}
+.cs .cs-btn--light{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.08)}
+.cs .cs-btn--light:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
+.cs .cs-btn--sm{min-height:42px;padding:0 16px;font-size:14.5px}
+.cs .cs-btn--lg{min-height:54px;padding:0 28px;font-size:16.5px}
+.cs .cs-btn--block{width:100%}
+@keyframes cs-shine{from{background-position:150% 0}to{background-position:-50% 0}}
+
+/* ---------- Cristal esmerilado ---------- */
+.cs .cs-glass{background:var(--cs-glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--cs-glass-line);box-shadow:var(--cs-glass-shadow)}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.cs .cs-glass{background:var(--cs-glass-2)}}
+
+/* ---------- Logo ---------- */
+.cs .cs-logo{display:inline-flex;align-items:center;gap:10px;flex:none;font-weight:800;font-size:20px;line-height:1;letter-spacing:-.03em;color:var(--cs-heading)}
+.cs .cs-logo__mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#17639F,#0A2A4A);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28);transition:transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-logo__mark .cs-i{width:20px;height:20px;stroke-width:2}
+.cs .cs-logo:hover .cs-logo__mark{transform:rotate(-8deg) scale(1.08)}
+.cs .cs-logo__text span{color:var(--cs-amber-ink)}
+.cs .cs-logo--light{color:#fff}
+.cs .cs-logo--light .cs-logo__mark{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.cs .cs-logo--light .cs-logo__text span{color:#F6C231}
+
+/* ---------- Animaciones compartidas ---------- */
+@keyframes cs-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes cs-enter-sm{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cs-pop-in{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cs-pop-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes cs-sheet-in{from{transform:translateY(100%)}to{transform:none}}
+@keyframes cs-sheet-out{from{transform:none}to{transform:translateY(100%)}}
+@keyframes cs-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes cs-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes cs-pick{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+@keyframes cs-shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .cs,.cs *,.cs *::before,.cs *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+
+/* ---------- Pie de página: un solo bloque, con contacto y redes ---------- */
+.cs.cs-footer{--cs-focus:#F6C231;margin-top:clamp(12px,2vw,24px);padding:0 clamp(8px,1.6vw,16px) clamp(8px,1.6vw,16px);scroll-margin-top:calc(var(--cs-header-h,76px) + 8px)}
+.cs .cs-footer__panel{position:relative;overflow:hidden;max-width:calc(var(--cs-max) + 220px);margin-inline:auto;padding:clamp(28px,5vw,60px) clamp(20px,5vw,60px) clamp(20px,3vw,28px);border-radius:clamp(26px,3.4vw,40px);border:1px solid var(--cs-panel-line);color:rgba(255,255,255,.8);background:radial-gradient(900px 420px at 92% -10%,rgba(18,165,207,.3),transparent 62%),radial-gradient(700px 380px at -5% 115%,rgba(18,165,207,.14),transparent 60%),linear-gradient(160deg,var(--cs-panel-1) 0%,var(--cs-panel-2) 62%)}
+/* Donde el navegador lo permite, el pie sube y aparece a medida que entra en pantalla (sin JavaScript) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .cs .cs-footer__panel{animation:cs-enter linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  }
+}
+.cs .cs-footer__grid{display:grid;gap:32px}
+
+.cs .cs-footer__brand p{margin-top:14px;max-width:26em;font-size:16.5px;color:rgba(255,255,255,.78)}
+.cs .cs-footer__brand .cs-logo{font-size:23px}
+.cs .cs-footer__brand .cs-logo__mark{width:38px;height:38px;border-radius:12px}
+.cs .cs-footer__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+.cs .cs-footer__title{margin-bottom:10px;font-size:14px;font-weight:700;letter-spacing:0;color:#F6C231}
+.cs .cs-contact{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 0;color:#fff}
+.cs .cs-contact__icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);transition:background-color var(--cs-t2) ease,color var(--cs-t2) ease,border-color var(--cs-t2) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-contact__icon .cs-i{width:21px;height:21px}
+.cs .cs-contact small{display:block;font-size:12.5px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.62)}
+.cs .cs-contact b{display:block;font-size:15.5px;font-weight:700;line-height:1.3;color:#fff;transition:color var(--cs-t1) ease}
+.cs a.cs-contact:hover .cs-contact__icon{background:#F6C231;border-color:transparent;color:#0A2A4A;transform:translateY(-2px) rotate(-6deg) scale(1.06)}
+.cs a.cs-contact:hover b{color:#F6C231}
+
+/* Enlaces: el subrayado crece desde la izquierda */
+.cs .cs-footer__links{display:grid;gap:2px;justify-items:start}
+.cs .cs-footer__links a{position:relative;display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:15.5px;color:rgba(255,255,255,.86);transition:color var(--cs-t1) ease,transform var(--cs-t2) var(--cs-ease)}
+.cs .cs-footer__links a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:2px;background:#F6C231;transform:scaleX(0);transform-origin:left;transition:transform var(--cs-t2) var(--cs-ease)}
+.cs .cs-footer__links a:hover{color:#F6C231;transform:translateX(4px)}
+.cs .cs-footer__links a:hover::after{transform:scaleX(1)}
+
+.cs .cs-footer__bottom{margin-top:clamp(24px,4vw,40px);padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;color:rgba(255,255,255,.66)}
+
+@media (min-width:640px){
+  .cs .cs-footer__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
+  .cs .cs-footer__brand{grid-column:1/-1}
+}
+@media (min-width:760px){
+  .cs .cs-footer__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  .cs .cs-footer__grid{grid-template-columns:1.5fr 1.15fr 1fr .85fr;gap:40px}
+  .cs .cs-footer__brand{grid-column:auto}
+}
+</style>
+<div class="cs cs-footer" id="contacto">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="cs-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
+<symbol id="cs-i-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3l0 4"/><path d="M8 3l0 4"/><path d="M4 11l16 0"/><path d="M8 15h2v2h-2z"/></symbol>
+<symbol id="cs-i-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M16.5 7.5v.01"/></symbol>
+<symbol id="cs-i-map-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></symbol>
+<symbol id="cs-i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></symbol>
+<symbol id="cs-i-shield-check" viewBox="0 0 24 24"><path d="M9 12l2 2l4 -4"/><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></symbol>
+<symbol id="cs-i-tiktok" viewBox="0 0 24 24"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></symbol>
+<symbol id="cs-i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></symbol>
+</svg>
+  <div class="cs-footer__panel">
+    <div class="cs-footer__grid">
+
+      <div class="cs-footer__brand">
+        <a class="cs-logo cs-logo--light" href="/" aria-label="ContuSeguro, ir al inicio">
+          <span class="cs-logo__mark"><svg class="cs-i cs-i--shield-check" aria-hidden="true" focusable="false"><use href="#cs-i-shield-check"></use></svg></span>
+          <span class="cs-logo__text">Contu<span>Seguro</span></span>
+        </a>
+        <p>Te acompañamos a elegir el seguro que va contigo.</p>
+        <div class="cs-footer__cta">
+          <a class="cs-btn cs-btn--primary" href="/#cotizador" data-cs-go="cotizador">Cotiza ahora<svg class="cs-i cs-i--arrow-right" aria-hidden="true" focusable="false"><use href="#cs-i-arrow-right"></use></svg></a>
+          <a class="cs-btn cs-btn--light" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa%201%20a%201." data-cs-agenda target="_blank" rel="noopener"><svg class="cs-i cs-i--calendar" aria-hidden="true" focusable="false"><use href="#cs-i-calendar"></use></svg>Agenda una asesoría</a>
+        </div>
+      </div>
+
+      <div class="cs-footer__col">
+        <h2 class="cs-footer__title">Contacto</h2>
+        <ul>
+          <li>
+            <a class="cs-contact" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20cotizar%20un%20seguro." target="_blank" rel="noopener">
+              <span class="cs-contact__icon"><svg class="cs-i cs-i--whatsapp" aria-hidden="true" focusable="false"><use href="#cs-i-whatsapp"></use></svg></span>
+              <span><small>WhatsApp</small><b>+57 301 571 9459</b></span>
+            </a>
+          </li>
+          <li>
+            <a class="cs-contact" href="tel:+573015719459">
+              <span class="cs-contact__icon"><svg class="cs-i cs-i--phone" aria-hidden="true" focusable="false"><use href="#cs-i-phone"></use></svg></span>
+              <span><small>Teléfono</small><b>+57 301 571 9459</b></span>
+            </a>
+          </li>
+          <li>
+            <div class="cs-contact cs-hov">
+              <span class="cs-contact__icon"><svg class="cs-i cs-i--map-pin" aria-hidden="true" focusable="false"><use href="#cs-i-map-pin"></use></svg></span>
+              <span><small>Sede</small><b>Manizales, Caldas</b></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cs-footer__col">
+        <h2 class="cs-footer__title">Síguenos</h2>
+        <ul>
+          <li>
+            <a class="cs-contact" href="https://www.instagram.com/contuseguros" target="_blank" rel="noopener">
+              <span class="cs-contact__icon"><svg class="cs-i cs-i--instagram" aria-hidden="true" focusable="false"><use href="#cs-i-instagram"></use></svg></span>
+              <span><small>Instagram</small><b>@contuseguros</b></span>
+            </a>
+          </li>
+          <li>
+            <a class="cs-contact" href="https://www.tiktok.com/@felipe_seguros" target="_blank" rel="noopener">
+              <span class="cs-contact__icon"><svg class="cs-i cs-i--tiktok" aria-hidden="true" focusable="false"><use href="#cs-i-tiktok"></use></svg></span>
+              <span><small>TikTok</small><b>@felipe_seguros</b></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cs-footer__col">
+        <h2 class="cs-footer__title">Explora</h2>
+        <ul class="cs-footer__links">
+          <li><a href="/#cotizador" data-cs-go="cotizador">Cotizador</a></li>
+          <li><a href="/#seguros" data-cs-go="seguros">Nuestros seguros</a></li>
+          <li><a href="/#asesoria" data-cs-go="asesoria">Asesoría 1 a 1</a></li>
+          <li><a href="/certificado-upme/">Certificado UPME</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="cs-footer__bottom">© <span data-cs-year>2026</span> ContuSeguro · Seguros simples para decisiones importantes.</p>
+  </div>
+</div>

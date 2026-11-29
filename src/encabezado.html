@@ -1,0 +1,40 @@
+<div class="cs cs-header" id="cs-header">
+{{sprite}}
+  <div class="cs-header__bar cs-glass">
+    <a class="cs-logo" href="/" aria-label="ContuSeguro, ir al inicio">
+      <span class="cs-logo__mark">{{i:shield-check}}</span>
+      <span class="cs-logo__text">Contu<span>Seguro</span></span>
+    </a>
+
+    <nav class="cs-nav" aria-label="Secciones del sitio">
+      <a href="/#seguros" data-cs-go="seguros">Seguros</a>
+      <a href="/#proceso" data-cs-go="proceso">Cómo funciona</a>
+      <a href="/#asesoria" data-cs-go="asesoria">Asesoría</a>
+      <a href="#contacto" data-cs-go="contacto">Contacto</a>
+    </nav>
+
+    <div class="cs-header__actions">
+      <a class="cs-btn cs-btn--ghost cs-btn--sm cs-header__upme" href="/certificado-upme/">{{i:certificate}}Certificado UPME</a>
+      <a class="cs-btn cs-btn--ghost cs-btn--sm cs-header__wa" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20cotizar%20un%20seguro." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{{i:whatsapp}}<span>WhatsApp</span></a>
+      <button class="cs-theme" type="button" data-cs-theme-toggle aria-label="Cambiar a modo oscuro">{{i:moon}}{{i:sun}}</button>
+      <a class="cs-btn cs-btn--primary cs-btn--sm cs-header__cta" href="/#cotizador" data-cs-go="cotizador">Cotiza ahora</a>
+      <button class="cs-header__toggle" type="button" aria-expanded="false" aria-controls="cs-menu" aria-label="Abrir menú">{{i:menu:cs-ico-open}}{{i:x:cs-ico-close}}</button>
+    </div>
+  </div>
+
+  <div class="cs-menu cs-glass" id="cs-menu" hidden>
+    <a class="cs-menu__link" href="/#seguros" data-cs-go="seguros">Seguros{{i:chevron-right}}</a>
+    <a class="cs-menu__link" href="/#proceso" data-cs-go="proceso">Cómo funciona{{i:chevron-right}}</a>
+    <a class="cs-menu__link" href="/#asesoria" data-cs-go="asesoria">Asesoría{{i:chevron-right}}</a>
+    <a class="cs-menu__link" href="/certificado-upme/">Certificado UPME{{i:chevron-right}}</a>
+    <a class="cs-menu__link" href="#contacto" data-cs-go="contacto">Contacto{{i:chevron-right}}</a>
+    <button class="cs-menu__theme" type="button" role="switch" aria-checked="false" data-cs-theme-toggle>
+      <span>Modo oscuro</span>
+      <span class="cs-switch" aria-hidden="true"></span>
+    </button>
+    <div class="cs-menu__actions">
+      <a class="cs-btn cs-btn--primary cs-btn--block" href="/#cotizador" data-cs-go="cotizador">Cotiza ahora</a>
+      <a class="cs-btn cs-btn--ghost cs-btn--block" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa%201%20a%201." data-cs-agenda target="_blank" rel="noopener">{{i:calendar}}Agenda una asesoría</a>
+    </div>
+  </div>
+</div>
