@@ -1,51 +1,9 @@
-/* ---------- Página de inicio ---------- */
-.cs.cs-home{position:relative;isolation:isolate;width:auto;max-width:none;margin-block-start:calc(var(--cs-header-h,0px)*-1);padding-top:var(--cs-header-h,0px);overflow-x:clip;background-color:var(--cs-page);background-image:linear-gradient(180deg,var(--cs-sky-top) 0,transparent min(1100px,130vh));background-repeat:no-repeat}
-.cs.cs-home > .cs-section:last-child{padding-bottom:clamp(28px,3.4vw,44px)}
-
-/* Brillos de fondo: dos manchas grandes que se desvanecen solas hasta transparente (no hay recortes
-   ni líneas donde terminan) y se desplazan muy despacio. Viven detrás de todo el contenido. */
-.cs.cs-home::before,.cs.cs-home::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
-.cs.cs-home::before{top:-260px;right:-16vw;width:clamp(440px,74vw,1240px);height:clamp(440px,60vw,920px);background:radial-gradient(closest-side,var(--cs-glow-a),transparent);animation:cs-drift-a 24s ease-in-out infinite alternate}
-.cs.cs-home::after{top:clamp(240px,30vw,440px);left:-24vw;width:clamp(400px,62vw,1000px);height:clamp(400px,54vw,860px);background:radial-gradient(closest-side,var(--cs-glow-b),transparent);animation:cs-drift-b 30s ease-in-out infinite alternate}
-@keyframes cs-drift-a{to{transform:translate(-6vw,40px) scale(1.08)}}
-@keyframes cs-drift-b{to{transform:translate(7vw,-30px) scale(1.1)}}
-
-/* ---------- Piezas comunes de la página ---------- */
-.cs .cs-section{padding:clamp(40px,6vw,84px) 0;scroll-margin-top:calc(var(--cs-header-h,76px) - 8px)}
-.cs .cs-section--flush{padding-top:0}
-.cs .cs-head{max-width:720px;margin:0 auto clamp(24px,4vw,44px);text-align:center}
-.cs .cs-head h2{font-size:clamp(28px,16px + 2.2vw,52px);letter-spacing:-.03em}
-.cs .cs-head p{margin-top:12px;font-size:clamp(16px,15px + .3vw,19px);color:var(--cs-muted)}
-.cs .cs-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:7px 14px 7px 11px;border-radius:999px;background:var(--cs-surface-3);color:var(--cs-accent);font-size:13.5px;font-weight:700;line-height:1.2}
-.cs .cs-kicker .cs-i{width:17px;height:17px}
-.cs .cs-kicker--dark{background:rgba(255,255,255,.14);color:#fff}
-.cs .cs-itile{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;flex:none;background:var(--cs-surface-3);color:var(--cs-accent);transition:background-color var(--cs-t2) ease,color var(--cs-t2) ease,transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-itile .cs-i{width:26px;height:26px;stroke-width:1.6}
-.cs .cs-itile--sm{width:42px;height:42px;border-radius:14px}
-.cs .cs-itile--sm .cs-i{width:22px;height:22px;stroke-width:1.7}
-.cs .cs-link{padding:8px 10px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--cs-accent);text-decoration:underline;text-decoration-color:var(--cs-line-3);text-underline-offset:3px;transition:text-decoration-color var(--cs-t1) ease,background-color var(--cs-t1) ease}
-.cs .cs-link:hover{text-decoration-color:currentColor;background:var(--cs-hover)}
-
-/* ---------- Aparición al hacer scroll (solo si hay JavaScript) ----------
-   inicio.js pone el retraso --d para que los elementos de una misma fila entren en cascada
-   y quita estas clases al terminar, para no estorbar a los efectos de cursor. */
-.cs.cs-anim .cs-reveal{opacity:0;transform:translateY(26px);transition:opacity var(--cs-t3) var(--cs-ease),transform var(--cs-t3) var(--cs-ease);transition-delay:var(--d,0ms)}
-.cs.cs-anim .cs-reveal[data-reveal="zoom"]{transform:translateY(18px) scale(.96)}
-.cs.cs-anim .cs-reveal.is-in{opacity:1;transform:none}
+/* ContuSeguro · página de inicio. Va después de base.css y comun.css. */
 
 /* ---------- Hero ---------- */
 .cs .cs-hero{position:relative;padding:clamp(14px,3vw,34px) 0 clamp(36px,6vw,76px)}
 .cs .cs-hero__grid{position:relative;display:grid;gap:clamp(26px,4vw,56px);align-items:center}
 .cs .cs-hero__copy{min-width:0;container-type:inline-size}
-
-/* Entrada al cargar: cada pieza sube y aparece un poco después de la anterior (--i es su turno) */
-.cs .cs-enter{animation:cs-enter .8s var(--cs-ease) backwards;animation-delay:calc(var(--i,0)*85ms + 80ms)}
-.cs .cs-enter--zoom{animation-name:cs-enter-zoom;animation-duration:1s}
-@keyframes cs-enter-zoom{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
-
-.cs .cs-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 14px 7px 10px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.25;color:var(--cs-heading)}
-.cs .cs-eyebrow .cs-i{width:18px;height:18px;color:var(--cs-accent)}
-@media (max-width:400px){.cs .cs-eyebrow{gap:6px;padding:6px 12px 6px 9px;font-size:12.5px}}
 
 /* Titular en dos renglones fijos. El tamaño sigue al ancho de la columna (cqi) para que el segundo
    renglón quepa siempre, también con la frase más larga ("ideal para tu negocio"), sin saltos. */
@@ -54,12 +12,6 @@
 .cs .cs-h1-line > span{display:inline-block;animation:cs-line-up .95s var(--cs-ease) backwards;animation-delay:calc(var(--i,0)*85ms + 80ms)}
 @keyframes cs-line-up{from{transform:translateY(112%)}to{transform:none}}
 @supports not (font-size:1cqi){.cs .cs-h1-line{overflow:visible;white-space:normal}}
-/* La frase resaltada cambia con el tipo de seguro: el texto sube y el marcador se vuelve a trazar */
-.cs .cs-hl{display:inline-block;color:var(--cs-accent);background:linear-gradient(var(--cs-mark),var(--cs-mark)) no-repeat 0 var(--cs-mark-y)/100% var(--cs-mark-h);animation:cs-mark .8s var(--cs-ease) 1.05s backwards}
-.cs .cs-hl.is-swap{animation:cs-swap .5s var(--cs-ease),cs-mark .7s var(--cs-ease) .12s backwards}
-@keyframes cs-mark{from{background-size:0% var(--cs-mark-h)}to{background-size:100% var(--cs-mark-h)}}
-@keyframes cs-swap{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
-.cs .cs-lead{margin-top:16px;max-width:31em;font-size:clamp(16.5px,15px + .45vw,20px);line-height:1.5;color:var(--cs-muted)}
 
 /* Tarjeta de inicio rápido */
 .cs .cs-quick{margin-top:26px;max-width:600px;padding:18px;border-radius:28px}
@@ -147,54 +99,6 @@
 .cs .cs-sum__txt strong{display:block;font-size:16px;line-height:1.25;color:var(--cs-heading)}
 .cs .cs-sum__txt span{display:block;font-size:13.5px;line-height:1.35;color:var(--cs-muted)}
 
-/* Tipos de seguro (paso 1) */
-.cs .cs-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cs .cs-tile{position:relative;display:block;cursor:pointer}
-.cs .cs-tile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.cs .cs-tile__box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:94px;padding:12px 6px;border-radius:20px;border:1.5px solid var(--cs-line);background:var(--cs-surface-2);font-weight:700;font-size:15px;line-height:1.2;color:var(--cs-heading);transition:background-color var(--cs-t1) ease,border-color var(--cs-t1) ease,color var(--cs-t1) ease,box-shadow var(--cs-t2) ease,transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-tile__box .cs-i{width:28px;height:28px;stroke-width:1.6;color:var(--cs-accent)}
-.cs .cs-tile:hover .cs-tile__box{border-color:var(--cs-line-3);transform:translateY(-4px);box-shadow:var(--cs-shadow-sm)}
-.cs .cs-tile:active .cs-tile__box{transform:scale(.96)}
-.cs .cs-tile input:checked + .cs-tile__box{background:var(--cs-fill);border-color:var(--cs-fill);color:var(--cs-on-fill);box-shadow:0 14px 26px -16px rgba(10,42,74,.85);animation:cs-pick .42s var(--cs-spring)}
-.cs .cs-tile input:checked + .cs-tile__box .cs-i{color:var(--cs-fill-icon)}
-.cs .cs-tile input:focus-visible + .cs-tile__box{outline:3px solid var(--cs-focus);outline-offset:3px}
-@media (min-width:720px){.cs .cs-tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
-
-/* Campos: entran en cascada cada vez que aparece su bloque */
-.cs .cs-blocks{display:grid;gap:18px}
-.cs .cs-stack{display:grid;gap:22px}
-.cs .cs-fields{display:grid;gap:16px}
-.cs .cs-field{min-width:0}
-.cs .cs-fields > .cs-field,.cs .cs-stack > .cs-field{animation:cs-enter-sm .45s var(--cs-ease) backwards;animation-delay:calc(var(--k,0)*45ms + 90ms)}
-.cs .cs-fields > :nth-child(2),.cs .cs-stack > :nth-child(2){--k:1}
-.cs .cs-fields > :nth-child(3),.cs .cs-stack > :nth-child(3){--k:2}
-.cs .cs-fields > :nth-child(4),.cs .cs-stack > :nth-child(4){--k:3}
-.cs .cs-fields > :nth-child(5),.cs .cs-stack > :nth-child(5){--k:4}
-.cs .cs-fields > :nth-child(6),.cs .cs-stack > :nth-child(6){--k:5}
-.cs .cs-field.is-shake{animation:cs-shake .4s ease}
-.cs .cs-label{display:block;margin-bottom:7px;font-size:14.5px;font-weight:700;line-height:1.3;color:var(--cs-heading)}
-.cs .cs-control{position:relative}
-.cs .cs-input{display:block;width:100%;height:54px;padding:0 16px;border-radius:16px;border:1.5px solid var(--cs-line-2);background:var(--cs-field);box-shadow:none;outline:0;font-size:16px;font-weight:600;line-height:1.2;color:var(--cs-ink);-webkit-appearance:none;appearance:none;transition:border-color var(--cs-t1) ease,box-shadow var(--cs-t1) ease,background-color var(--cs-t1) ease}
-.cs .cs-input::placeholder{color:var(--cs-soft);font-weight:500;opacity:1}
-.cs .cs-input:hover{border-color:var(--cs-line-3)}
-.cs .cs-input:focus{border-color:var(--cs-focus);box-shadow:0 0 0 4px var(--cs-ring);outline:0}
-.cs .cs-control__pre{position:absolute;left:16px;top:0;height:54px;display:flex;align-items:center;font-weight:700;font-size:16px;color:var(--cs-muted);pointer-events:none}
-.cs .cs-control--pre .cs-input{padding-left:58px}
-.cs .cs-control--money .cs-input{padding-left:34px}
-.cs .cs-control--ok .cs-input{padding-right:46px}
-.cs .cs-control__ok{position:absolute;right:14px;top:16px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--cs-ok);color:var(--cs-on-ok);opacity:0;transform:scale(.3);transition:opacity var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring);pointer-events:none}
-.cs .cs-control__ok .cs-i{width:13px;height:13px;stroke-width:3}
-.cs .cs-field.is-valid .cs-control__ok{opacity:1;transform:none}
-.cs .cs-help{margin-top:6px;font-size:13.5px;line-height:1.35;color:var(--cs-muted)}
-.cs .cs-msg{display:none;margin-top:6px;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--cs-danger)}
-.cs .cs-field.is-invalid .cs-msg{display:block;animation:cs-enter-sm .25s var(--cs-ease)}
-.cs .cs-field.is-invalid .cs-help{display:none}
-.cs .cs-field.is-invalid .cs-input,.cs .cs-field.is-invalid .cs-select__btn{border-color:var(--cs-danger);box-shadow:0 0 0 4px var(--cs-danger-ring)}
-@media (min-width:640px){
-  .cs .cs-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
-  .cs .cs-field--full{grid-column:1/-1}
-}
-
 /* Lista desplegable propia (igual en Windows, macOS, iOS y Android) */
 .cs .cs-select{position:relative}
 .cs .cs-select__btn{display:flex;align-items:center;gap:10px;width:100%;height:54px;padding:0 14px 0 16px;border-radius:16px;border:1.5px solid var(--cs-line-2);background:var(--cs-field);font-size:16px;font-weight:600;line-height:1.2;color:var(--cs-ink);text-align:left;transition:border-color var(--cs-t1) ease,box-shadow var(--cs-t1) ease,background-color var(--cs-t1) ease}
@@ -251,38 +155,6 @@
 .cs .cs-choice input:checked + .cs-choice__box{background:var(--cs-fill);border-color:var(--cs-fill);color:var(--cs-on-fill);animation:cs-pick .4s var(--cs-spring)}
 .cs .cs-choice input:focus-visible + .cs-choice__box{outline:3px solid var(--cs-focus);outline-offset:3px}
 
-/* Autorización de datos */
-.cs .cs-check{position:relative;display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:14px 16px;border-radius:18px;background:var(--cs-surface-2);border:1px solid var(--cs-line);cursor:pointer;transition:border-color var(--cs-t1) ease,background-color var(--cs-t1) ease}
-.cs .cs-check:hover{border-color:var(--cs-line-3)}
-.cs .cs-check input{position:absolute;left:16px;top:14px;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
-.cs .cs-check__box{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex:none;border:1.5px solid var(--cs-line-3);background:var(--cs-field);color:var(--cs-on-fill);transition:background-color var(--cs-t1) ease,border-color var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-check__box .cs-i{width:15px;height:15px;stroke-width:3;opacity:0;transform:scale(.3);transition:opacity var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-check input:checked + .cs-check__box{background:var(--cs-fill);border-color:var(--cs-fill);animation:cs-pick .4s var(--cs-spring)}
-.cs .cs-check input:checked + .cs-check__box .cs-i{opacity:1;transform:none}
-.cs .cs-check input:focus-visible + .cs-check__box{outline:3px solid var(--cs-focus);outline-offset:3px}
-.cs .cs-check__text{font-size:14.5px;line-height:1.45;color:var(--cs-ink)}
-.cs .cs-check.is-invalid{border-color:var(--cs-danger);background:var(--cs-danger-bg);animation:cs-shake .4s ease}
-
-/* Acciones del cotizador */
-.cs .cs-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
-.cs .cs-actions .cs-btn--primary{flex:1 1 200px}
-.cs .cs-note{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;line-height:1.4;color:var(--cs-muted)}
-.cs .cs-note .cs-i{width:17px;height:17px}
-.cs .cs-status{font-size:14.5px;font-weight:700;line-height:1.4;color:var(--cs-danger)}
-.cs .cs-status:not(:empty){margin-top:14px;animation:cs-enter-sm .25s var(--cs-ease)}
-@media (min-width:640px){
-  .cs .cs-actions{justify-content:flex-end}
-  .cs .cs-actions .cs-btn--primary{flex:0 0 auto;min-width:210px}
-  .cs .cs-note{justify-content:flex-end}
-}
-
-/* Pantalla final: el círculo salta y el visto bueno se dibuja */
-.cs .cs-done{padding:clamp(10px,3vw,26px) 0 6px;text-align:center}
-.cs .cs-done__icon{width:72px;height:72px;margin:0 auto 18px;border-radius:24px;display:grid;place-items:center;background:var(--cs-ok-bg);color:var(--cs-ok);animation:cs-pick .6s var(--cs-spring) .12s backwards}
-.cs .cs-done__icon .cs-i{width:38px;height:38px;animation:cs-draw 1s var(--cs-ease) .3s backwards}
-.cs .cs-done p{max-width:440px;margin:10px auto 0;color:var(--cs-muted)}
-.cs .cs-done .cs-actions{justify-content:center}
-
 /* ---------- Nuestros seguros ---------- */
 .cs .cs-cards{display:grid;gap:12px}
 .cs .cs-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:100%;padding:14px 14px 14px 16px;border-radius:22px;background:var(--cs-surface);border:1px solid var(--cs-line);box-shadow:var(--cs-shadow-sm);transition:transform .35s var(--cs-ease),box-shadow .35s ease,border-color var(--cs-t2) ease,background-color var(--cs-t2) ease}
@@ -337,26 +209,6 @@
   .cs .cs-flow__item p{margin-top:4px}
 }
 
-/* ---------- Asesoría 1 a 1 ---------- */
-.cs .cs-advice{--cs-focus:#F6C231;position:relative;overflow:hidden;display:grid;gap:28px;align-items:center;padding:clamp(28px,5vw,60px) clamp(20px,4vw,56px);border-radius:clamp(28px,4vw,44px);border:1px solid var(--cs-panel-line);color:#fff;background:radial-gradient(720px 380px at 94% -5%,rgba(18,165,207,.6),transparent 65%),radial-gradient(520px 320px at -5% 105%,rgba(18,165,207,.22),transparent 60%),linear-gradient(150deg,var(--cs-panel-1) 0%,var(--cs-panel-2) 70%)}
-.cs .cs-advice > *{min-width:0}
-.cs .cs-advice h2{font-size:clamp(27px,18px + 2.2vw,44px);letter-spacing:-.03em;color:#fff}
-.cs .cs-advice > div > p:not(.cs-kicker){margin-top:12px;max-width:30em;font-size:17px;color:rgba(255,255,255,.82)}
-.cs .cs-advice__opts{display:grid;gap:12px}
-.cs .cs-opt{display:flex;align-items:center;gap:14px;padding:14px;border-radius:24px;color:#fff;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:background-color var(--cs-t2) ease,transform .35s var(--cs-ease),border-color var(--cs-t2) ease,box-shadow .35s ease}
-.cs .cs-opt:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 22px 36px -22px rgba(0,0,0,.6)}
-.cs .cs-opt:active{transform:scale(.98)}
-.cs .cs-opt__icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.14);color:#F6C231;transition:transform var(--cs-t2) var(--cs-spring),background-color var(--cs-t2) ease}
-.cs .cs-opt__icon .cs-i{width:26px;height:26px;stroke-width:1.6}
-.cs .cs-opt:hover .cs-opt__icon{background:rgba(255,255,255,.24);transform:scale(1.08) rotate(-5deg)}
-.cs .cs-opt__txt{flex:1;min-width:0}
-.cs .cs-opt__txt strong{display:block;font-size:17px;line-height:1.25}
-.cs .cs-opt__txt span{display:block;margin-top:2px;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.78)}
-.cs .cs-opt__go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:#F6C231;color:#0A2A4A;transition:transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-opt__go .cs-i{width:19px;height:19px}
-.cs .cs-opt:hover .cs-opt__go{transform:translateX(4px) scale(1.06)}
-@media (min-width:900px){.cs .cs-advice{grid-template-columns:1.05fr .95fr;gap:48px}}
-
 /* ---------- Beneficios ---------- */
 .cs .cs-benefits{display:grid;gap:12px}
 .cs .cs-benefit{display:flex;align-items:flex-start;gap:16px;height:100%;padding:20px;border-radius:24px;background:var(--cs-surface);border:1px solid var(--cs-line);transition:transform .35s var(--cs-ease),box-shadow .35s ease,border-color var(--cs-t2) ease}
@@ -402,14 +254,6 @@
 .cs.cs-anim .cs-chat.is-seq .is-typing .cs-typing{display:inline-flex;animation:cs-pop-in .25s var(--cs-spring)}
 .cs.cs-anim .cs-chat.is-seq .is-shown .cs-bubble{visibility:visible;animation:cs-bubble-in .55s var(--cs-spring)}
 
-/* ---------- Cierre ---------- */
-.cs .cs-cta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(26px,4vw,46px) clamp(22px,4vw,54px);border-radius:clamp(26px,3.6vw,40px);color:#fff;background:linear-gradient(110deg,#0B5E9C 0%,#0D79B0 55%,#0F8FBD 100%)}
-.cs .cs-cta::before{content:"";position:absolute;right:-18%;top:-70%;width:76%;height:240%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent);pointer-events:none;animation:cs-drift-b 12s ease-in-out infinite alternate}
-.cs .cs-cta > *{position:relative}
-.cs .cs-cta h2{font-size:clamp(26px,18px + 2vw,42px);letter-spacing:-.03em;color:#fff}
-.cs .cs-cta p{margin-top:6px;font-size:17px;color:rgba(255,255,255,.9)}
-@media (min-width:760px){.cs .cs-cta{flex-direction:row;align-items:center;justify-content:space-between}}
-
 /* ---------- Teléfonos muy angostos ---------- */
 @media (max-width:379px){
   .cs .cs-chip{gap:6px;padding:0 4px;font-size:14px}
@@ -418,8 +262,4 @@
   .cs .cs-steps{gap:6px}
   .cs .cs-steps__item{gap:7px;font-size:13.5px}
   .cs .cs-steps__dot{width:30px;height:30px}
-  .cs .cs-opt{gap:10px;padding:12px}
-  .cs .cs-opt__icon{width:44px;height:44px;border-radius:14px}
-  .cs .cs-opt__go{width:32px;height:32px}
-  .cs .cs-opt__txt strong{font-size:16px}
 }

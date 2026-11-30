@@ -28,10 +28,11 @@ function sprite(...chunks) {
 
 // Un fragmento = [guion inicial opcional] + estilos + HTML + guion.
 // "nombre.antes.js" corre antes de pintar nada (configuración y tema); "nombre.js" corre al final.
-function fragment(title, name) {
-  const css = read(`${name}.css`);
+// "shared" son los archivos comunes que van delante de los propios: { css: [...], js: [...] }.
+function fragment(title, name, shared = {}) {
+  const css = [...(shared.css || []), `${name}.css`].filter(exists).map(read).join('\n\n');
+  const js = [...(shared.js || []), `${name}.js`].filter(exists).map(read).join('\n\n');
   const before = exists(`${name}.antes.js`) ? read(`${name}.antes.js`) : '';
-  const js = exists(`${name}.js`) ? read(`${name}.js`) : '';
   let html = read(`${name}.html`).replace(/\{\{i:([a-z0-9-]+)(?::([a-z0-9_ -]+))?\}\}/g, (_, icon, extra) => svg(icon, extra));
   html = html.replace('{{sprite}}', sprite(html, js));
   const parts = [`<!-- ContuSeguro · ${title} -->`];
@@ -52,10 +53,17 @@ function check(name, code) {
   if (problems.length) throw new Error(`${name}: ${problems.join('; ')}`);
 }
 
+// Archivos compartidos, en el orden en que van delante de los propios de cada página:
+//   comun.css / comun.js  todas las páginas (fondo, secciones, entradas, reglas de formulario, "Volver")
+//   formulario.css        páginas con formulario (inicio y Certificado UPME)
+//   interna.css           páginas internas (encabezado de página y botón "Volver")
+const js = ['comun.js'];
 const files = {
   '1-encabezado.html': fragment('Encabezado (parte de plantilla "Header")', 'encabezado'),
-  '2-inicio.html': fragment('Página de inicio (bloque "HTML personalizado")', 'inicio'),
+  '2-inicio.html': fragment('Página de inicio (bloque "HTML personalizado")', 'inicio', { css: ['comun.css', 'formulario.css'], js }),
   '3-pie-de-pagina.html': fragment('Pie de página (parte de plantilla "Footer")', 'pie'),
+  '4-certificado-upme.html': fragment('Página "Certificado UPME" (bloque "HTML personalizado")', 'upme', { css: ['comun.css', 'formulario.css', 'interna.css'], js }),
+  '5-contacto.html': fragment('Página "Contacto" (bloque "HTML personalizado")', 'contacto', { css: ['comun.css', 'interna.css'], js }),
 };
 
 mkdirSync(join(here, 'wordpress'), { recursive: true });
@@ -66,13 +74,15 @@ for (const [name, code] of Object.entries(files)) {
 }
 
 // Vista previa local: imita la estructura que WordPress pone alrededor de los fragmentos
-// (incluida la clase "home" del <body>, que es la que habilita el modo oscuro).
-const preview = `<!doctype html>
+// (incluida la clase del <body>, que es la que habilita el modo oscuro en cada página).
+// "up" es el camino desde la página hasta la carpeta de la vista previa: '' en la portada, '../' en las demás.
+function preview({ title, bodyClass, content, up }) {
+  return `<!doctype html>
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ContuSeguro | Seguros para ti y tu familia</title>
+<title>${title}</title>
 <!-- VISTA PREVIA. Este archivo no se pega en WordPress: usa los de la carpeta "wordpress". -->
 <!-- Es una demostración: se pide a los buscadores que no la indexen, para no competir con el sitio real. -->
 <meta name="robots" content="noindex, nofollow">
@@ -84,32 +94,52 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#fff;font-family:Lato,Arial,sans-serif}
 </style>
 </head>
-<body class="home">
+<body class="${bodyClass}">
 <div class="wp-site-blocks">
 <header class="site-header wp-block-template-part">
 ${files['1-encabezado.html']}</header>
 <main>
 <div class="entry-content">
-${files['2-inicio.html']}</div>
+${content}</div>
 </main>
 <footer class="site-footer wp-block-template-part">
 ${files['3-pie-de-pagina.html']}</footer>
 </div>
 <script>
-/* Solo en la vista previa: los enlaces a otras páginas abren el sitio publicado. */
-document.addEventListener('click', function (e) {
-  var a = e.target.closest ? e.target.closest('a[href^="/"]') : null;
-  if (!a || e.defaultPrevented) return;
-  e.preventDefault();
-  var path = a.getAttribute('href');
-  if (path === '/') window.scrollTo({ top: 0, behavior: 'smooth' });
-  else window.open('https://contuseguro.com' + path, '_blank', 'noopener');
-});
+/* Solo en la vista previa: los enlaces del sitio ("/", "/contacto/"...) se llevan a las páginas de esta
+   demostración; cualquier otro abre el sitio publicado. */
+(function () {
+  var up = '${up}';
+  var local = window.location.protocol === 'file:';
+  var pages = { '/': '', '/certificado-upme/': 'certificado-upme/', '/contacto/': 'contacto/' };
+  var links = document.querySelectorAll('a[href^="/"]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var parts = /^([^?#]*)(.*)$/.exec(a.getAttribute('href'));
+    if (Object.prototype.hasOwnProperty.call(pages, parts[1])) {
+      a.setAttribute('href', (up + pages[parts[1]] + (local ? 'index.html' : '') || './') + parts[2]);
+    } else {
+      a.setAttribute('href', 'https://contuseguro.com' + parts[1] + parts[2]);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    }
+  }
+})();
 </script>
 </body>
 </html>
 `;
-writeFileSync(join(here, 'vista-previa.html'), preview);
-// La misma vista previa como portada del enlace público (GitHub Pages sirve index.html).
-writeFileSync(join(here, 'index.html'), preview);
-console.log(`vista-previa.html e index.html  ${(Buffer.byteLength(preview) / 1024).toFixed(1)} KB`);
+}
+
+const previews = {
+  'index.html': preview({ title: 'ContuSeguro | Seguros para ti y tu familia', bodyClass: 'home', content: files['2-inicio.html'], up: '' }),
+  'certificado-upme/index.html': preview({ title: 'Certificado UPME | ContuSeguro', bodyClass: 'page page-id-32', content: files['4-certificado-upme.html'], up: '../' }),
+  'contacto/index.html': preview({ title: 'Contacto | ContuSeguro', bodyClass: 'page page-id-17', content: files['5-contacto.html'], up: '../' }),
+};
+// La portada se guarda dos veces: index.html (la que muestra el enlace público) y vista-previa.html.
+previews['vista-previa.html'] = previews['index.html'];
+for (const [name, code] of Object.entries(previews)) {
+  mkdirSync(dirname(join(here, name)), { recursive: true });
+  writeFileSync(join(here, name), code);
+  console.log(`${name}  ${(Buffer.byteLength(code) / 1024).toFixed(1)} KB`);
+}

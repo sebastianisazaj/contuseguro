@@ -1,0 +1,657 @@
+<!-- ContuSeguro · Página "Contacto" (bloque "HTML personalizado") -->
+<style>
+/* ContuSeguro · base compartida: variables, reinicio y piezas comunes.
+   Todo vive bajo la clase .cs para no chocar con el tema de WordPress.
+   Este bloque se repite al inicio de cada fragmento (encabezado, contenido de la página y pie), así que
+   en cada página aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
+   su regla debe ser más específica, por ejemplo ".cs.cs-header .cs-header__cta"; con ".cs .algo" a secas
+   la pisa la copia de este bloque que viene después.
+   Colores: nunca van fijos en los componentes, siempre por variable, para que el modo oscuro los cambie. */
+@font-face{font-family:"CS Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url("/wp-content/themes/hostinger-ai-theme/assets/fonts/Manrope-Variable.ttf") format("truetype")}
+
+/* ---------- Modo claro ---------- */
+.cs{
+  --cs-page:#fff;
+  --cs-surface:#fff;
+  --cs-surface-2:#F4FAFD;
+  --cs-surface-3:#E8F5FB;
+  --cs-raised:#fff;
+  --cs-track:#D3EBF6;
+  --cs-heading:#0E3A66;
+  --cs-ink:#12314F;
+  --cs-muted:#516B82;
+  --cs-soft:#5C748A;
+  --cs-accent:#0B5E9C;
+  --cs-amber:#F6C231;
+  --cs-amber-2:#FACD4B;
+  --cs-amber-ink:#E3A90F;
+  --cs-on-amber:#0A2A4A;
+  --cs-fill:#0E3A66;
+  --cs-on-fill:#fff;
+  --cs-fill-icon:#F6C231;
+  --cs-done:#0E3A66;
+  --cs-on-done:#fff;
+  --cs-line:rgba(14,58,102,.12);
+  --cs-line-2:rgba(14,58,102,.22);
+  --cs-line-3:rgba(14,58,102,.42);
+  --cs-hover:rgba(14,58,102,.07);
+  --cs-ghost:rgba(255,255,255,.6);
+  --cs-ghost-2:#fff;
+  --cs-glass:rgba(255,255,255,.66);
+  --cs-glass-2:rgba(255,255,255,.9);
+  --cs-glass-line:rgba(255,255,255,.72);
+  --cs-glass-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px rgba(14,58,102,.06),0 18px 40px -22px rgba(10,42,74,.38);
+  --cs-glass-shadow-2:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(14,58,102,.08),0 20px 44px -20px rgba(10,42,74,.45);
+  --cs-chip:rgba(255,255,255,.78);
+  --cs-info:rgba(232,245,251,.8);
+  --cs-field:#fff;
+  --cs-field-off:#F4FAFD;
+  --cs-danger:#BF3320;
+  --cs-danger-bg:#FDF3F1;
+  --cs-danger-ring:rgba(191,51,32,.12);
+  --cs-ok:#0B7350;
+  --cs-on-ok:#fff;
+  --cs-ok-bg:#E5F5EE;
+  --cs-warn:#8A6200;
+  --cs-warn-bg:#FFF3CC;
+  --cs-wa:#1DAA57;
+  --cs-focus:#1289C9;
+  --cs-ring:rgba(18,137,201,.16);
+  --cs-shadow-sm:0 1px 2px rgba(10,42,74,.05),0 6px 16px -8px rgba(10,42,74,.14);
+  --cs-shadow-md:0 2px 6px rgba(10,42,74,.05),0 24px 48px -24px rgba(10,42,74,.3);
+  --cs-shadow-lg:0 30px 60px -32px rgba(10,42,74,.5);
+  --cs-sky-top:#E3F3FB;
+  --cs-glow-a:rgba(18,165,207,.34);
+  --cs-glow-b:rgba(246,194,49,.3);
+  --cs-mark:rgba(246,194,49,.62);
+  --cs-mark-h:.3em;
+  --cs-mark-y:84%;
+  --cs-band:linear-gradient(180deg,#E6F4FB 0%,#F2F9FD 100%);
+  --cs-dash:rgba(11,94,156,.34);
+  --cs-photo:linear-gradient(160deg,#CDE8F5,#EAF6FB);
+  --cs-bubble:#fff;
+  --cs-bubble-2:#DDF0F9;
+  --cs-panel-1:#0E3A66;
+  --cs-panel-2:#0A2A4A;
+  --cs-panel-line:rgba(255,255,255,0);
+  --cs-backdrop:rgba(10,42,74,.4);
+
+  /* Movimiento: un solo juego de curvas y tiempos para todo el sitio */
+  --cs-ease:cubic-bezier(.2,.7,.2,1);
+  --cs-spring:cubic-bezier(.34,1.56,.64,1);
+  --cs-t1:.16s;
+  --cs-t2:.3s;
+  --cs-t3:.7s;
+
+  --cs-gutter:clamp(16px,4vw,32px);
+  --cs-max:clamp(1180px,70vw,1440px);
+  font-family:"CS Manrope",Manrope,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  font-weight:500;
+  color:var(--cs-ink);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+/* ---------- Modo oscuro (lo activa el encabezado poniendo data-cs-theme="dark" en <html>) ---------- */
+html[data-cs-theme="dark"] .cs{
+  --cs-page:#0D1724;
+  --cs-surface:#15263A;
+  --cs-surface-2:#1A2E45;
+  --cs-surface-3:#203A57;
+  --cs-raised:#24415F;
+  --cs-track:#27405C;
+  --cs-heading:#F3F7FB;
+  --cs-ink:#D9E4EE;
+  --cs-muted:#9DB1C4;
+  --cs-soft:#8097AC;
+  --cs-accent:#79C8F5;
+  --cs-amber:#FFD24A;
+  --cs-amber-2:#FFDD73;
+  --cs-amber-ink:#FFD24A;
+  --cs-on-amber:#0A2A4A;
+  --cs-fill:#FFD24A;
+  --cs-on-fill:#0A2A4A;
+  --cs-fill-icon:#0A2A4A;
+  --cs-done:#2C5480;
+  --cs-on-done:#fff;
+  --cs-line:rgba(255,255,255,.09);
+  --cs-line-2:rgba(255,255,255,.17);
+  --cs-line-3:rgba(255,255,255,.34);
+  --cs-hover:rgba(255,255,255,.08);
+  --cs-ghost:rgba(255,255,255,.05);
+  --cs-ghost-2:rgba(255,255,255,.12);
+  --cs-glass:rgba(21,38,58,.62);
+  --cs-glass-2:rgba(17,31,48,.92);
+  --cs-glass-line:rgba(255,255,255,.12);
+  --cs-glass-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(0,0,0,.2),0 20px 44px -22px rgba(0,0,0,.7);
+  --cs-glass-shadow-2:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(0,0,0,.25),0 24px 48px -20px rgba(0,0,0,.8);
+  --cs-chip:rgba(255,255,255,.05);
+  --cs-info:rgba(255,255,255,.06);
+  --cs-field:#0F1C2B;
+  --cs-field-off:#132335;
+  --cs-danger:#FF8F80;
+  --cs-danger-bg:rgba(255,143,128,.1);
+  --cs-danger-ring:rgba(255,143,128,.18);
+  --cs-ok:#3DD6A0;
+  --cs-on-ok:#06281C;
+  --cs-ok-bg:rgba(61,214,160,.14);
+  --cs-warn:#FFD24A;
+  --cs-warn-bg:rgba(255,210,74,.14);
+  --cs-wa:#3BD67B;
+  --cs-focus:#5CC1F5;
+  --cs-ring:rgba(92,193,245,.22);
+  --cs-shadow-sm:0 1px 2px rgba(0,0,0,.3),0 8px 18px -10px rgba(0,0,0,.55);
+  --cs-shadow-md:0 2px 6px rgba(0,0,0,.3),0 28px 56px -26px rgba(0,0,0,.75);
+  --cs-shadow-lg:0 34px 64px -30px rgba(0,0,0,.85);
+  --cs-sky-top:#13273F;
+  --cs-glow-a:rgba(18,165,207,.24);
+  --cs-glow-b:rgba(246,194,49,.11);
+  --cs-mark:#FFD24A;
+  --cs-mark-h:.09em;
+  --cs-mark-y:97%;
+  --cs-band:linear-gradient(180deg,#14263B 0%,#101D2D 100%);
+  --cs-dash:rgba(121,200,245,.4);
+  --cs-photo:linear-gradient(160deg,#1B3550,#12233A);
+  --cs-bubble:#1A2E45;
+  --cs-bubble-2:#1C4460;
+  --cs-panel-1:#17477B;
+  --cs-panel-2:#0F2D50;
+  --cs-panel-line:rgba(255,255,255,.1);
+  --cs-backdrop:rgba(0,0,0,.6);
+}
+
+/* ---------- Reinicio suave (especificidad baja: lo pisa cualquier regla ".cs .algo") ---------- */
+.cs,.cs *,.cs *::before,.cs *::after{box-sizing:border-box}
+.cs :where(h1,h2,h3,h4,p,ul,ol,li,figure,blockquote){margin:0;padding:0;border:0}
+.cs :where(h1,h2,h3,h4){font-family:inherit;font-weight:800;line-height:1.14;letter-spacing:-.022em;color:var(--cs-heading);text-wrap:balance}
+.cs :where(ul,ol){list-style:none}
+.cs :where(a){color:inherit;text-decoration:none}
+.cs :where(img,svg){display:block}
+.cs :where(img){max-width:100%;height:auto}
+.cs :where(button,input){font:inherit;color:inherit;margin:0}
+.cs :where(button){background:none;border:0;padding:0;cursor:pointer}
+.cs :where(strong,b){font-weight:800}
+.cs :where(a,button){-webkit-tap-highlight-color:transparent}
+.cs :where(a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible){outline:3px solid var(--cs-focus);outline-offset:3px}
+.cs [hidden]{display:none!important}
+
+/* ---------- Íconos de línea (sin relleno) ---------- */
+.cs .cs-i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transform-box:fill-box;transform-origin:center;transition:transform var(--cs-t2) var(--cs-spring),color var(--cs-t1) ease,opacity var(--cs-t1) ease}
+
+/* Al pasar el cursor (o llegar con el teclado) el ícono se vuelve a dibujar y hace un gesto corto.
+   Las flechas y los controles (cerrar, buscar, desplegar) no se redibujan: solo se desplazan. */
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i:not(.cs-i--arrow-right,.cs-i--arrow-left,.cs-i--chevron-down,.cs-i--chevron-right,.cs-i--check,.cs-i--x,.cs-i--menu,.cs-i--search,.cs-i--sun,.cs-i--moon){animation:cs-draw .8s var(--cs-ease),cs-g-pop .5s var(--cs-ease)}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i.cs-i--car{animation:cs-draw .8s var(--cs-ease),cs-g-drive .7s var(--cs-ease)}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i.cs-i--motorbike{animation:cs-draw .8s var(--cs-ease),cs-g-wheelie .7s var(--cs-ease)}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i.cs-i--home{animation:cs-draw .8s var(--cs-ease),cs-g-hop .6s var(--cs-ease)}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i.cs-i--heartbeat{animation:cs-draw .8s var(--cs-ease),cs-g-beat .8s ease}
+.cs :is(a,button,label,.cs-hov):is(:hover,:focus-visible) .cs-i:is(.cs-i--whatsapp,.cs-i--phone,.cs-i--calendar,.cs-i--certificate){animation:cs-draw .8s var(--cs-ease),cs-g-ring .7s ease}
+.cs :is(a,button):is(:hover,:focus-visible) .cs-i--arrow-right{transform:translateX(4px)}
+.cs :is(a,button):is(:hover,:focus-visible) .cs-i--arrow-left{transform:translateX(-4px)}
+.cs :is(a,button):is(:hover,:focus-visible) .cs-i--chevron-right{transform:translateX(3px)}
+
+@keyframes cs-draw{from{stroke-dasharray:240;stroke-dashoffset:240}to{stroke-dasharray:240;stroke-dashoffset:0}}
+@keyframes cs-g-pop{0%,100%{transform:none}45%{transform:scale(1.14)}}
+@keyframes cs-g-drive{0%,100%{transform:none}35%{transform:translateX(3px) rotate(-4deg)}70%{transform:translateX(-1px)}}
+@keyframes cs-g-wheelie{0%,100%{transform:none}45%{transform:rotate(-14deg) translateY(-1px)}}
+@keyframes cs-g-hop{0%,100%{transform:none}40%{transform:translateY(-3px) scale(1.08)}}
+@keyframes cs-g-beat{0%,100%{transform:none}20%{transform:scale(1.18)}40%{transform:scale(.98)}60%{transform:scale(1.1)}}
+@keyframes cs-g-ring{0%,100%{transform:none}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+
+/* ---------- Ancho de contenido ---------- */
+.cs .cs-wrap{width:100%;max-width:calc(var(--cs-max) + var(--cs-gutter)*2);margin-inline:auto;padding-inline:var(--cs-gutter)}
+
+/* ---------- Botones ---------- */
+.cs .cs-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:transform var(--cs-t2) var(--cs-spring),box-shadow var(--cs-t2) ease,background-color var(--cs-t1) ease,border-color var(--cs-t1) ease,color var(--cs-t1) ease}
+.cs .cs-btn:hover{transform:translateY(-2px)}
+.cs .cs-btn:active{transform:scale(.97);transition-duration:.08s}
+.cs .cs-btn .cs-i{width:1.2em;height:1.2em}
+/* El brillo que cruza el botón es una capa de su propio fondo: así no hay que recortar el botón
+   (recortarlo dejaría que se encogiera por debajo de su texto y lo cortara). */
+.cs .cs-btn--primary{background-color:var(--cs-amber);background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);background-size:250% 100%;background-position:150% 0;background-repeat:no-repeat;color:var(--cs-on-amber);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 20px -12px rgba(214,155,8,.9)}
+.cs .cs-btn--primary:hover{background-color:var(--cs-amber-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 28px -12px rgba(214,155,8,.95);animation:cs-shine .9s var(--cs-ease)}
+.cs .cs-btn--ghost{border-color:var(--cs-line-2);color:var(--cs-heading);background:var(--cs-ghost)}
+.cs .cs-btn--ghost:hover{border-color:var(--cs-heading);background:var(--cs-ghost-2)}
+.cs .cs-btn--light{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.08)}
+.cs .cs-btn--light:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
+.cs .cs-btn--sm{min-height:42px;padding:0 16px;font-size:14.5px}
+.cs .cs-btn--lg{min-height:54px;padding:0 28px;font-size:16.5px}
+.cs .cs-btn--block{width:100%}
+@keyframes cs-shine{from{background-position:150% 0}to{background-position:-50% 0}}
+
+/* ---------- Cristal esmerilado ---------- */
+.cs .cs-glass{background:var(--cs-glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--cs-glass-line);box-shadow:var(--cs-glass-shadow)}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.cs .cs-glass{background:var(--cs-glass-2)}}
+
+/* ---------- Logo ---------- */
+.cs .cs-logo{display:inline-flex;align-items:center;gap:10px;flex:none;font-weight:800;font-size:20px;line-height:1;letter-spacing:-.03em;color:var(--cs-heading)}
+.cs .cs-logo__mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#17639F,#0A2A4A);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28);transition:transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-logo__mark .cs-i{width:20px;height:20px;stroke-width:2}
+.cs .cs-logo:hover .cs-logo__mark{transform:rotate(-8deg) scale(1.08)}
+.cs .cs-logo__text span{color:var(--cs-amber-ink)}
+.cs .cs-logo--light{color:#fff}
+.cs .cs-logo--light .cs-logo__mark{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.cs .cs-logo--light .cs-logo__text span{color:#F6C231}
+
+/* ---------- Animaciones compartidas ---------- */
+@keyframes cs-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes cs-enter-sm{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cs-pop-in{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cs-pop-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes cs-sheet-in{from{transform:translateY(100%)}to{transform:none}}
+@keyframes cs-sheet-out{from{transform:none}to{transform:translateY(100%)}}
+@keyframes cs-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes cs-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes cs-pick{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+@keyframes cs-shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .cs,.cs *,.cs *::before,.cs *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+
+/* ContuSeguro · piezas que comparten la página de inicio y las páginas internas.
+   Va después de base.css en cada una de esas páginas. */
+
+/* ---------- Vista de página ---------- */
+.cs.cs-view{position:relative;isolation:isolate;width:auto;max-width:none;margin-block-start:calc(var(--cs-header-h,0px)*-1);padding-top:var(--cs-header-h,0px);overflow-x:clip;background-color:var(--cs-page);background-image:linear-gradient(180deg,var(--cs-sky-top) 0,transparent min(1100px,130vh));background-repeat:no-repeat}
+.cs.cs-view > .cs-section:last-child{padding-bottom:clamp(28px,3.4vw,44px)}
+
+/* Brillos de fondo: dos manchas grandes que se desvanecen solas hasta transparente (no hay recortes
+   ni líneas donde terminan) y se desplazan muy despacio. Viven detrás de todo el contenido. */
+.cs.cs-view::before,.cs.cs-view::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.cs.cs-view::before{top:-260px;right:-16vw;width:clamp(440px,74vw,1240px);height:clamp(440px,60vw,920px);background:radial-gradient(closest-side,var(--cs-glow-a),transparent);animation:cs-drift-a 24s ease-in-out infinite alternate}
+.cs.cs-view::after{top:clamp(240px,30vw,440px);left:-24vw;width:clamp(400px,62vw,1000px);height:clamp(400px,54vw,860px);background:radial-gradient(closest-side,var(--cs-glow-b),transparent);animation:cs-drift-b 30s ease-in-out infinite alternate}
+@keyframes cs-drift-a{to{transform:translate(-6vw,40px) scale(1.08)}}
+@keyframes cs-drift-b{to{transform:translate(7vw,-30px) scale(1.1)}}
+
+/* ---------- Piezas comunes de la página ---------- */
+.cs .cs-section{padding:clamp(40px,6vw,84px) 0;scroll-margin-top:calc(var(--cs-header-h,76px) - 8px)}
+.cs .cs-section--flush{padding-top:0}
+.cs .cs-head{max-width:720px;margin:0 auto clamp(24px,4vw,44px);text-align:center}
+.cs .cs-head h2{font-size:clamp(28px,16px + 2.2vw,52px);letter-spacing:-.03em}
+.cs .cs-head p{margin-top:12px;font-size:clamp(16px,15px + .3vw,19px);color:var(--cs-muted)}
+.cs .cs-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:7px 14px 7px 11px;border-radius:999px;background:var(--cs-surface-3);color:var(--cs-accent);font-size:13.5px;font-weight:700;line-height:1.2}
+.cs .cs-kicker .cs-i{width:17px;height:17px}
+.cs .cs-kicker--dark{background:rgba(255,255,255,.14);color:#fff}
+.cs .cs-itile{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;flex:none;background:var(--cs-surface-3);color:var(--cs-accent);transition:background-color var(--cs-t2) ease,color var(--cs-t2) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-itile .cs-i{width:26px;height:26px;stroke-width:1.6}
+.cs .cs-itile--sm{width:42px;height:42px;border-radius:14px}
+.cs .cs-itile--sm .cs-i{width:22px;height:22px;stroke-width:1.7}
+.cs .cs-link{padding:8px 10px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--cs-accent);text-decoration:underline;text-decoration-color:var(--cs-line-3);text-underline-offset:3px;transition:text-decoration-color var(--cs-t1) ease,background-color var(--cs-t1) ease}
+.cs .cs-link:hover{text-decoration-color:currentColor;background:var(--cs-hover)}
+
+/* ---------- Aparición al hacer scroll (solo si hay JavaScript) ----------
+   comun.js pone el retraso --d para que los elementos de una misma fila entren en cascada
+   y quita estas clases al terminar, para no estorbar a los efectos de cursor. */
+.cs.cs-anim .cs-reveal{opacity:0;transform:translateY(26px);transition:opacity var(--cs-t3) var(--cs-ease),transform var(--cs-t3) var(--cs-ease);transition-delay:var(--d,0ms)}
+.cs.cs-anim .cs-reveal[data-reveal="zoom"]{transform:translateY(18px) scale(.96)}
+.cs.cs-anim .cs-reveal.is-in{opacity:1;transform:none}
+
+/* ---------- Entrada al cargar ----------
+   Cada pieza sube y aparece un poco después de la anterior (--i es su turno). */
+.cs .cs-enter{animation:cs-enter .8s var(--cs-ease) backwards;animation-delay:calc(var(--i,0)*85ms + 80ms)}
+.cs .cs-enter--zoom{animation-name:cs-enter-zoom;animation-duration:1s}
+@keyframes cs-enter-zoom{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+.cs .cs-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 14px 7px 10px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.25;color:var(--cs-heading)}
+.cs .cs-eyebrow .cs-i{width:18px;height:18px;color:var(--cs-accent)}
+@media (max-width:400px){.cs .cs-eyebrow{gap:6px;padding:6px 12px 6px 9px;font-size:12.5px}}
+/* Frase resaltada de un titular: el marcador se traza al cargar. En el inicio cambia con el tipo de
+   seguro (.is-swap): el texto sube y el marcador se vuelve a trazar. */
+.cs .cs-hl{display:inline-block;color:var(--cs-accent);background:linear-gradient(var(--cs-mark),var(--cs-mark)) no-repeat 0 var(--cs-mark-y)/100% var(--cs-mark-h);animation:cs-mark .8s var(--cs-ease) 1.05s backwards}
+.cs .cs-hl.is-swap{animation:cs-swap .5s var(--cs-ease),cs-mark .7s var(--cs-ease) .12s backwards}
+@keyframes cs-mark{from{background-size:0% var(--cs-mark-h)}to{background-size:100% var(--cs-mark-h)}}
+@keyframes cs-swap{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+.cs .cs-lead{margin-top:16px;max-width:31em;font-size:clamp(16.5px,15px + .45vw,20px);line-height:1.5;color:var(--cs-muted)}
+
+/* ---------- Asesoría 1 a 1 ---------- */
+.cs .cs-advice{--cs-focus:#F6C231;position:relative;overflow:hidden;display:grid;gap:28px;align-items:center;padding:clamp(28px,5vw,60px) clamp(20px,4vw,56px);border-radius:clamp(28px,4vw,44px);border:1px solid var(--cs-panel-line);color:#fff;background:radial-gradient(720px 380px at 94% -5%,rgba(18,165,207,.6),transparent 65%),radial-gradient(520px 320px at -5% 105%,rgba(18,165,207,.22),transparent 60%),linear-gradient(150deg,var(--cs-panel-1) 0%,var(--cs-panel-2) 70%)}
+.cs .cs-advice > *{min-width:0}
+.cs .cs-advice h2{font-size:clamp(27px,18px + 2.2vw,44px);letter-spacing:-.03em;color:#fff}
+.cs .cs-advice > div > p:not(.cs-kicker){margin-top:12px;max-width:30em;font-size:17px;color:rgba(255,255,255,.82)}
+.cs .cs-advice__opts{display:grid;gap:12px}
+.cs .cs-opt{display:flex;align-items:center;gap:14px;padding:14px;border-radius:24px;color:#fff;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:background-color var(--cs-t2) ease,transform .35s var(--cs-ease),border-color var(--cs-t2) ease,box-shadow .35s ease}
+.cs .cs-opt:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 22px 36px -22px rgba(0,0,0,.6)}
+.cs .cs-opt:active{transform:scale(.98)}
+.cs .cs-opt__icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.14);color:#F6C231;transition:transform var(--cs-t2) var(--cs-spring),background-color var(--cs-t2) ease}
+.cs .cs-opt__icon .cs-i{width:26px;height:26px;stroke-width:1.6}
+.cs .cs-opt:hover .cs-opt__icon{background:rgba(255,255,255,.24);transform:scale(1.08) rotate(-5deg)}
+.cs .cs-opt__txt{flex:1;min-width:0}
+.cs .cs-opt__txt strong{display:block;font-size:17px;line-height:1.25}
+.cs .cs-opt__txt span{display:block;margin-top:2px;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.78)}
+.cs .cs-opt__go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:#F6C231;color:#0A2A4A;transition:transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-opt__go .cs-i{width:19px;height:19px}
+.cs .cs-opt:hover .cs-opt__go{transform:translateX(4px) scale(1.06)}
+@media (min-width:900px){.cs .cs-advice{grid-template-columns:1.05fr .95fr;gap:48px}}
+
+/* ---------- Cierre ---------- */
+.cs .cs-cta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(26px,4vw,46px) clamp(22px,4vw,54px);border-radius:clamp(26px,3.6vw,40px);color:#fff;background:linear-gradient(110deg,#0B5E9C 0%,#0D79B0 55%,#0F8FBD 100%)}
+.cs .cs-cta::before{content:"";position:absolute;right:-18%;top:-70%;width:76%;height:240%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent);pointer-events:none;animation:cs-drift-b 12s ease-in-out infinite alternate}
+.cs .cs-cta > *{position:relative}
+.cs .cs-cta h2{font-size:clamp(26px,18px + 2vw,42px);letter-spacing:-.03em;color:#fff}
+.cs .cs-cta p{margin-top:6px;font-size:17px;color:rgba(255,255,255,.9)}
+@media (min-width:760px){.cs .cs-cta{flex-direction:row;align-items:center;justify-content:space-between}}
+
+/* ---------- Teléfonos muy angostos ---------- */
+@media (max-width:379px){
+  .cs .cs-opt{gap:10px;padding:12px}
+  .cs .cs-opt__icon{width:44px;height:44px;border-radius:14px}
+  .cs .cs-opt__go{width:32px;height:32px}
+  .cs .cs-opt__txt strong{font-size:16px}
+}
+
+/* ContuSeguro · páginas internas (Certificado UPME, Contacto). Va después de base.css y comun.css. */
+
+/* El tema pone el título de la página encima del contenido. En estas páginas el título va dentro del
+   diseño nuevo, así que el del tema se oculta (comun.js hace lo mismo donde el navegador no entiende ":has"). */
+main:has(.cs-page) > .wp-block-group:has(> .wp-block-post-title){display:none}
+main:has(.cs-page) > .entry-content{margin-block-start:0}
+
+/* ---------- Encabezado de página ---------- */
+.cs .cs-phero{position:relative;padding:clamp(12px,2.6vw,30px) 0 clamp(34px,5.5vw,72px)}
+.cs .cs-phero__grid{display:grid;gap:clamp(26px,4vw,56px);align-items:start}
+.cs .cs-phero__copy{min-width:0}
+.cs .cs-phero h1{font-size:clamp(38px,22px + 4.4vw,76px);line-height:1.04;letter-spacing:-.04em}
+.cs .cs-phero .cs-lead{max-width:33em}
+.cs .cs-phero__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cs .cs-phero__actions .cs-btn{flex:1 1 230px}
+@media (min-width:1000px){
+  .cs .cs-phero__grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  /* si la columna de al lado es más alta, el texto la acompaña mientras se baja */
+  .cs .cs-phero__copy{position:sticky;top:calc(var(--cs-header-h,76px) + 16px)}
+  .cs .cs-phero__grid--center{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center}
+  .cs .cs-phero__grid--center .cs-phero__copy{position:static}
+  .cs .cs-phero__actions .cs-btn{flex:0 1 auto}
+}
+@media (max-width:379px){.cs .cs-phero__actions .cs-btn{min-height:50px;padding:0 16px;font-size:15.5px}}
+
+/* ---------- Botón "Volver" ----------
+   Si la persona viene del inicio regresa por el historial; si no, es un enlace normal al inicio (lo decide comun.js). */
+.cs .cs-back{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-bottom:clamp(18px,3vw,30px);padding:5px 18px 5px 6px;border-radius:999px;font-weight:700;font-size:14.5px;line-height:1.2;color:var(--cs-heading);transition:transform var(--cs-t2) var(--cs-spring),box-shadow var(--cs-t2) ease}
+.cs .cs-back__ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--cs-surface-3);color:var(--cs-accent);transition:background-color var(--cs-t2) ease,color var(--cs-t2) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-back__ico .cs-i{width:18px;height:18px;stroke-width:2.2}
+.cs .cs-back:hover{transform:translateX(-4px);box-shadow:var(--cs-glass-shadow-2)}
+.cs .cs-back:hover .cs-back__ico{background:var(--cs-amber);color:var(--cs-on-amber);transform:scale(1.08)}
+.cs .cs-back:active{transform:scale(.96);transition-duration:.08s}
+
+/* ContuSeguro · página "Contacto". Va después de base.css, comun.css e interna.css. */
+
+/* ---------- Canales de atención: panel de cristal con una fila por canal ---------- */
+.cs .cs-channels{padding:clamp(12px,2vw,20px);border-radius:clamp(26px,3vw,34px)}
+.cs .cs-channels__title{margin:8px 10px 14px;font-size:15px;font-weight:700;letter-spacing:0;color:var(--cs-muted)}
+.cs .cs-channels ul{display:grid;gap:8px}
+/* las filas entran una tras otra, después del panel */
+.cs .cs-channels li{animation:cs-enter-sm .5s var(--cs-ease) backwards;animation-delay:calc(var(--k,0)*70ms + 480ms)}
+.cs .cs-channels li:nth-child(2){--k:1}
+.cs .cs-channels li:nth-child(3){--k:2}
+.cs .cs-channels li:nth-child(4){--k:3}
+.cs .cs-channels li:nth-child(5){--k:4}
+.cs .cs-channel{display:flex;align-items:center;gap:14px;min-height:74px;padding:10px 12px;border-radius:22px;background:var(--cs-surface);border:1px solid var(--cs-line);transition:transform .35s var(--cs-ease),box-shadow .35s ease,border-color var(--cs-t2) ease,background-color var(--cs-t2) ease}
+.cs .cs-channel--wa .cs-itile{color:var(--cs-wa)}
+.cs .cs-channel__txt{flex:1;min-width:0}
+.cs .cs-channel__txt small{display:block;font-size:13px;font-weight:700;line-height:1.3;color:var(--cs-muted);transition:color var(--cs-t2) ease}
+.cs .cs-channel__txt strong{display:block;font-size:17.5px;line-height:1.3;letter-spacing:-.01em;color:var(--cs-heading);overflow-wrap:anywhere;transition:color var(--cs-t2) ease}
+.cs .cs-channel__go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--cs-surface-3);color:var(--cs-heading);transition:background-color var(--cs-t2) ease,color var(--cs-t2) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-channel__go .cs-i{width:19px;height:19px}
+.cs a.cs-channel:active{transform:scale(.98)}
+/* Al pasar el cursor la fila se levanta y toma el amarillo de la marca, igual que las tarjetas del inicio */
+@media (hover:hover){
+  .cs a.cs-channel:hover{transform:translateY(-4px);background:var(--cs-amber);border-color:transparent;box-shadow:0 24px 40px -24px rgba(214,155,8,.8)}
+  .cs a.cs-channel:hover small{color:rgba(10,42,74,.8)}
+  .cs a.cs-channel:hover strong{color:var(--cs-on-amber)}
+  .cs a.cs-channel:hover .cs-itile{background:rgba(255,255,255,.55);color:var(--cs-on-amber);transform:scale(1.08) rotate(-5deg)}
+  .cs a.cs-channel:hover .cs-channel__go{background:var(--cs-on-amber);color:#fff;transform:translateX(4px)}
+  .cs div.cs-channel:hover .cs-itile{background:var(--cs-amber);color:var(--cs-on-amber);transform:scale(1.08) rotate(-5deg)}
+}
+@media (max-width:379px){
+  .cs .cs-channel{gap:10px;padding:10px}
+  .cs .cs-channel .cs-itile{width:44px;height:44px;border-radius:14px}
+  .cs .cs-channel__txt strong{font-size:16px}
+  .cs .cs-channel__go{width:32px;height:32px}
+}
+</style>
+<div class="cs cs-view cs-page alignfull" id="cs-contacto">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="cs-i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/></symbol>
+<symbol id="cs-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
+<symbol id="cs-i-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3l0 4"/><path d="M8 3l0 4"/><path d="M4 11l16 0"/><path d="M8 15h2v2h-2z"/></symbol>
+<symbol id="cs-i-headset" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 1 1 16 0v3"/><path d="M18 19c0 1.657 -2.686 3 -6 3"/><path d="M4 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3z"/><path d="M15 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3z"/></symbol>
+<symbol id="cs-i-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M16.5 7.5v.01"/></symbol>
+<symbol id="cs-i-map-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></symbol>
+<symbol id="cs-i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></symbol>
+<symbol id="cs-i-tiktok" viewBox="0 0 24 24"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></symbol>
+<symbol id="cs-i-video" viewBox="0 0 24 24"><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z"/><path d="M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8z"/></symbol>
+<symbol id="cs-i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></symbol>
+</svg>
+
+  <!-- ================= Título y canales de atención ================= -->
+  <section class="cs-phero" aria-labelledby="cs-con-title">
+    <div class="cs-wrap">
+      <a class="cs-back cs-glass cs-enter" href="/" data-cs-volver style="--i:0"><span class="cs-back__ico"><svg class="cs-i cs-i--arrow-left" aria-hidden="true" focusable="false"><use href="#cs-i-arrow-left"></use></svg></span>Volver al inicio</a>
+
+      <div class="cs-phero__grid cs-phero__grid--center">
+        <div class="cs-phero__copy">
+          <p class="cs-eyebrow cs-glass cs-enter" style="--i:1"><svg class="cs-i cs-i--headset" aria-hidden="true" focusable="false"><use href="#cs-i-headset"></use></svg>Contacto</p>
+          <h1 class="cs-enter" id="cs-con-title" style="--i:2">Hablemos de <span class="cs-hl">tu seguro</span></h1>
+          <p class="cs-lead cs-enter" style="--i:3">Estamos aquí para ayudarte a encontrar el seguro ideal para ti y tu familia.</p>
+          <div class="cs-phero__actions cs-enter" style="--i:4">
+            <a class="cs-btn cs-btn--primary cs-btn--lg" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20cotizar%20un%20seguro." target="_blank" rel="noopener"><svg class="cs-i cs-i--whatsapp" aria-hidden="true" focusable="false"><use href="#cs-i-whatsapp"></use></svg>Escríbenos por WhatsApp</a>
+            <a class="cs-btn cs-btn--ghost cs-btn--lg" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa%201%20a%201." data-cs-agenda target="_blank" rel="noopener"><svg class="cs-i cs-i--calendar" aria-hidden="true" focusable="false"><use href="#cs-i-calendar"></use></svg>Agenda una asesoría</a>
+          </div>
+        </div>
+
+        <div class="cs-channels cs-glass cs-enter cs-enter--zoom" style="--i:3">
+          <h2 class="cs-channels__title" id="cs-con-canales">Canales de atención</h2>
+          <ul aria-labelledby="cs-con-canales">
+            <li>
+              <a class="cs-channel cs-channel--wa" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20cotizar%20un%20seguro." target="_blank" rel="noopener">
+                <span class="cs-itile"><svg class="cs-i cs-i--whatsapp" aria-hidden="true" focusable="false"><use href="#cs-i-whatsapp"></use></svg></span>
+                <span class="cs-channel__txt"><small>WhatsApp</small><strong>+57 301 571 9459</strong></span>
+                <span class="cs-channel__go" aria-hidden="true"><svg class="cs-i cs-i--arrow-right" aria-hidden="true" focusable="false"><use href="#cs-i-arrow-right"></use></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="cs-channel" href="tel:+573015719459">
+                <span class="cs-itile"><svg class="cs-i cs-i--phone" aria-hidden="true" focusable="false"><use href="#cs-i-phone"></use></svg></span>
+                <span class="cs-channel__txt"><small>Teléfono</small><strong>+57 301 571 9459</strong></span>
+                <span class="cs-channel__go" aria-hidden="true"><svg class="cs-i cs-i--arrow-right" aria-hidden="true" focusable="false"><use href="#cs-i-arrow-right"></use></svg></span>
+              </a>
+            </li>
+            <li>
+              <div class="cs-channel cs-hov">
+                <span class="cs-itile"><svg class="cs-i cs-i--map-pin" aria-hidden="true" focusable="false"><use href="#cs-i-map-pin"></use></svg></span>
+                <span class="cs-channel__txt"><small>Sede</small><strong>Manizales, Caldas</strong></span>
+              </div>
+            </li>
+            <li>
+              <a class="cs-channel" href="https://www.instagram.com/contuseguros" target="_blank" rel="noopener">
+                <span class="cs-itile"><svg class="cs-i cs-i--instagram" aria-hidden="true" focusable="false"><use href="#cs-i-instagram"></use></svg></span>
+                <span class="cs-channel__txt"><small>Instagram</small><strong>@contuseguros</strong></span>
+                <span class="cs-channel__go" aria-hidden="true"><svg class="cs-i cs-i--arrow-right" aria-hidden="true" focusable="false"><use href="#cs-i-arrow-right"></use></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="cs-channel" href="https://www.tiktok.com/@felipe_seguros" target="_blank" rel="noopener">
+                <span class="cs-itile"><svg class="cs-i cs-i--tiktok" aria-hidden="true" focusable="false"><use href="#cs-i-tiktok"></use></svg></span>
+                <span class="cs-channel__txt"><small>TikTok</small><strong>@felipe_seguros</strong></span>
+                <span class="cs-channel__go" aria-hidden="true"><svg class="cs-i cs-i--arrow-right" aria-hidden="true" focusable="false"><use href="#cs-i-arrow-right"></use></svg></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Asesoría 1 a 1 ================= -->
+  <section class="cs-section cs-section--flush" aria-labelledby="cs-con-ase-title">
+    <div class="cs-wrap">
+      <div class="cs-advice cs-reveal" data-reveal="zoom">
+        <div>
+          <p class="cs-kicker cs-kicker--dark"><svg class="cs-i cs-i--calendar" aria-hidden="true" focusable="false"><use href="#cs-i-calendar"></use></svg>Asesoría 1 a 1</p>
+          <h2 id="cs-con-ase-title">Agenda una asesoría con un asesor</h2>
+          <p>Elige una llamada o una videollamada y resolvemos tus dudas antes de que tomes una decisión.</p>
+        </div>
+        <div class="cs-advice__opts">
+          <a class="cs-opt" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa%201%20a%201%20por%20videollamada.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" data-cs-agenda target="_blank" rel="noopener">
+            <span class="cs-opt__icon"><svg class="cs-i cs-i--video" aria-hidden="true" focusable="false"><use href="#cs-i-video"></use></svg></span>
+            <span class="cs-opt__txt"><strong>Agendar videollamada</strong><span>Revisamos tus opciones cara a cara.</span></span>
+            <span class="cs-opt__go" aria-hidden="true"><svg class="cs-i cs-i--arrow-right" aria-hidden="true" focusable="false"><use href="#cs-i-arrow-right"></use></svg></span>
+          </a>
+          <a class="cs-opt" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa%201%20a%201%20por%20llamada.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F" data-cs-agenda target="_blank" rel="noopener">
+            <span class="cs-opt__icon"><svg class="cs-i cs-i--phone" aria-hidden="true" focusable="false"><use href="#cs-i-phone"></use></svg></span>
+            <span class="cs-opt__txt"><strong>Agendar llamada</strong><span>Hablas directamente con un asesor.</span></span>
+            <span class="cs-opt__go" aria-hidden="true"><svg class="cs-i cs-i--arrow-right" aria-hidden="true" focusable="false"><use href="#cs-i-arrow-right"></use></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Cierre ================= -->
+  <section class="cs-section cs-section--flush" aria-labelledby="cs-con-cta-title">
+    <div class="cs-wrap">
+      <div class="cs-cta cs-reveal" data-reveal="zoom">
+        <div>
+          <h2 id="cs-con-cta-title">¿Listo para cotizar tu seguro?</h2>
+          <p>Elige el tipo de seguro y recibe tu cotización por WhatsApp.</p>
+        </div>
+        <a class="cs-btn cs-btn--primary cs-btn--lg" href="/#cotizador" data-cs-go="cotizador">Cotiza ahora<svg class="cs-i cs-i--arrow-right" aria-hidden="true" focusable="false"><use href="#cs-i-arrow-right"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+/* Lo que comparten la página de inicio y las páginas internas:
+   reglas de los formularios, aparición al hacer scroll y botón "Volver". */
+(function () {
+  'use strict';
+
+  var SITE = window.ContuSeguro || {};
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)*[.][A-Za-z]{2,}$/;
+
+  function digits(value) {
+    return String(value == null ? '' : value).replace(/[^0-9]/g, '');
+  }
+  function closest(target, selector) {
+    return target && target.closest ? target.closest(selector) : null;
+  }
+
+  if (!window.ContuSeguroKit) {
+    /* ================= Reglas y utilidades de los formularios ================= */
+    window.ContuSeguroKit = {
+      reduce: reduce,
+      digits: digits,
+      /* deja el teléfono en sus 10 dígitos (quita el 57 si lo pegaron con indicativo) */
+      phone: function (value) {
+        var d = digits(value);
+        if (d.length > 10 && d.indexOf('57') === 0) d = d.slice(2);
+        return d.slice(0, 10);
+      },
+      /* las reglas devuelven el mensaje de error, o '' si el dato está bien */
+      phoneError: function (value) {
+        var d = digits(value);
+        if (!d) return 'Escribe tu número de contacto.';
+        if (d.length < 10) return 'El número debe tener 10 dígitos. Llevas ' + d.length + '.';
+        return /^(3[0-9]{9}|60[0-9]{8})$/.test(d) ? '' : 'Escribe un número colombiano válido. Ejemplo: 3001234567.';
+      },
+      emailError: function (value) {
+        if (!value) return 'Escribe tu correo electrónico.';
+        return EMAIL.test(value) ? '' : 'Revisa el correo. Ejemplo: nombre@correo.com.';
+      },
+      whatsappUrl: function (message) {
+        return 'https://wa.me/' + String(SITE.whatsapp || '573015719459') + '?text=' + encodeURIComponent(message);
+      }
+    };
+
+    /* ================= Botón "Volver" =================
+       Si la persona llegó desde el inicio de este mismo sitio, regresa por el historial y queda
+       en el punto donde iba. En cualquier otro caso sigue el enlace normal hacia el inicio. */
+    var moved = false;
+    window.addEventListener('hashchange', function () { moved = true; });
+    var pagePath = function (pathname) {
+      return String(pathname || '').replace(/index[.]html$/, '');
+    };
+    document.addEventListener('click', function (e) {
+      var a = closest(e.target, 'a[data-cs-volver]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (moved || !document.referrer || window.history.length < 2) return;
+      var from = document.createElement('a');
+      from.href = document.referrer;
+      if (from.host !== window.location.host || pagePath(from.pathname) !== pagePath(a.pathname)) return;
+      e.preventDefault();
+      window.history.back();
+    });
+  }
+
+  /* ================= Cada página ================= */
+  var views = document.querySelectorAll('.cs-view');
+  for (var v = 0; v < views.length; v++) prepare(views[v]);
+
+  function prepare(view) {
+    if (view.getAttribute('data-cs-view')) return;
+    view.setAttribute('data-cs-view', '1');
+    hideThemeTitle(view);
+    reveal(view);
+  }
+
+  /* En las páginas internas el título va dentro del diseño nuevo: se oculta el que pone el tema encima
+     (los estilos ya lo hacen; esto cubre a los navegadores que aún no entienden ":has"). */
+  function hideThemeTitle(view) {
+    if (!view.classList.contains('cs-page')) return;
+    var main = closest(view, 'main');
+    var title = main ? main.querySelector('.wp-block-post-title') : null;
+    if (title && !view.contains(title)) {
+      var box = title.parentNode;
+      (box && box !== main && box.children.length === 1 ? box : title).style.display = 'none';
+    }
+    var entry = closest(view, '.entry-content');
+    if (entry) entry.style.marginBlockStart = '0';
+  }
+
+  /* Aparición al hacer scroll: los elementos .cs-reveal suben y aparecen al entrar en pantalla */
+  function reveal(view) {
+    if (!('IntersectionObserver' in window) || reduce) return;
+    view.classList.add('cs-anim');
+    var items = Array.prototype.slice.call(view.querySelectorAll('.cs-reveal'));
+    /* los hermanos entran en cascada: cada uno espera un poco más que el anterior */
+    items.forEach(function (el) {
+      var order = 0;
+      var prev = el.previousElementSibling;
+      while (prev) {
+        if (prev.classList.contains('cs-reveal')) order++;
+        prev = prev.previousElementSibling;
+      }
+      if (order) el.style.setProperty('--d', (Math.min(order, 6) * 80) + 'ms');
+    });
+    var show = function (el) {
+      el.classList.add('is-in');
+      /* terminada la entrada se quitan las clases, para que no estorben a los efectos de cursor */
+      window.setTimeout(function () {
+        el.classList.remove('cs-reveal', 'is-in');
+        el.style.removeProperty('--d');
+      }, 1500);
+    };
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        /* espera solo lo que aún está más abajo; lo que ya quedó arriba se muestra de una vez */
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        observer.unobserve(entry.target);
+        show(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { observer.observe(el); });
+    /* respaldo: si algo impide observar, lo que esté en pantalla queda visible */
+    window.setTimeout(function () {
+      Array.prototype.slice.call(view.querySelectorAll('.cs-reveal:not(.is-in)')).forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight) { observer.unobserve(el); show(el); }
+      });
+    }, 1400);
+  }
+})();
+</script>

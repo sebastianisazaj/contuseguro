@@ -27,12 +27,14 @@ body{margin:0;background:#fff;font-family:Lato,Arial,sans-serif}
    tema:      'auto' sigue el modo del teléfono o computador del visitante;
               'claro' u 'oscuro' fijan cómo se ve la primera vez.
               El visitante siempre puede cambiarlo con el botón del sol y la luna.
-   paginasConTema: clases del <body> donde existe el modo oscuro ('home' es la página de inicio). */
+   paginasConTema: clases del <body> de las páginas que tienen modo oscuro: 'home' es la de inicio,
+              'page-id-32' la de Certificado UPME y 'page-id-17' la de Contacto. Si una de ellas
+              sigue con su contenido anterior, se queda en modo claro aunque esté en la lista. */
 window.ContuSeguro = {
   whatsapp: '573015719459',
   agenda: '',
   tema: 'auto',
-  paginasConTema: ['home']
+  paginasConTema: ['home', 'page-id-32', 'page-id-17']
 };
 
 /* Decide el modo antes de pintar la página, para que no parpadee. */
@@ -58,8 +60,8 @@ window.ContuSeguro = {
 <style>
 /* ContuSeguro · base compartida: variables, reinicio y piezas comunes.
    Todo vive bajo la clase .cs para no chocar con el tema de WordPress.
-   Este bloque se repite al inicio de cada fragmento (encabezado, inicio, pie), así que en la página
-   aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
+   Este bloque se repite al inicio de cada fragmento (encabezado, contenido de la página y pie), así que
+   en cada página aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
    su regla debe ser más específica, por ejemplo ".cs.cs-header .cs-header__cta"; con ".cs .algo" a secas
    la pisa la copia de este bloque que viene después.
    Colores: nunca van fijos en los componentes, siempre por variable, para que el modo oscuro los cambie. */
@@ -105,9 +107,11 @@ window.ContuSeguro = {
   --cs-danger:#BF3320;
   --cs-danger-bg:#FDF3F1;
   --cs-danger-ring:rgba(191,51,32,.12);
-  --cs-ok:#0E8A5F;
+  --cs-ok:#0B7350;
   --cs-on-ok:#fff;
   --cs-ok-bg:#E5F5EE;
+  --cs-warn:#8A6200;
+  --cs-warn-bg:#FFF3CC;
   --cs-wa:#1DAA57;
   --cs-focus:#1289C9;
   --cs-ring:rgba(18,137,201,.16);
@@ -193,6 +197,8 @@ html[data-cs-theme="dark"] .cs{
   --cs-ok:#3DD6A0;
   --cs-on-ok:#06281C;
   --cs-ok-bg:rgba(61,214,160,.14);
+  --cs-warn:#FFD24A;
+  --cs-warn-bg:rgba(255,210,74,.14);
   --cs-wa:#3BD67B;
   --cs-focus:#5CC1F5;
   --cs-ring:rgba(92,193,245,.22);
@@ -338,13 +344,15 @@ html[data-cs-theme="dark"] body{background:#0D1724}
 .cs .cs-nav{display:none;align-items:center;gap:2px;margin-inline:auto}
 .cs .cs-nav a{position:relative;isolation:isolate;display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--cs-ink);transition:color var(--cs-t1) ease}
 .cs .cs-nav a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--cs-hover);opacity:0;transform:scale(.8);transition:opacity var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-nav a:hover,.cs .cs-nav a[aria-current="true"]{color:var(--cs-heading)}
-.cs .cs-nav a:hover::before,.cs .cs-nav a[aria-current="true"]::before{opacity:1;transform:none}
+.cs .cs-nav a:hover,.cs .cs-nav a[aria-current]{color:var(--cs-heading)}
+.cs .cs-nav a:hover::before,.cs .cs-nav a[aria-current]::before{opacity:1;transform:none}
 
 /* Acciones */
 .cs .cs-header__actions{display:flex;align-items:center;gap:8px;margin-left:auto}
 .cs.cs-header .cs-header__upme{display:none}
 .cs.cs-header .cs-header__upme .cs-i{color:var(--cs-accent)}
+/* página actual: el botón queda marcado mientras se está en Certificado UPME */
+.cs.cs-header .cs-header__upme[aria-current="page"]{background:var(--cs-surface-3);border-color:var(--cs-accent)}
 .cs.cs-header .cs-header__wa{width:42px;padding:0}
 .cs.cs-header .cs-header__wa span{display:none}
 .cs.cs-header .cs-header__wa .cs-i{width:22px;height:22px;color:var(--cs-wa)}
@@ -381,6 +389,8 @@ html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transfo
 .cs .cs-menu__link,.cs .cs-menu__theme{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 10px 0 16px;border-radius:18px;font-weight:700;font-size:16.5px;color:var(--cs-heading);text-align:left;transition:background-color var(--cs-t1) ease}
 .cs .cs-menu__link:hover,.cs .cs-menu__theme:hover{background:var(--cs-hover)}
 .cs .cs-menu__link .cs-i{color:var(--cs-soft);width:20px;height:20px}
+.cs .cs-menu__link[aria-current="page"]{background:var(--cs-hover);color:var(--cs-accent)}
+.cs .cs-menu__link[aria-current="page"] .cs-i{color:var(--cs-accent)}
 .cs .cs-switch{position:relative;flex:none;width:46px;height:28px;border-radius:999px;background:var(--cs-line-2);transition:background-color var(--cs-t2) ease}
 .cs .cs-switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform var(--cs-t2) var(--cs-spring)}
 .cs .cs-menu__theme[aria-checked="true"] .cs-switch{background:var(--cs-amber)}
@@ -444,7 +454,7 @@ html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transfo
       <a href="/#seguros" data-cs-go="seguros">Seguros</a>
       <a href="/#proceso" data-cs-go="proceso">Cómo funciona</a>
       <a href="/#asesoria" data-cs-go="asesoria">Asesoría</a>
-      <a href="#contacto" data-cs-go="contacto">Contacto</a>
+      <a href="/contacto/">Contacto</a>
     </nav>
 
     <div class="cs-header__actions">
@@ -461,7 +471,7 @@ html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transfo
     <a class="cs-menu__link" href="/#proceso" data-cs-go="proceso">Cómo funciona<svg class="cs-i cs-i--chevron-right" aria-hidden="true" focusable="false"><use href="#cs-i-chevron-right"></use></svg></a>
     <a class="cs-menu__link" href="/#asesoria" data-cs-go="asesoria">Asesoría<svg class="cs-i cs-i--chevron-right" aria-hidden="true" focusable="false"><use href="#cs-i-chevron-right"></use></svg></a>
     <a class="cs-menu__link" href="/certificado-upme/">Certificado UPME<svg class="cs-i cs-i--chevron-right" aria-hidden="true" focusable="false"><use href="#cs-i-chevron-right"></use></svg></a>
-    <a class="cs-menu__link" href="#contacto" data-cs-go="contacto">Contacto<svg class="cs-i cs-i--chevron-right" aria-hidden="true" focusable="false"><use href="#cs-i-chevron-right"></use></svg></a>
+    <a class="cs-menu__link" href="/contacto/">Contacto<svg class="cs-i cs-i--chevron-right" aria-hidden="true" focusable="false"><use href="#cs-i-chevron-right"></use></svg></a>
     <button class="cs-menu__theme" type="button" role="switch" aria-checked="false" data-cs-theme-toggle>
       <span>Modo oscuro</span>
       <span class="cs-switch" aria-hidden="true"></span>
@@ -534,6 +544,7 @@ html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transfo
   /* ---- Modo claro / oscuro ----
      El guion inicial solo pone data-cs-theme en las páginas que tienen modo oscuro. */
   var themeButtons = header.querySelectorAll('[data-cs-theme-toggle]');
+  var themed = root.hasAttribute('data-cs-theme');
   function isDark() {
     return root.getAttribute('data-cs-theme') === 'dark';
   }
@@ -546,6 +557,7 @@ html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transfo
     }
   }
   function setTheme(dark, origin, remember) {
+    if (!themed) return;
     var applied = false;
     function apply() {
       if (applied) return;
@@ -579,7 +591,7 @@ html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transfo
       );
     }).catch(function () { /* transición omitida: el modo ya quedó aplicado */ });
   }
-  if (!root.hasAttribute('data-cs-theme')) {
+  if (!themed) {
     header.classList.add('cs-no-theme');
   } else {
     paintThemeButtons();
@@ -632,12 +644,33 @@ html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transfo
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---- Al terminar de cargar: agenda, año del pie y sección activa en la navegación ---- */
+  /* ---- Al terminar de cargar: tema, agenda, año del pie, página y sección activas en la navegación ---- */
+  function pagePath(pathname) {
+    var path = String(pathname || '').replace(/index[.]html$/, '');
+    return path.charAt(path.length - 1) === '/' ? path : path + '/';
+  }
   function ready() {
+    /* Una página que sigue con su contenido anterior se queda en modo claro aunque esté en la lista
+       de páginas con modo oscuro: ese contenido no está preparado para el fondo oscuro. */
+    if (themed && !document.querySelector('.cs-view, .cs-home')) {
+      themed = false;
+      root.removeAttribute('data-cs-theme');
+      header.classList.add('cs-no-theme');
+    }
+
     var links = document.querySelectorAll('a[data-cs-agenda]');
     for (var i = 0; i < links.length; i++) applyAgenda(links[i]);
     var years = document.querySelectorAll('[data-cs-year]');
     for (var j = 0; j < years.length; j++) years[j].textContent = String(new Date().getFullYear());
+
+    /* Marca en la barra y en el menú la página en la que se está (Certificado UPME, Contacto) */
+    var here = pagePath(window.location.pathname);
+    var pageLinks = header.querySelectorAll('a[href]');
+    for (var p = 0; p < pageLinks.length; p++) {
+      var pageLink = pageLinks[p];
+      if (pageLink.host !== window.location.host || pageLink.hash || pageLink.classList.contains('cs-logo')) continue;
+      if (pagePath(pageLink.pathname) === here) pageLink.setAttribute('aria-current', 'page');
+    }
 
     var navLinks = header.querySelectorAll('.cs-nav a[data-cs-go]');
     if (!('IntersectionObserver' in window) || !navLinks.length) return;
@@ -665,8 +698,8 @@ html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transfo
 <style>
 /* ContuSeguro · base compartida: variables, reinicio y piezas comunes.
    Todo vive bajo la clase .cs para no chocar con el tema de WordPress.
-   Este bloque se repite al inicio de cada fragmento (encabezado, inicio, pie), así que en la página
-   aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
+   Este bloque se repite al inicio de cada fragmento (encabezado, contenido de la página y pie), así que
+   en cada página aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
    su regla debe ser más específica, por ejemplo ".cs.cs-header .cs-header__cta"; con ".cs .algo" a secas
    la pisa la copia de este bloque que viene después.
    Colores: nunca van fijos en los componentes, siempre por variable, para que el modo oscuro los cambie. */
@@ -712,9 +745,11 @@ html[data-cs-theme="dark"] .cs.cs-header .cs-theme .cs-i--moon{opacity:0;transfo
   --cs-danger:#BF3320;
   --cs-danger-bg:#FDF3F1;
   --cs-danger-ring:rgba(191,51,32,.12);
-  --cs-ok:#0E8A5F;
+  --cs-ok:#0B7350;
   --cs-on-ok:#fff;
   --cs-ok-bg:#E5F5EE;
+  --cs-warn:#8A6200;
+  --cs-warn-bg:#FFF3CC;
   --cs-wa:#1DAA57;
   --cs-focus:#1289C9;
   --cs-ring:rgba(18,137,201,.16);
@@ -800,6 +835,8 @@ html[data-cs-theme="dark"] .cs{
   --cs-ok:#3DD6A0;
   --cs-on-ok:#06281C;
   --cs-ok-bg:rgba(61,214,160,.14);
+  --cs-warn:#FFD24A;
+  --cs-warn-bg:rgba(255,210,74,.14);
   --cs-wa:#3BD67B;
   --cs-focus:#5CC1F5;
   --cs-ring:rgba(92,193,245,.22);
@@ -912,15 +949,18 @@ html[data-cs-theme="dark"] .cs{
   .cs,.cs *,.cs *::before,.cs *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
 
-/* ---------- Página de inicio ---------- */
-.cs.cs-home{position:relative;isolation:isolate;width:auto;max-width:none;margin-block-start:calc(var(--cs-header-h,0px)*-1);padding-top:var(--cs-header-h,0px);overflow-x:clip;background-color:var(--cs-page);background-image:linear-gradient(180deg,var(--cs-sky-top) 0,transparent min(1100px,130vh));background-repeat:no-repeat}
-.cs.cs-home > .cs-section:last-child{padding-bottom:clamp(28px,3.4vw,44px)}
+/* ContuSeguro · piezas que comparten la página de inicio y las páginas internas.
+   Va después de base.css en cada una de esas páginas. */
+
+/* ---------- Vista de página ---------- */
+.cs.cs-view{position:relative;isolation:isolate;width:auto;max-width:none;margin-block-start:calc(var(--cs-header-h,0px)*-1);padding-top:var(--cs-header-h,0px);overflow-x:clip;background-color:var(--cs-page);background-image:linear-gradient(180deg,var(--cs-sky-top) 0,transparent min(1100px,130vh));background-repeat:no-repeat}
+.cs.cs-view > .cs-section:last-child{padding-bottom:clamp(28px,3.4vw,44px)}
 
 /* Brillos de fondo: dos manchas grandes que se desvanecen solas hasta transparente (no hay recortes
    ni líneas donde terminan) y se desplazan muy despacio. Viven detrás de todo el contenido. */
-.cs.cs-home::before,.cs.cs-home::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
-.cs.cs-home::before{top:-260px;right:-16vw;width:clamp(440px,74vw,1240px);height:clamp(440px,60vw,920px);background:radial-gradient(closest-side,var(--cs-glow-a),transparent);animation:cs-drift-a 24s ease-in-out infinite alternate}
-.cs.cs-home::after{top:clamp(240px,30vw,440px);left:-24vw;width:clamp(400px,62vw,1000px);height:clamp(400px,54vw,860px);background:radial-gradient(closest-side,var(--cs-glow-b),transparent);animation:cs-drift-b 30s ease-in-out infinite alternate}
+.cs.cs-view::before,.cs.cs-view::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.cs.cs-view::before{top:-260px;right:-16vw;width:clamp(440px,74vw,1240px);height:clamp(440px,60vw,920px);background:radial-gradient(closest-side,var(--cs-glow-a),transparent);animation:cs-drift-a 24s ease-in-out infinite alternate}
+.cs.cs-view::after{top:clamp(240px,30vw,440px);left:-24vw;width:clamp(400px,62vw,1000px);height:clamp(400px,54vw,860px);background:radial-gradient(closest-side,var(--cs-glow-b),transparent);animation:cs-drift-b 30s ease-in-out infinite alternate}
 @keyframes cs-drift-a{to{transform:translate(-6vw,40px) scale(1.08)}}
 @keyframes cs-drift-b{to{transform:translate(7vw,-30px) scale(1.1)}}
 
@@ -941,25 +981,154 @@ html[data-cs-theme="dark"] .cs{
 .cs .cs-link:hover{text-decoration-color:currentColor;background:var(--cs-hover)}
 
 /* ---------- Aparición al hacer scroll (solo si hay JavaScript) ----------
-   inicio.js pone el retraso --d para que los elementos de una misma fila entren en cascada
+   comun.js pone el retraso --d para que los elementos de una misma fila entren en cascada
    y quita estas clases al terminar, para no estorbar a los efectos de cursor. */
 .cs.cs-anim .cs-reveal{opacity:0;transform:translateY(26px);transition:opacity var(--cs-t3) var(--cs-ease),transform var(--cs-t3) var(--cs-ease);transition-delay:var(--d,0ms)}
 .cs.cs-anim .cs-reveal[data-reveal="zoom"]{transform:translateY(18px) scale(.96)}
 .cs.cs-anim .cs-reveal.is-in{opacity:1;transform:none}
 
+/* ---------- Entrada al cargar ----------
+   Cada pieza sube y aparece un poco después de la anterior (--i es su turno). */
+.cs .cs-enter{animation:cs-enter .8s var(--cs-ease) backwards;animation-delay:calc(var(--i,0)*85ms + 80ms)}
+.cs .cs-enter--zoom{animation-name:cs-enter-zoom;animation-duration:1s}
+@keyframes cs-enter-zoom{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+.cs .cs-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 14px 7px 10px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.25;color:var(--cs-heading)}
+.cs .cs-eyebrow .cs-i{width:18px;height:18px;color:var(--cs-accent)}
+@media (max-width:400px){.cs .cs-eyebrow{gap:6px;padding:6px 12px 6px 9px;font-size:12.5px}}
+/* Frase resaltada de un titular: el marcador se traza al cargar. En el inicio cambia con el tipo de
+   seguro (.is-swap): el texto sube y el marcador se vuelve a trazar. */
+.cs .cs-hl{display:inline-block;color:var(--cs-accent);background:linear-gradient(var(--cs-mark),var(--cs-mark)) no-repeat 0 var(--cs-mark-y)/100% var(--cs-mark-h);animation:cs-mark .8s var(--cs-ease) 1.05s backwards}
+.cs .cs-hl.is-swap{animation:cs-swap .5s var(--cs-ease),cs-mark .7s var(--cs-ease) .12s backwards}
+@keyframes cs-mark{from{background-size:0% var(--cs-mark-h)}to{background-size:100% var(--cs-mark-h)}}
+@keyframes cs-swap{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+.cs .cs-lead{margin-top:16px;max-width:31em;font-size:clamp(16.5px,15px + .45vw,20px);line-height:1.5;color:var(--cs-muted)}
+
+/* ---------- Asesoría 1 a 1 ---------- */
+.cs .cs-advice{--cs-focus:#F6C231;position:relative;overflow:hidden;display:grid;gap:28px;align-items:center;padding:clamp(28px,5vw,60px) clamp(20px,4vw,56px);border-radius:clamp(28px,4vw,44px);border:1px solid var(--cs-panel-line);color:#fff;background:radial-gradient(720px 380px at 94% -5%,rgba(18,165,207,.6),transparent 65%),radial-gradient(520px 320px at -5% 105%,rgba(18,165,207,.22),transparent 60%),linear-gradient(150deg,var(--cs-panel-1) 0%,var(--cs-panel-2) 70%)}
+.cs .cs-advice > *{min-width:0}
+.cs .cs-advice h2{font-size:clamp(27px,18px + 2.2vw,44px);letter-spacing:-.03em;color:#fff}
+.cs .cs-advice > div > p:not(.cs-kicker){margin-top:12px;max-width:30em;font-size:17px;color:rgba(255,255,255,.82)}
+.cs .cs-advice__opts{display:grid;gap:12px}
+.cs .cs-opt{display:flex;align-items:center;gap:14px;padding:14px;border-radius:24px;color:#fff;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:background-color var(--cs-t2) ease,transform .35s var(--cs-ease),border-color var(--cs-t2) ease,box-shadow .35s ease}
+.cs .cs-opt:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 22px 36px -22px rgba(0,0,0,.6)}
+.cs .cs-opt:active{transform:scale(.98)}
+.cs .cs-opt__icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.14);color:#F6C231;transition:transform var(--cs-t2) var(--cs-spring),background-color var(--cs-t2) ease}
+.cs .cs-opt__icon .cs-i{width:26px;height:26px;stroke-width:1.6}
+.cs .cs-opt:hover .cs-opt__icon{background:rgba(255,255,255,.24);transform:scale(1.08) rotate(-5deg)}
+.cs .cs-opt__txt{flex:1;min-width:0}
+.cs .cs-opt__txt strong{display:block;font-size:17px;line-height:1.25}
+.cs .cs-opt__txt span{display:block;margin-top:2px;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.78)}
+.cs .cs-opt__go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:#F6C231;color:#0A2A4A;transition:transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-opt__go .cs-i{width:19px;height:19px}
+.cs .cs-opt:hover .cs-opt__go{transform:translateX(4px) scale(1.06)}
+@media (min-width:900px){.cs .cs-advice{grid-template-columns:1.05fr .95fr;gap:48px}}
+
+/* ---------- Cierre ---------- */
+.cs .cs-cta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(26px,4vw,46px) clamp(22px,4vw,54px);border-radius:clamp(26px,3.6vw,40px);color:#fff;background:linear-gradient(110deg,#0B5E9C 0%,#0D79B0 55%,#0F8FBD 100%)}
+.cs .cs-cta::before{content:"";position:absolute;right:-18%;top:-70%;width:76%;height:240%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent);pointer-events:none;animation:cs-drift-b 12s ease-in-out infinite alternate}
+.cs .cs-cta > *{position:relative}
+.cs .cs-cta h2{font-size:clamp(26px,18px + 2vw,42px);letter-spacing:-.03em;color:#fff}
+.cs .cs-cta p{margin-top:6px;font-size:17px;color:rgba(255,255,255,.9)}
+@media (min-width:760px){.cs .cs-cta{flex-direction:row;align-items:center;justify-content:space-between}}
+
+/* ---------- Teléfonos muy angostos ---------- */
+@media (max-width:379px){
+  .cs .cs-opt{gap:10px;padding:12px}
+  .cs .cs-opt__icon{width:44px;height:44px;border-radius:14px}
+  .cs .cs-opt__go{width:32px;height:32px}
+  .cs .cs-opt__txt strong{font-size:16px}
+}
+
+/* ContuSeguro · piezas de formulario (cotizador del inicio y solicitud del Certificado UPME).
+   Va después de base.css y comun.css. */
+
+/* Tipos de seguro (paso 1) */
+.cs .cs-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cs .cs-tile{position:relative;display:block;cursor:pointer}
+.cs .cs-tile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cs .cs-tile__box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:94px;padding:12px 6px;border-radius:20px;border:1.5px solid var(--cs-line);background:var(--cs-surface-2);font-weight:700;font-size:15px;line-height:1.2;color:var(--cs-heading);transition:background-color var(--cs-t1) ease,border-color var(--cs-t1) ease,color var(--cs-t1) ease,box-shadow var(--cs-t2) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-tile__box .cs-i{width:28px;height:28px;stroke-width:1.6;color:var(--cs-accent)}
+.cs .cs-tile:hover .cs-tile__box{border-color:var(--cs-line-3);transform:translateY(-4px);box-shadow:var(--cs-shadow-sm)}
+.cs .cs-tile:active .cs-tile__box{transform:scale(.96)}
+.cs .cs-tile input:checked + .cs-tile__box{background:var(--cs-fill);border-color:var(--cs-fill);color:var(--cs-on-fill);box-shadow:0 14px 26px -16px rgba(10,42,74,.85);animation:cs-pick .42s var(--cs-spring)}
+.cs .cs-tile input:checked + .cs-tile__box .cs-i{color:var(--cs-fill-icon)}
+.cs .cs-tile input:focus-visible + .cs-tile__box{outline:3px solid var(--cs-focus);outline-offset:3px}
+@media (min-width:720px){.cs .cs-tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
+
+/* Campos: entran en cascada cada vez que aparece su bloque */
+.cs .cs-blocks{display:grid;gap:18px}
+.cs .cs-stack{display:grid;gap:22px}
+.cs .cs-fields{display:grid;gap:16px}
+.cs .cs-field{min-width:0}
+.cs .cs-fields > .cs-field,.cs .cs-stack > .cs-field{animation:cs-enter-sm .45s var(--cs-ease) backwards;animation-delay:calc(var(--k,0)*45ms + 90ms)}
+.cs .cs-fields > :nth-child(2),.cs .cs-stack > :nth-child(2){--k:1}
+.cs .cs-fields > :nth-child(3),.cs .cs-stack > :nth-child(3){--k:2}
+.cs .cs-fields > :nth-child(4),.cs .cs-stack > :nth-child(4){--k:3}
+.cs .cs-fields > :nth-child(5),.cs .cs-stack > :nth-child(5){--k:4}
+.cs .cs-fields > :nth-child(6),.cs .cs-stack > :nth-child(6){--k:5}
+.cs .cs-field.is-shake{animation:cs-shake .4s ease}
+.cs .cs-label{display:block;margin-bottom:7px;font-size:14.5px;font-weight:700;line-height:1.3;color:var(--cs-heading)}
+.cs .cs-control{position:relative}
+.cs .cs-input{display:block;width:100%;height:54px;padding:0 16px;border-radius:16px;border:1.5px solid var(--cs-line-2);background:var(--cs-field);box-shadow:none;outline:0;font-size:16px;font-weight:600;line-height:1.2;color:var(--cs-ink);-webkit-appearance:none;appearance:none;transition:border-color var(--cs-t1) ease,box-shadow var(--cs-t1) ease,background-color var(--cs-t1) ease}
+.cs .cs-input::placeholder{color:var(--cs-soft);font-weight:500;opacity:1}
+.cs .cs-input:hover{border-color:var(--cs-line-3)}
+.cs .cs-input:focus{border-color:var(--cs-focus);box-shadow:0 0 0 4px var(--cs-ring);outline:0}
+.cs .cs-control__pre{position:absolute;left:16px;top:0;height:54px;display:flex;align-items:center;font-weight:700;font-size:16px;color:var(--cs-muted);pointer-events:none}
+.cs .cs-control--pre .cs-input{padding-left:58px}
+.cs .cs-control--money .cs-input{padding-left:34px}
+.cs .cs-control--ok .cs-input{padding-right:46px}
+.cs .cs-control__ok{position:absolute;right:14px;top:16px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--cs-ok);color:var(--cs-on-ok);opacity:0;transform:scale(.3);transition:opacity var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring);pointer-events:none}
+.cs .cs-control__ok .cs-i{width:13px;height:13px;stroke-width:3}
+.cs .cs-field.is-valid .cs-control__ok{opacity:1;transform:none}
+.cs .cs-help{margin-top:6px;font-size:13.5px;line-height:1.35;color:var(--cs-muted)}
+.cs .cs-msg{display:none;margin-top:6px;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--cs-danger)}
+.cs .cs-field.is-invalid .cs-msg{display:block;animation:cs-enter-sm .25s var(--cs-ease)}
+.cs .cs-field.is-invalid .cs-help{display:none}
+.cs .cs-field.is-invalid .cs-input,.cs .cs-field.is-invalid .cs-select__btn{border-color:var(--cs-danger);box-shadow:0 0 0 4px var(--cs-danger-ring)}
+@media (min-width:640px){
+  .cs .cs-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+  .cs .cs-field--full{grid-column:1/-1}
+}
+
+/* Autorización de datos */
+.cs .cs-check{position:relative;display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:14px 16px;border-radius:18px;background:var(--cs-surface-2);border:1px solid var(--cs-line);cursor:pointer;transition:border-color var(--cs-t1) ease,background-color var(--cs-t1) ease}
+.cs .cs-check:hover{border-color:var(--cs-line-3)}
+.cs .cs-check input{position:absolute;left:16px;top:14px;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
+.cs .cs-check__box{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex:none;border:1.5px solid var(--cs-line-3);background:var(--cs-field);color:var(--cs-on-fill);transition:background-color var(--cs-t1) ease,border-color var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-check__box .cs-i{width:15px;height:15px;stroke-width:3;opacity:0;transform:scale(.3);transition:opacity var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-check input:checked + .cs-check__box{background:var(--cs-fill);border-color:var(--cs-fill);animation:cs-pick .4s var(--cs-spring)}
+.cs .cs-check input:checked + .cs-check__box .cs-i{opacity:1;transform:none}
+.cs .cs-check input:focus-visible + .cs-check__box{outline:3px solid var(--cs-focus);outline-offset:3px}
+.cs .cs-check__text{font-size:14.5px;line-height:1.45;color:var(--cs-ink)}
+.cs .cs-check.is-invalid{border-color:var(--cs-danger);background:var(--cs-danger-bg);animation:cs-shake .4s ease}
+
+/* Acciones de un formulario */
+.cs .cs-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.cs .cs-actions .cs-btn--primary{flex:1 1 200px}
+.cs .cs-note{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;line-height:1.4;color:var(--cs-muted)}
+.cs .cs-note .cs-i{width:17px;height:17px}
+.cs .cs-status{font-size:14.5px;font-weight:700;line-height:1.4;color:var(--cs-danger)}
+.cs .cs-status:not(:empty){margin-top:14px;animation:cs-enter-sm .25s var(--cs-ease)}
+@media (min-width:640px){
+  .cs .cs-actions{justify-content:flex-end}
+  .cs .cs-actions .cs-btn--primary{flex:0 0 auto;min-width:210px}
+  .cs .cs-note{justify-content:flex-end}
+}
+
+/* Pantalla final: el círculo salta y el visto bueno se dibuja */
+.cs .cs-done{padding:clamp(10px,3vw,26px) 0 6px;text-align:center}
+.cs .cs-done__icon{width:72px;height:72px;margin:0 auto 18px;border-radius:24px;display:grid;place-items:center;background:var(--cs-ok-bg);color:var(--cs-ok);animation:cs-pick .6s var(--cs-spring) .12s backwards}
+.cs .cs-done__icon .cs-i{width:38px;height:38px;animation:cs-draw 1s var(--cs-ease) .3s backwards}
+.cs .cs-done p{max-width:440px;margin:10px auto 0;color:var(--cs-muted)}
+.cs .cs-done .cs-actions{justify-content:center}
+@media (max-width:379px){.cs .cs-done .cs-actions .cs-btn{padding:0 14px;font-size:15px}}
+
+/* ContuSeguro · página de inicio. Va después de base.css y comun.css. */
+
 /* ---------- Hero ---------- */
 .cs .cs-hero{position:relative;padding:clamp(14px,3vw,34px) 0 clamp(36px,6vw,76px)}
 .cs .cs-hero__grid{position:relative;display:grid;gap:clamp(26px,4vw,56px);align-items:center}
 .cs .cs-hero__copy{min-width:0;container-type:inline-size}
-
-/* Entrada al cargar: cada pieza sube y aparece un poco después de la anterior (--i es su turno) */
-.cs .cs-enter{animation:cs-enter .8s var(--cs-ease) backwards;animation-delay:calc(var(--i,0)*85ms + 80ms)}
-.cs .cs-enter--zoom{animation-name:cs-enter-zoom;animation-duration:1s}
-@keyframes cs-enter-zoom{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
-
-.cs .cs-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 14px 7px 10px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.25;color:var(--cs-heading)}
-.cs .cs-eyebrow .cs-i{width:18px;height:18px;color:var(--cs-accent)}
-@media (max-width:400px){.cs .cs-eyebrow{gap:6px;padding:6px 12px 6px 9px;font-size:12.5px}}
 
 /* Titular en dos renglones fijos. El tamaño sigue al ancho de la columna (cqi) para que el segundo
    renglón quepa siempre, también con la frase más larga ("ideal para tu negocio"), sin saltos. */
@@ -968,12 +1137,6 @@ html[data-cs-theme="dark"] .cs{
 .cs .cs-h1-line > span{display:inline-block;animation:cs-line-up .95s var(--cs-ease) backwards;animation-delay:calc(var(--i,0)*85ms + 80ms)}
 @keyframes cs-line-up{from{transform:translateY(112%)}to{transform:none}}
 @supports not (font-size:1cqi){.cs .cs-h1-line{overflow:visible;white-space:normal}}
-/* La frase resaltada cambia con el tipo de seguro: el texto sube y el marcador se vuelve a trazar */
-.cs .cs-hl{display:inline-block;color:var(--cs-accent);background:linear-gradient(var(--cs-mark),var(--cs-mark)) no-repeat 0 var(--cs-mark-y)/100% var(--cs-mark-h);animation:cs-mark .8s var(--cs-ease) 1.05s backwards}
-.cs .cs-hl.is-swap{animation:cs-swap .5s var(--cs-ease),cs-mark .7s var(--cs-ease) .12s backwards}
-@keyframes cs-mark{from{background-size:0% var(--cs-mark-h)}to{background-size:100% var(--cs-mark-h)}}
-@keyframes cs-swap{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
-.cs .cs-lead{margin-top:16px;max-width:31em;font-size:clamp(16.5px,15px + .45vw,20px);line-height:1.5;color:var(--cs-muted)}
 
 /* Tarjeta de inicio rápido */
 .cs .cs-quick{margin-top:26px;max-width:600px;padding:18px;border-radius:28px}
@@ -1061,54 +1224,6 @@ html[data-cs-theme="dark"] .cs{
 .cs .cs-sum__txt strong{display:block;font-size:16px;line-height:1.25;color:var(--cs-heading)}
 .cs .cs-sum__txt span{display:block;font-size:13.5px;line-height:1.35;color:var(--cs-muted)}
 
-/* Tipos de seguro (paso 1) */
-.cs .cs-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cs .cs-tile{position:relative;display:block;cursor:pointer}
-.cs .cs-tile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.cs .cs-tile__box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:94px;padding:12px 6px;border-radius:20px;border:1.5px solid var(--cs-line);background:var(--cs-surface-2);font-weight:700;font-size:15px;line-height:1.2;color:var(--cs-heading);transition:background-color var(--cs-t1) ease,border-color var(--cs-t1) ease,color var(--cs-t1) ease,box-shadow var(--cs-t2) ease,transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-tile__box .cs-i{width:28px;height:28px;stroke-width:1.6;color:var(--cs-accent)}
-.cs .cs-tile:hover .cs-tile__box{border-color:var(--cs-line-3);transform:translateY(-4px);box-shadow:var(--cs-shadow-sm)}
-.cs .cs-tile:active .cs-tile__box{transform:scale(.96)}
-.cs .cs-tile input:checked + .cs-tile__box{background:var(--cs-fill);border-color:var(--cs-fill);color:var(--cs-on-fill);box-shadow:0 14px 26px -16px rgba(10,42,74,.85);animation:cs-pick .42s var(--cs-spring)}
-.cs .cs-tile input:checked + .cs-tile__box .cs-i{color:var(--cs-fill-icon)}
-.cs .cs-tile input:focus-visible + .cs-tile__box{outline:3px solid var(--cs-focus);outline-offset:3px}
-@media (min-width:720px){.cs .cs-tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
-
-/* Campos: entran en cascada cada vez que aparece su bloque */
-.cs .cs-blocks{display:grid;gap:18px}
-.cs .cs-stack{display:grid;gap:22px}
-.cs .cs-fields{display:grid;gap:16px}
-.cs .cs-field{min-width:0}
-.cs .cs-fields > .cs-field,.cs .cs-stack > .cs-field{animation:cs-enter-sm .45s var(--cs-ease) backwards;animation-delay:calc(var(--k,0)*45ms + 90ms)}
-.cs .cs-fields > :nth-child(2),.cs .cs-stack > :nth-child(2){--k:1}
-.cs .cs-fields > :nth-child(3),.cs .cs-stack > :nth-child(3){--k:2}
-.cs .cs-fields > :nth-child(4),.cs .cs-stack > :nth-child(4){--k:3}
-.cs .cs-fields > :nth-child(5),.cs .cs-stack > :nth-child(5){--k:4}
-.cs .cs-fields > :nth-child(6),.cs .cs-stack > :nth-child(6){--k:5}
-.cs .cs-field.is-shake{animation:cs-shake .4s ease}
-.cs .cs-label{display:block;margin-bottom:7px;font-size:14.5px;font-weight:700;line-height:1.3;color:var(--cs-heading)}
-.cs .cs-control{position:relative}
-.cs .cs-input{display:block;width:100%;height:54px;padding:0 16px;border-radius:16px;border:1.5px solid var(--cs-line-2);background:var(--cs-field);box-shadow:none;outline:0;font-size:16px;font-weight:600;line-height:1.2;color:var(--cs-ink);-webkit-appearance:none;appearance:none;transition:border-color var(--cs-t1) ease,box-shadow var(--cs-t1) ease,background-color var(--cs-t1) ease}
-.cs .cs-input::placeholder{color:var(--cs-soft);font-weight:500;opacity:1}
-.cs .cs-input:hover{border-color:var(--cs-line-3)}
-.cs .cs-input:focus{border-color:var(--cs-focus);box-shadow:0 0 0 4px var(--cs-ring);outline:0}
-.cs .cs-control__pre{position:absolute;left:16px;top:0;height:54px;display:flex;align-items:center;font-weight:700;font-size:16px;color:var(--cs-muted);pointer-events:none}
-.cs .cs-control--pre .cs-input{padding-left:58px}
-.cs .cs-control--money .cs-input{padding-left:34px}
-.cs .cs-control--ok .cs-input{padding-right:46px}
-.cs .cs-control__ok{position:absolute;right:14px;top:16px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--cs-ok);color:var(--cs-on-ok);opacity:0;transform:scale(.3);transition:opacity var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring);pointer-events:none}
-.cs .cs-control__ok .cs-i{width:13px;height:13px;stroke-width:3}
-.cs .cs-field.is-valid .cs-control__ok{opacity:1;transform:none}
-.cs .cs-help{margin-top:6px;font-size:13.5px;line-height:1.35;color:var(--cs-muted)}
-.cs .cs-msg{display:none;margin-top:6px;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--cs-danger)}
-.cs .cs-field.is-invalid .cs-msg{display:block;animation:cs-enter-sm .25s var(--cs-ease)}
-.cs .cs-field.is-invalid .cs-help{display:none}
-.cs .cs-field.is-invalid .cs-input,.cs .cs-field.is-invalid .cs-select__btn{border-color:var(--cs-danger);box-shadow:0 0 0 4px var(--cs-danger-ring)}
-@media (min-width:640px){
-  .cs .cs-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
-  .cs .cs-field--full{grid-column:1/-1}
-}
-
 /* Lista desplegable propia (igual en Windows, macOS, iOS y Android) */
 .cs .cs-select{position:relative}
 .cs .cs-select__btn{display:flex;align-items:center;gap:10px;width:100%;height:54px;padding:0 14px 0 16px;border-radius:16px;border:1.5px solid var(--cs-line-2);background:var(--cs-field);font-size:16px;font-weight:600;line-height:1.2;color:var(--cs-ink);text-align:left;transition:border-color var(--cs-t1) ease,box-shadow var(--cs-t1) ease,background-color var(--cs-t1) ease}
@@ -1165,38 +1280,6 @@ html[data-cs-theme="dark"] .cs{
 .cs .cs-choice input:checked + .cs-choice__box{background:var(--cs-fill);border-color:var(--cs-fill);color:var(--cs-on-fill);animation:cs-pick .4s var(--cs-spring)}
 .cs .cs-choice input:focus-visible + .cs-choice__box{outline:3px solid var(--cs-focus);outline-offset:3px}
 
-/* Autorización de datos */
-.cs .cs-check{position:relative;display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:14px 16px;border-radius:18px;background:var(--cs-surface-2);border:1px solid var(--cs-line);cursor:pointer;transition:border-color var(--cs-t1) ease,background-color var(--cs-t1) ease}
-.cs .cs-check:hover{border-color:var(--cs-line-3)}
-.cs .cs-check input{position:absolute;left:16px;top:14px;width:24px;height:24px;margin:0;opacity:0;cursor:pointer}
-.cs .cs-check__box{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex:none;border:1.5px solid var(--cs-line-3);background:var(--cs-field);color:var(--cs-on-fill);transition:background-color var(--cs-t1) ease,border-color var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-check__box .cs-i{width:15px;height:15px;stroke-width:3;opacity:0;transform:scale(.3);transition:opacity var(--cs-t1) ease,transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-check input:checked + .cs-check__box{background:var(--cs-fill);border-color:var(--cs-fill);animation:cs-pick .4s var(--cs-spring)}
-.cs .cs-check input:checked + .cs-check__box .cs-i{opacity:1;transform:none}
-.cs .cs-check input:focus-visible + .cs-check__box{outline:3px solid var(--cs-focus);outline-offset:3px}
-.cs .cs-check__text{font-size:14.5px;line-height:1.45;color:var(--cs-ink)}
-.cs .cs-check.is-invalid{border-color:var(--cs-danger);background:var(--cs-danger-bg);animation:cs-shake .4s ease}
-
-/* Acciones del cotizador */
-.cs .cs-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
-.cs .cs-actions .cs-btn--primary{flex:1 1 200px}
-.cs .cs-note{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;line-height:1.4;color:var(--cs-muted)}
-.cs .cs-note .cs-i{width:17px;height:17px}
-.cs .cs-status{font-size:14.5px;font-weight:700;line-height:1.4;color:var(--cs-danger)}
-.cs .cs-status:not(:empty){margin-top:14px;animation:cs-enter-sm .25s var(--cs-ease)}
-@media (min-width:640px){
-  .cs .cs-actions{justify-content:flex-end}
-  .cs .cs-actions .cs-btn--primary{flex:0 0 auto;min-width:210px}
-  .cs .cs-note{justify-content:flex-end}
-}
-
-/* Pantalla final: el círculo salta y el visto bueno se dibuja */
-.cs .cs-done{padding:clamp(10px,3vw,26px) 0 6px;text-align:center}
-.cs .cs-done__icon{width:72px;height:72px;margin:0 auto 18px;border-radius:24px;display:grid;place-items:center;background:var(--cs-ok-bg);color:var(--cs-ok);animation:cs-pick .6s var(--cs-spring) .12s backwards}
-.cs .cs-done__icon .cs-i{width:38px;height:38px;animation:cs-draw 1s var(--cs-ease) .3s backwards}
-.cs .cs-done p{max-width:440px;margin:10px auto 0;color:var(--cs-muted)}
-.cs .cs-done .cs-actions{justify-content:center}
-
 /* ---------- Nuestros seguros ---------- */
 .cs .cs-cards{display:grid;gap:12px}
 .cs .cs-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:100%;padding:14px 14px 14px 16px;border-radius:22px;background:var(--cs-surface);border:1px solid var(--cs-line);box-shadow:var(--cs-shadow-sm);transition:transform .35s var(--cs-ease),box-shadow .35s ease,border-color var(--cs-t2) ease,background-color var(--cs-t2) ease}
@@ -1251,26 +1334,6 @@ html[data-cs-theme="dark"] .cs{
   .cs .cs-flow__item p{margin-top:4px}
 }
 
-/* ---------- Asesoría 1 a 1 ---------- */
-.cs .cs-advice{--cs-focus:#F6C231;position:relative;overflow:hidden;display:grid;gap:28px;align-items:center;padding:clamp(28px,5vw,60px) clamp(20px,4vw,56px);border-radius:clamp(28px,4vw,44px);border:1px solid var(--cs-panel-line);color:#fff;background:radial-gradient(720px 380px at 94% -5%,rgba(18,165,207,.6),transparent 65%),radial-gradient(520px 320px at -5% 105%,rgba(18,165,207,.22),transparent 60%),linear-gradient(150deg,var(--cs-panel-1) 0%,var(--cs-panel-2) 70%)}
-.cs .cs-advice > *{min-width:0}
-.cs .cs-advice h2{font-size:clamp(27px,18px + 2.2vw,44px);letter-spacing:-.03em;color:#fff}
-.cs .cs-advice > div > p:not(.cs-kicker){margin-top:12px;max-width:30em;font-size:17px;color:rgba(255,255,255,.82)}
-.cs .cs-advice__opts{display:grid;gap:12px}
-.cs .cs-opt{display:flex;align-items:center;gap:14px;padding:14px;border-radius:24px;color:#fff;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:background-color var(--cs-t2) ease,transform .35s var(--cs-ease),border-color var(--cs-t2) ease,box-shadow .35s ease}
-.cs .cs-opt:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 22px 36px -22px rgba(0,0,0,.6)}
-.cs .cs-opt:active{transform:scale(.98)}
-.cs .cs-opt__icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.14);color:#F6C231;transition:transform var(--cs-t2) var(--cs-spring),background-color var(--cs-t2) ease}
-.cs .cs-opt__icon .cs-i{width:26px;height:26px;stroke-width:1.6}
-.cs .cs-opt:hover .cs-opt__icon{background:rgba(255,255,255,.24);transform:scale(1.08) rotate(-5deg)}
-.cs .cs-opt__txt{flex:1;min-width:0}
-.cs .cs-opt__txt strong{display:block;font-size:17px;line-height:1.25}
-.cs .cs-opt__txt span{display:block;margin-top:2px;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.78)}
-.cs .cs-opt__go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:#F6C231;color:#0A2A4A;transition:transform var(--cs-t2) var(--cs-spring)}
-.cs .cs-opt__go .cs-i{width:19px;height:19px}
-.cs .cs-opt:hover .cs-opt__go{transform:translateX(4px) scale(1.06)}
-@media (min-width:900px){.cs .cs-advice{grid-template-columns:1.05fr .95fr;gap:48px}}
-
 /* ---------- Beneficios ---------- */
 .cs .cs-benefits{display:grid;gap:12px}
 .cs .cs-benefit{display:flex;align-items:flex-start;gap:16px;height:100%;padding:20px;border-radius:24px;background:var(--cs-surface);border:1px solid var(--cs-line);transition:transform .35s var(--cs-ease),box-shadow .35s ease,border-color var(--cs-t2) ease}
@@ -1316,14 +1379,6 @@ html[data-cs-theme="dark"] .cs{
 .cs.cs-anim .cs-chat.is-seq .is-typing .cs-typing{display:inline-flex;animation:cs-pop-in .25s var(--cs-spring)}
 .cs.cs-anim .cs-chat.is-seq .is-shown .cs-bubble{visibility:visible;animation:cs-bubble-in .55s var(--cs-spring)}
 
-/* ---------- Cierre ---------- */
-.cs .cs-cta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(26px,4vw,46px) clamp(22px,4vw,54px);border-radius:clamp(26px,3.6vw,40px);color:#fff;background:linear-gradient(110deg,#0B5E9C 0%,#0D79B0 55%,#0F8FBD 100%)}
-.cs .cs-cta::before{content:"";position:absolute;right:-18%;top:-70%;width:76%;height:240%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent);pointer-events:none;animation:cs-drift-b 12s ease-in-out infinite alternate}
-.cs .cs-cta > *{position:relative}
-.cs .cs-cta h2{font-size:clamp(26px,18px + 2vw,42px);letter-spacing:-.03em;color:#fff}
-.cs .cs-cta p{margin-top:6px;font-size:17px;color:rgba(255,255,255,.9)}
-@media (min-width:760px){.cs .cs-cta{flex-direction:row;align-items:center;justify-content:space-between}}
-
 /* ---------- Teléfonos muy angostos ---------- */
 @media (max-width:379px){
   .cs .cs-chip{gap:6px;padding:0 4px;font-size:14px}
@@ -1332,13 +1387,9 @@ html[data-cs-theme="dark"] .cs{
   .cs .cs-steps{gap:6px}
   .cs .cs-steps__item{gap:7px;font-size:13.5px}
   .cs .cs-steps__dot{width:30px;height:30px}
-  .cs .cs-opt{gap:10px;padding:12px}
-  .cs .cs-opt__icon{width:44px;height:44px;border-radius:14px}
-  .cs .cs-opt__go{width:32px;height:32px}
-  .cs .cs-opt__txt strong{font-size:16px}
 }
 </style>
-<div class="cs cs-home alignfull" id="cs-home">
+<div class="cs cs-view cs-home alignfull" id="cs-home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="cs-i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/></symbol>
 <symbol id="cs-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
@@ -1818,6 +1869,135 @@ html[data-cs-theme="dark"] .cs{
 
 </div>
 <script>
+/* Lo que comparten la página de inicio y las páginas internas:
+   reglas de los formularios, aparición al hacer scroll y botón "Volver". */
+(function () {
+  'use strict';
+
+  var SITE = window.ContuSeguro || {};
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)*[.][A-Za-z]{2,}$/;
+
+  function digits(value) {
+    return String(value == null ? '' : value).replace(/[^0-9]/g, '');
+  }
+  function closest(target, selector) {
+    return target && target.closest ? target.closest(selector) : null;
+  }
+
+  if (!window.ContuSeguroKit) {
+    /* ================= Reglas y utilidades de los formularios ================= */
+    window.ContuSeguroKit = {
+      reduce: reduce,
+      digits: digits,
+      /* deja el teléfono en sus 10 dígitos (quita el 57 si lo pegaron con indicativo) */
+      phone: function (value) {
+        var d = digits(value);
+        if (d.length > 10 && d.indexOf('57') === 0) d = d.slice(2);
+        return d.slice(0, 10);
+      },
+      /* las reglas devuelven el mensaje de error, o '' si el dato está bien */
+      phoneError: function (value) {
+        var d = digits(value);
+        if (!d) return 'Escribe tu número de contacto.';
+        if (d.length < 10) return 'El número debe tener 10 dígitos. Llevas ' + d.length + '.';
+        return /^(3[0-9]{9}|60[0-9]{8})$/.test(d) ? '' : 'Escribe un número colombiano válido. Ejemplo: 3001234567.';
+      },
+      emailError: function (value) {
+        if (!value) return 'Escribe tu correo electrónico.';
+        return EMAIL.test(value) ? '' : 'Revisa el correo. Ejemplo: nombre@correo.com.';
+      },
+      whatsappUrl: function (message) {
+        return 'https://wa.me/' + String(SITE.whatsapp || '573015719459') + '?text=' + encodeURIComponent(message);
+      }
+    };
+
+    /* ================= Botón "Volver" =================
+       Si la persona llegó desde el inicio de este mismo sitio, regresa por el historial y queda
+       en el punto donde iba. En cualquier otro caso sigue el enlace normal hacia el inicio. */
+    var moved = false;
+    window.addEventListener('hashchange', function () { moved = true; });
+    var pagePath = function (pathname) {
+      return String(pathname || '').replace(/index[.]html$/, '');
+    };
+    document.addEventListener('click', function (e) {
+      var a = closest(e.target, 'a[data-cs-volver]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (moved || !document.referrer || window.history.length < 2) return;
+      var from = document.createElement('a');
+      from.href = document.referrer;
+      if (from.host !== window.location.host || pagePath(from.pathname) !== pagePath(a.pathname)) return;
+      e.preventDefault();
+      window.history.back();
+    });
+  }
+
+  /* ================= Cada página ================= */
+  var views = document.querySelectorAll('.cs-view');
+  for (var v = 0; v < views.length; v++) prepare(views[v]);
+
+  function prepare(view) {
+    if (view.getAttribute('data-cs-view')) return;
+    view.setAttribute('data-cs-view', '1');
+    hideThemeTitle(view);
+    reveal(view);
+  }
+
+  /* En las páginas internas el título va dentro del diseño nuevo: se oculta el que pone el tema encima
+     (los estilos ya lo hacen; esto cubre a los navegadores que aún no entienden ":has"). */
+  function hideThemeTitle(view) {
+    if (!view.classList.contains('cs-page')) return;
+    var main = closest(view, 'main');
+    var title = main ? main.querySelector('.wp-block-post-title') : null;
+    if (title && !view.contains(title)) {
+      var box = title.parentNode;
+      (box && box !== main && box.children.length === 1 ? box : title).style.display = 'none';
+    }
+    var entry = closest(view, '.entry-content');
+    if (entry) entry.style.marginBlockStart = '0';
+  }
+
+  /* Aparición al hacer scroll: los elementos .cs-reveal suben y aparecen al entrar en pantalla */
+  function reveal(view) {
+    if (!('IntersectionObserver' in window) || reduce) return;
+    view.classList.add('cs-anim');
+    var items = Array.prototype.slice.call(view.querySelectorAll('.cs-reveal'));
+    /* los hermanos entran en cascada: cada uno espera un poco más que el anterior */
+    items.forEach(function (el) {
+      var order = 0;
+      var prev = el.previousElementSibling;
+      while (prev) {
+        if (prev.classList.contains('cs-reveal')) order++;
+        prev = prev.previousElementSibling;
+      }
+      if (order) el.style.setProperty('--d', (Math.min(order, 6) * 80) + 'ms');
+    });
+    var show = function (el) {
+      el.classList.add('is-in');
+      /* terminada la entrada se quitan las clases, para que no estorben a los efectos de cursor */
+      window.setTimeout(function () {
+        el.classList.remove('cs-reveal', 'is-in');
+        el.style.removeProperty('--d');
+      }, 1500);
+    };
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        /* espera solo lo que aún está más abajo; lo que ya quedó arriba se muestra de una vez */
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        observer.unobserve(entry.target);
+        show(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { observer.observe(el); });
+    /* respaldo: si algo impide observar, lo que esté en pantalla queda visible */
+    window.setTimeout(function () {
+      Array.prototype.slice.call(view.querySelectorAll('.cs-reveal:not(.is-in)')).forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight) { observer.unobserve(el); show(el); }
+      });
+    }, 1400);
+  }
+})();
+
 (function () {
   'use strict';
 
@@ -1825,9 +2005,8 @@ html[data-cs-theme="dark"] .cs{
   if (!root || root.getAttribute('data-cs-ready')) return;
   root.setAttribute('data-cs-ready', '1');
 
-  /* ================= Configuración ================= */
-  var SITE = window.ContuSeguro || {};
-  var WHATSAPP = String(SITE.whatsapp || '573015719459');
+  /* Reglas de teléfono y correo, y enlace de WhatsApp: las define comun.js para todas las páginas */
+  var KIT = window.ContuSeguroKit;
   var NL = String.fromCharCode(10);
 
   /* ================= Datos ================= */
@@ -2236,7 +2415,6 @@ html[data-cs-theme="dark"] .cs{
   }
 
   /* ---- Reglas de validación: devuelven el mensaje de error o '' ---- */
-  var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)*[.][A-Za-z]{2,}$/;
   function required(message) {
     return function (value) { return value ? '' : message; };
   }
@@ -2266,16 +2444,8 @@ html[data-cs-theme="dark"] .cs{
     mercanciaOtro: amount('Escribe el valor del inventario.'),
     piso: required('Elige una opción.'),
     nombre: function (value) { return fold(value).replace(/[^a-z]/g, '').length >= 3 ? '' : 'Escribe tu nombre completo.'; },
-    telefono: function (value) {
-      var d = digits(value);
-      if (!d) return 'Escribe tu número de contacto.';
-      if (d.length < 10) return 'El número debe tener 10 dígitos. Llevas ' + d.length + '.';
-      return /^(3[0-9]{9}|60[0-9]{8})$/.test(d) ? '' : 'Escribe un número colombiano válido. Ejemplo: 3001234567.';
-    },
-    correo: function (value) {
-      if (!value) return 'Escribe tu correo electrónico.';
-      return EMAIL.test(value) ? '' : 'Revisa el correo. Ejemplo: nombre@correo.com.';
-    }
+    telefono: KIT.phoneError,
+    correo: KIT.emailError
   };
   var CONTACT = ['nombre', 'telefono', 'correo'];
 
@@ -2545,9 +2715,7 @@ html[data-cs-theme="dark"] .cs{
     if (name === 'placa') {
       setIfChanged(input, input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6));
     } else if (name === 'telefono') {
-      var phone = digits(input.value);
-      if (phone.length > 10 && phone.indexOf('57') === 0) phone = phone.slice(2);
-      setIfChanged(input, phone.slice(0, 10));
+      setIfChanged(input, KIT.phone(input.value));
     } else if (name === 'cedula') {
       setIfChanged(input, digits(input.value).slice(0, 10));
     } else if (f.hasAttribute('data-money')) {
@@ -2631,9 +2799,6 @@ html[data-cs-theme="dark"] .cs{
     lines.push('Autorizo el tratamiento de mis datos personales (Ley 1581 de 2012).');
     return lines.join(NL);
   }
-  function whatsappUrl(message) {
-    return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message);
-  }
 
   sendLink.addEventListener('click', function (e) {
     var dataOk = validateAll(datosFields());
@@ -2642,7 +2807,7 @@ html[data-cs-theme="dark"] .cs{
     consentBox.classList.toggle('is-invalid', !consent.checked);
     if (!contactOk) { e.preventDefault(); setStatus('Revisa los campos marcados.'); return; }
     if (!consent.checked) { e.preventDefault(); setStatus('Para continuar, autoriza el tratamiento de tus datos.'); consent.focus(); return; }
-    var url = whatsappUrl(buildMessage());
+    var url = KIT.whatsappUrl(buildMessage());
     sendLink.setAttribute('href', url);
     reopenLink.setAttribute('href', url);
     window.setTimeout(function () { go('listo'); }, 350);
@@ -2668,67 +2833,30 @@ html[data-cs-theme="dark"] .cs{
   renderTipo();
   renderStepper();
 
-  /* ================= Aparición al hacer scroll ================= */
+  /* ================= Opiniones =================
+     Cada mensaje muestra "escribiendo…" y luego aparece, uno tras otro. Solo cuando la página tiene
+     animaciones (comun.js pone la clase cs-anim; no la pone si el visitante pidió reducir el movimiento). */
   var chat = document.getElementById('cs-chat');
-  if ('IntersectionObserver' in window && !reduce) {
-    root.classList.add('cs-anim');
-    var revealItems = all('.cs-reveal');
-    /* los hermanos entran en cascada: cada uno espera un poco más que el anterior */
-    revealItems.forEach(function (el) {
-      var order = 0;
-      var prev = el.previousElementSibling;
-      while (prev) {
-        if (prev.classList.contains('cs-reveal')) order++;
-        prev = prev.previousElementSibling;
-      }
-      if (order) el.style.setProperty('--d', (Math.min(order, 6) * 80) + 'ms');
-    });
-    var show = function (el) {
-      el.classList.add('is-in');
-      /* terminada la entrada se quitan las clases, para que no estorben a los efectos de cursor */
+  if (chat && root.classList.contains('cs-anim') && 'IntersectionObserver' in window) {
+    var rows = all('.cs-chat__row', chat);
+    var play = function (i) {
+      if (i >= rows.length) return;
+      rows[i].classList.add('is-typing');
       window.setTimeout(function () {
-        el.classList.remove('cs-reveal', 'is-in');
-        el.style.removeProperty('--d');
-      }, 1500);
+        rows[i].classList.remove('is-typing');
+        rows[i].classList.add('is-shown');
+        window.setTimeout(function () { play(i + 1); }, 380);
+      }, 850);
     };
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        /* espera solo lo que aún está más abajo; lo que ya quedó arriba se muestra de una vez */
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-        observer.unobserve(entry.target);
-        show(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    revealItems.forEach(function (el) { observer.observe(el); });
-    /* respaldo: si algo impide observar, lo que esté en pantalla queda visible */
-    window.setTimeout(function () {
-      all('.cs-reveal:not(.is-in)').forEach(function (el) {
-        if (el.getBoundingClientRect().top < window.innerHeight) { observer.unobserve(el); show(el); }
-      });
-    }, 1400);
-
-    /* Opiniones: cada mensaje muestra "escribiendo…" y luego aparece, uno tras otro */
-    if (chat) {
-      var rows = all('.cs-chat__row', chat);
-      var play = function (i) {
-        if (i >= rows.length) return;
-        rows[i].classList.add('is-typing');
-        window.setTimeout(function () {
-          rows[i].classList.remove('is-typing');
-          rows[i].classList.add('is-shown');
-          window.setTimeout(function () { play(i + 1); }, 380);
-        }, 850);
-      };
-      chat.classList.add('is-seq');
-      var chatObserver = new IntersectionObserver(function (entries) {
-        var entry = entries[0];
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-        chatObserver.disconnect();
-        if (entry.isIntersecting) play(0);
-        else rows.forEach(function (row) { row.classList.add('is-shown'); });
-      }, { threshold: 0.25 });
-      chatObserver.observe(chat);
-    }
+    chat.classList.add('is-seq');
+    var chatObserver = new IntersectionObserver(function (entries) {
+      var entry = entries[0];
+      if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+      chatObserver.disconnect();
+      if (entry.isIntersecting) play(0);
+      else rows.forEach(function (row) { row.classList.add('is-shown'); });
+    }, { threshold: 0.25 });
+    chatObserver.observe(chat);
   }
 })();
 </script>
@@ -2739,8 +2867,8 @@ html[data-cs-theme="dark"] .cs{
 <style>
 /* ContuSeguro · base compartida: variables, reinicio y piezas comunes.
    Todo vive bajo la clase .cs para no chocar con el tema de WordPress.
-   Este bloque se repite al inicio de cada fragmento (encabezado, inicio, pie), así que en la página
-   aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
+   Este bloque se repite al inicio de cada fragmento (encabezado, contenido de la página y pie), así que
+   en cada página aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
    su regla debe ser más específica, por ejemplo ".cs.cs-header .cs-header__cta"; con ".cs .algo" a secas
    la pisa la copia de este bloque que viene después.
    Colores: nunca van fijos en los componentes, siempre por variable, para que el modo oscuro los cambie. */
@@ -2786,9 +2914,11 @@ html[data-cs-theme="dark"] .cs{
   --cs-danger:#BF3320;
   --cs-danger-bg:#FDF3F1;
   --cs-danger-ring:rgba(191,51,32,.12);
-  --cs-ok:#0E8A5F;
+  --cs-ok:#0B7350;
   --cs-on-ok:#fff;
   --cs-ok-bg:#E5F5EE;
+  --cs-warn:#8A6200;
+  --cs-warn-bg:#FFF3CC;
   --cs-wa:#1DAA57;
   --cs-focus:#1289C9;
   --cs-ring:rgba(18,137,201,.16);
@@ -2874,6 +3004,8 @@ html[data-cs-theme="dark"] .cs{
   --cs-ok:#3DD6A0;
   --cs-on-ok:#06281C;
   --cs-ok-bg:rgba(61,214,160,.14);
+  --cs-warn:#FFD24A;
+  --cs-warn-bg:rgba(255,210,74,.14);
   --cs-wa:#3BD67B;
   --cs-focus:#5CC1F5;
   --cs-ring:rgba(92,193,245,.22);
@@ -3107,6 +3239,7 @@ html[data-cs-theme="dark"] .cs{
           <li><a href="/#seguros" data-cs-go="seguros">Nuestros seguros</a></li>
           <li><a href="/#asesoria" data-cs-go="asesoria">Asesoría 1 a 1</a></li>
           <li><a href="/certificado-upme/">Certificado UPME</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
         </ul>
       </div>
 
@@ -3118,15 +3251,25 @@ html[data-cs-theme="dark"] .cs{
 </footer>
 </div>
 <script>
-/* Solo en la vista previa: los enlaces a otras páginas abren el sitio publicado. */
-document.addEventListener('click', function (e) {
-  var a = e.target.closest ? e.target.closest('a[href^="/"]') : null;
-  if (!a || e.defaultPrevented) return;
-  e.preventDefault();
-  var path = a.getAttribute('href');
-  if (path === '/') window.scrollTo({ top: 0, behavior: 'smooth' });
-  else window.open('https://contuseguro.com' + path, '_blank', 'noopener');
-});
+/* Solo en la vista previa: los enlaces del sitio ("/", "/contacto/"...) se llevan a las páginas de esta
+   demostración; cualquier otro abre el sitio publicado. */
+(function () {
+  var up = '';
+  var local = window.location.protocol === 'file:';
+  var pages = { '/': '', '/certificado-upme/': 'certificado-upme/', '/contacto/': 'contacto/' };
+  var links = document.querySelectorAll('a[href^="/"]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var parts = /^([^?#]*)(.*)$/.exec(a.getAttribute('href'));
+    if (Object.prototype.hasOwnProperty.call(pages, parts[1])) {
+      a.setAttribute('href', (up + pages[parts[1]] + (local ? 'index.html' : '') || './') + parts[2]);
+    } else {
+      a.setAttribute('href', 'https://contuseguro.com' + parts[1] + parts[2]);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    }
+  }
+})();
 </script>
 </body>
 </html>

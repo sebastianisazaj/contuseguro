@@ -1,7 +1,7 @@
 /* ContuSeguro · base compartida: variables, reinicio y piezas comunes.
    Todo vive bajo la clase .cs para no chocar con el tema de WordPress.
-   Este bloque se repite al inicio de cada fragmento (encabezado, inicio, pie), así que en la página
-   aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
+   Este bloque se repite al inicio de cada fragmento (encabezado, contenido de la página y pie), así que
+   en cada página aparece tres veces. Si un fragmento necesita cambiar una pieza de aquí (.cs-btn, .cs-glass, .cs-logo),
    su regla debe ser más específica, por ejemplo ".cs.cs-header .cs-header__cta"; con ".cs .algo" a secas
    la pisa la copia de este bloque que viene después.
    Colores: nunca van fijos en los componentes, siempre por variable, para que el modo oscuro los cambie. */
@@ -47,9 +47,11 @@
   --cs-danger:#BF3320;
   --cs-danger-bg:#FDF3F1;
   --cs-danger-ring:rgba(191,51,32,.12);
-  --cs-ok:#0E8A5F;
+  --cs-ok:#0B7350;
   --cs-on-ok:#fff;
   --cs-ok-bg:#E5F5EE;
+  --cs-warn:#8A6200;
+  --cs-warn-bg:#FFF3CC;
   --cs-wa:#1DAA57;
   --cs-focus:#1289C9;
   --cs-ring:rgba(18,137,201,.16);
@@ -135,6 +137,8 @@ html[data-cs-theme="dark"] .cs{
   --cs-ok:#3DD6A0;
   --cs-on-ok:#06281C;
   --cs-ok-bg:rgba(61,214,160,.14);
+  --cs-warn:#FFD24A;
+  --cs-warn-bg:rgba(255,210,74,.14);
   --cs-wa:#3BD67B;
   --cs-focus:#5CC1F5;
   --cs-ring:rgba(92,193,245,.22);

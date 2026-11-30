@@ -59,6 +59,7 @@
   /* ---- Modo claro / oscuro ----
      El guion inicial solo pone data-cs-theme en las páginas que tienen modo oscuro. */
   var themeButtons = header.querySelectorAll('[data-cs-theme-toggle]');
+  var themed = root.hasAttribute('data-cs-theme');
   function isDark() {
     return root.getAttribute('data-cs-theme') === 'dark';
   }
@@ -71,6 +72,7 @@
     }
   }
   function setTheme(dark, origin, remember) {
+    if (!themed) return;
     var applied = false;
     function apply() {
       if (applied) return;
@@ -104,7 +106,7 @@
       );
     }).catch(function () { /* transición omitida: el modo ya quedó aplicado */ });
   }
-  if (!root.hasAttribute('data-cs-theme')) {
+  if (!themed) {
     header.classList.add('cs-no-theme');
   } else {
     paintThemeButtons();
@@ -157,12 +159,33 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---- Al terminar de cargar: agenda, año del pie y sección activa en la navegación ---- */
+  /* ---- Al terminar de cargar: tema, agenda, año del pie, página y sección activas en la navegación ---- */
+  function pagePath(pathname) {
+    var path = String(pathname || '').replace(/index[.]html$/, '');
+    return path.charAt(path.length - 1) === '/' ? path : path + '/';
+  }
   function ready() {
+    /* Una página que sigue con su contenido anterior se queda en modo claro aunque esté en la lista
+       de páginas con modo oscuro: ese contenido no está preparado para el fondo oscuro. */
+    if (themed && !document.querySelector('.cs-view, .cs-home')) {
+      themed = false;
+      root.removeAttribute('data-cs-theme');
+      header.classList.add('cs-no-theme');
+    }
+
     var links = document.querySelectorAll('a[data-cs-agenda]');
     for (var i = 0; i < links.length; i++) applyAgenda(links[i]);
     var years = document.querySelectorAll('[data-cs-year]');
     for (var j = 0; j < years.length; j++) years[j].textContent = String(new Date().getFullYear());
+
+    /* Marca en la barra y en el menú la página en la que se está (Certificado UPME, Contacto) */
+    var here = pagePath(window.location.pathname);
+    var pageLinks = header.querySelectorAll('a[href]');
+    for (var p = 0; p < pageLinks.length; p++) {
+      var pageLink = pageLinks[p];
+      if (pageLink.host !== window.location.host || pageLink.hash || pageLink.classList.contains('cs-logo')) continue;
+      if (pagePath(pageLink.pathname) === here) pageLink.setAttribute('aria-current', 'page');
+    }
 
     var navLinks = header.querySelectorAll('.cs-nav a[data-cs-go]');
     if (!('IntersectionObserver' in window) || !navLinks.length) return;

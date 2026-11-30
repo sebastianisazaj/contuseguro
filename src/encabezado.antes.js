@@ -5,12 +5,14 @@
    tema:      'auto' sigue el modo del teléfono o computador del visitante;
               'claro' u 'oscuro' fijan cómo se ve la primera vez.
               El visitante siempre puede cambiarlo con el botón del sol y la luna.
-   paginasConTema: clases del <body> donde existe el modo oscuro ('home' es la página de inicio). */
+   paginasConTema: clases del <body> de las páginas que tienen modo oscuro: 'home' es la de inicio,
+              'page-id-32' la de Certificado UPME y 'page-id-17' la de Contacto. Si una de ellas
+              sigue con su contenido anterior, se queda en modo claro aunque esté en la lista. */
 window.ContuSeguro = {
   whatsapp: '573015719459',
   agenda: '',
   tema: 'auto',
-  paginasConTema: ['home']
+  paginasConTema: ['home', 'page-id-32', 'page-id-17']
 };
 
 /* Decide el modo antes de pintar la página, para que no parpadee. */

@@ -5,9 +5,8 @@
   if (!root || root.getAttribute('data-cs-ready')) return;
   root.setAttribute('data-cs-ready', '1');
 
-  /* ================= Configuración ================= */
-  var SITE = window.ContuSeguro || {};
-  var WHATSAPP = String(SITE.whatsapp || '573015719459');
+  /* Reglas de teléfono y correo, y enlace de WhatsApp: las define comun.js para todas las páginas */
+  var KIT = window.ContuSeguroKit;
   var NL = String.fromCharCode(10);
 
   /* ================= Datos ================= */
@@ -416,7 +415,6 @@
   }
 
   /* ---- Reglas de validación: devuelven el mensaje de error o '' ---- */
-  var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)*[.][A-Za-z]{2,}$/;
   function required(message) {
     return function (value) { return value ? '' : message; };
   }
@@ -446,16 +444,8 @@
     mercanciaOtro: amount('Escribe el valor del inventario.'),
     piso: required('Elige una opción.'),
     nombre: function (value) { return fold(value).replace(/[^a-z]/g, '').length >= 3 ? '' : 'Escribe tu nombre completo.'; },
-    telefono: function (value) {
-      var d = digits(value);
-      if (!d) return 'Escribe tu número de contacto.';
-      if (d.length < 10) return 'El número debe tener 10 dígitos. Llevas ' + d.length + '.';
-      return /^(3[0-9]{9}|60[0-9]{8})$/.test(d) ? '' : 'Escribe un número colombiano válido. Ejemplo: 3001234567.';
-    },
-    correo: function (value) {
-      if (!value) return 'Escribe tu correo electrónico.';
-      return EMAIL.test(value) ? '' : 'Revisa el correo. Ejemplo: nombre@correo.com.';
-    }
+    telefono: KIT.phoneError,
+    correo: KIT.emailError
   };
   var CONTACT = ['nombre', 'telefono', 'correo'];
 
@@ -725,9 +715,7 @@
     if (name === 'placa') {
       setIfChanged(input, input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6));
     } else if (name === 'telefono') {
-      var phone = digits(input.value);
-      if (phone.length > 10 && phone.indexOf('57') === 0) phone = phone.slice(2);
-      setIfChanged(input, phone.slice(0, 10));
+      setIfChanged(input, KIT.phone(input.value));
     } else if (name === 'cedula') {
       setIfChanged(input, digits(input.value).slice(0, 10));
     } else if (f.hasAttribute('data-money')) {
@@ -811,9 +799,6 @@
     lines.push('Autorizo el tratamiento de mis datos personales (Ley 1581 de 2012).');
     return lines.join(NL);
   }
-  function whatsappUrl(message) {
-    return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message);
-  }
 
   sendLink.addEventListener('click', function (e) {
     var dataOk = validateAll(datosFields());
@@ -822,7 +807,7 @@
     consentBox.classList.toggle('is-invalid', !consent.checked);
     if (!contactOk) { e.preventDefault(); setStatus('Revisa los campos marcados.'); return; }
     if (!consent.checked) { e.preventDefault(); setStatus('Para continuar, autoriza el tratamiento de tus datos.'); consent.focus(); return; }
-    var url = whatsappUrl(buildMessage());
+    var url = KIT.whatsappUrl(buildMessage());
     sendLink.setAttribute('href', url);
     reopenLink.setAttribute('href', url);
     window.setTimeout(function () { go('listo'); }, 350);
@@ -848,66 +833,29 @@
   renderTipo();
   renderStepper();
 
-  /* ================= Aparición al hacer scroll ================= */
+  /* ================= Opiniones =================
+     Cada mensaje muestra "escribiendo…" y luego aparece, uno tras otro. Solo cuando la página tiene
+     animaciones (comun.js pone la clase cs-anim; no la pone si el visitante pidió reducir el movimiento). */
   var chat = document.getElementById('cs-chat');
-  if ('IntersectionObserver' in window && !reduce) {
-    root.classList.add('cs-anim');
-    var revealItems = all('.cs-reveal');
-    /* los hermanos entran en cascada: cada uno espera un poco más que el anterior */
-    revealItems.forEach(function (el) {
-      var order = 0;
-      var prev = el.previousElementSibling;
-      while (prev) {
-        if (prev.classList.contains('cs-reveal')) order++;
-        prev = prev.previousElementSibling;
-      }
-      if (order) el.style.setProperty('--d', (Math.min(order, 6) * 80) + 'ms');
-    });
-    var show = function (el) {
-      el.classList.add('is-in');
-      /* terminada la entrada se quitan las clases, para que no estorben a los efectos de cursor */
+  if (chat && root.classList.contains('cs-anim') && 'IntersectionObserver' in window) {
+    var rows = all('.cs-chat__row', chat);
+    var play = function (i) {
+      if (i >= rows.length) return;
+      rows[i].classList.add('is-typing');
       window.setTimeout(function () {
-        el.classList.remove('cs-reveal', 'is-in');
-        el.style.removeProperty('--d');
-      }, 1500);
+        rows[i].classList.remove('is-typing');
+        rows[i].classList.add('is-shown');
+        window.setTimeout(function () { play(i + 1); }, 380);
+      }, 850);
     };
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        /* espera solo lo que aún está más abajo; lo que ya quedó arriba se muestra de una vez */
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-        observer.unobserve(entry.target);
-        show(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    revealItems.forEach(function (el) { observer.observe(el); });
-    /* respaldo: si algo impide observar, lo que esté en pantalla queda visible */
-    window.setTimeout(function () {
-      all('.cs-reveal:not(.is-in)').forEach(function (el) {
-        if (el.getBoundingClientRect().top < window.innerHeight) { observer.unobserve(el); show(el); }
-      });
-    }, 1400);
-
-    /* Opiniones: cada mensaje muestra "escribiendo…" y luego aparece, uno tras otro */
-    if (chat) {
-      var rows = all('.cs-chat__row', chat);
-      var play = function (i) {
-        if (i >= rows.length) return;
-        rows[i].classList.add('is-typing');
-        window.setTimeout(function () {
-          rows[i].classList.remove('is-typing');
-          rows[i].classList.add('is-shown');
-          window.setTimeout(function () { play(i + 1); }, 380);
-        }, 850);
-      };
-      chat.classList.add('is-seq');
-      var chatObserver = new IntersectionObserver(function (entries) {
-        var entry = entries[0];
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-        chatObserver.disconnect();
-        if (entry.isIntersecting) play(0);
-        else rows.forEach(function (row) { row.classList.add('is-shown'); });
-      }, { threshold: 0.25 });
-      chatObserver.observe(chat);
-    }
+    chat.classList.add('is-seq');
+    var chatObserver = new IntersectionObserver(function (entries) {
+      var entry = entries[0];
+      if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+      chatObserver.disconnect();
+      if (entry.isIntersecting) play(0);
+      else rows.forEach(function (row) { row.classList.add('is-shown'); });
+    }, { threshold: 0.25 });
+    chatObserver.observe(chat);
   }
 })();

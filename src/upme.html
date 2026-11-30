@@ -1,0 +1,162 @@
+<div class="cs cs-view cs-page alignfull" id="cs-upme">
+{{sprite}}
+
+  <!-- ================= Título y solicitud ================= -->
+  <section class="cs-phero" aria-labelledby="cs-upme-title">
+    <div class="cs-wrap">
+      <a class="cs-back cs-glass cs-enter" href="/" data-cs-volver style="--i:0"><span class="cs-back__ico">{{i:arrow-left}}</span>Volver al inicio</a>
+
+      <div class="cs-phero__grid">
+        <div class="cs-phero__copy">
+          <p class="cs-eyebrow cs-glass cs-enter" style="--i:1">{{i:certificate}}Vehículos eléctricos e híbridos</p>
+          <h1 class="cs-enter" id="cs-upme-title" style="--i:2">Certificado <span class="cs-hl">UPME</span></h1>
+          <p class="cs-lead cs-enter" style="--i:3">Revisa de forma sencilla qué tipo de vehículo puede aplicar, cuál requiere validación y qué casos no corresponden a este trámite.</p>
+          <ul class="cs-legend cs-enter" style="--i:5" aria-label="Cómo leer cada caso">
+            <li><span class="cs-tag cs-tag--ok">{{i:circle-check}}Aplica</span>Tiene la mayor probabilidad de cumplir los criterios.</li>
+            <li><span class="cs-tag cs-tag--warn">{{i:search}}Verificar</span>Hay que validarlo con la información técnica.</li>
+            <li><span class="cs-tag cs-tag--no">{{i:circle-x}}No aplica</span>En principio, no corresponde a este trámite.</li>
+          </ul>
+          <a class="cs-link cs-phero__more cs-enter" href="#tipos" data-cs-go="tipos" style="--i:6">Ver los tipos de vehículo{{i:chevron-down}}</a>
+        </div>
+
+        <form class="cs-form cs-enter cs-enter--zoom" id="solicitud" novalidate style="--i:4">
+          <div class="cs-form__panels" id="cs-upme-panels">
+
+            <div class="cs-form__panel" data-panel="form">
+              <h2 class="cs-form__title">Solicita orientación para tu vehículo</h2>
+              <p class="cs-form__hint">Cuéntanos qué vehículo tienes y te respondemos por WhatsApp.</p>
+
+              <div class="cs-stack">
+                <div class="cs-field" data-field="tipo" role="radiogroup" aria-labelledby="cs-u-l-tipo" aria-describedby="cs-u-m-tipo">
+                  <span class="cs-label" id="cs-u-l-tipo">¿Qué tipo de vehículo tienes?</span>
+                  <div class="cs-tiles cs-tiles--4">
+                    <label class="cs-tile"><input type="radio" name="cs-upme-tipo" value="Eléctrico"><span class="cs-tile__box">{{i:bolt}}<span>Eléctrico</span></span></label>
+                    <label class="cs-tile"><input type="radio" name="cs-upme-tipo" value="Híbrido enchufable"><span class="cs-tile__box">{{i:plug}}<span>Híbrido enchufable</span></span></label>
+                    <label class="cs-tile"><input type="radio" name="cs-upme-tipo" value="Híbrido convencional"><span class="cs-tile__box">{{i:leaf}}<span>Híbrido convencional</span></span></label>
+                    <label class="cs-tile"><input type="radio" name="cs-upme-tipo" value="Otro"><span class="cs-tile__box">{{i:car}}<span>Otro</span></span></label>
+                  </div>
+                  <div class="cs-hint" id="cs-upme-hint" role="status" hidden>
+                    <span class="cs-tag" id="cs-upme-tag"><svg class="cs-i cs-i--circle-check" id="cs-upme-tag-svg" aria-hidden="true" focusable="false"><use id="cs-upme-tag-icon" href="#cs-i-circle-check"></use></svg><span id="cs-upme-tag-text">Aplica</span></span>
+                    <span id="cs-upme-hint-text"></span>
+                  </div>
+                  <p class="cs-msg" id="cs-u-m-tipo"></p>
+                </div>
+
+                <div class="cs-field" data-field="vehiculo">
+                  <label class="cs-label" for="cs-u-vehiculo">Marca, modelo y año del vehículo</label>
+                  <input class="cs-input" id="cs-u-vehiculo" type="text" autocomplete="off" maxlength="80" placeholder="Ejemplo: Renault Kwid E-Tech 2024" aria-describedby="cs-u-m-vehiculo">
+                  <p class="cs-msg" id="cs-u-m-vehiculo"></p>
+                </div>
+
+                <div class="cs-fields">
+                  <div class="cs-field" data-field="telefono" data-digits>
+                    <label class="cs-label" for="cs-u-telefono">Número de contacto</label>
+                    <div class="cs-control cs-control--pre cs-control--ok">
+                      <span class="cs-control__pre" aria-hidden="true">+57</span>
+                      <input class="cs-input" id="cs-u-telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="3000000000" aria-describedby="cs-u-h-telefono cs-u-m-telefono">
+                      <span class="cs-control__ok" aria-hidden="true">{{i:check}}</span>
+                    </div>
+                    <p class="cs-help" id="cs-u-h-telefono">Solo números, 10 dígitos.</p>
+                    <p class="cs-msg" id="cs-u-m-telefono"></p>
+                  </div>
+                  <div class="cs-field" data-field="correo">
+                    <label class="cs-label" for="cs-u-correo">Correo electrónico</label>
+                    <div class="cs-control cs-control--ok">
+                      <input class="cs-input" id="cs-u-correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nombre@correo.com" aria-describedby="cs-u-m-correo">
+                      <span class="cs-control__ok" aria-hidden="true">{{i:check}}</span>
+                    </div>
+                    <p class="cs-msg" id="cs-u-m-correo"></p>
+                  </div>
+                </div>
+              </div>
+
+              <label class="cs-check" id="cs-u-consent-box">
+                <input type="checkbox" id="cs-u-consent">
+                <span class="cs-check__box">{{i:check}}</span>
+                <span class="cs-check__text">Autorizo el tratamiento de mis datos personales en Colombia, conforme a la Ley 1581 de 2012 y el Decreto 1074 de 2015, para recibir orientación sobre este trámite.</span>
+              </label>
+
+              <div class="cs-actions">
+                <a class="cs-btn cs-btn--primary" id="cs-upme-send" href="https://wa.me/573015719459" target="_blank" rel="noopener">{{i:whatsapp}}Enviar por WhatsApp</a>
+              </div>
+              <p class="cs-note">{{i:lock}}Se abre WhatsApp con tu solicitud ya escrita. Solo tienes que enviarla.</p>
+            </div>
+
+            <div class="cs-form__panel cs-done" data-panel="listo" hidden>
+              <span class="cs-done__icon">{{i:circle-check}}</span>
+              <h2 class="cs-form__title" id="cs-upme-done-title" tabindex="-1">Tu solicitud está lista</h2>
+              <p>Abrimos WhatsApp con tus datos. Envía el mensaje y te orientamos con el trámite.</p>
+              <div class="cs-actions">
+                <a class="cs-btn cs-btn--primary" id="cs-upme-reopen" href="https://wa.me/573015719459" target="_blank" rel="noopener">{{i:whatsapp}}Abrir WhatsApp de nuevo</a>
+                <button type="button" class="cs-btn cs-btn--ghost" data-cs-restart>Enviar otra solicitud</button>
+              </div>
+            </div>
+
+          </div>
+
+          <p class="cs-status" id="cs-upme-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Tipos de vehículo ================= -->
+  <section class="cs-section" id="tipos" aria-labelledby="cs-upme-tipos-title">
+    <div class="cs-wrap">
+      <div class="cs-head cs-reveal">
+        <span class="cs-kicker">{{i:search}}Guía rápida</span>
+        <h2 id="cs-upme-tipos-title">¿Tu vehículo puede aplicar?</h2>
+        <p>Ubica el tuyo y revisa qué esperar antes de iniciar el trámite.</p>
+      </div>
+
+      <ul class="cs-vcards">
+        <li class="cs-reveal">
+          <article class="cs-vcard cs-hov">
+            <div class="cs-vcard__top"><span class="cs-itile">{{i:bolt}}</span><span class="cs-tag cs-tag--ok">{{i:circle-check}}Aplica</span></div>
+            <h3>Vehículo eléctrico <span>EV / BEV</span></h3>
+            <p>Funciona exclusivamente con energía eléctrica almacenada en baterías y no utiliza un motor de combustión. Es el escenario con mayor probabilidad de cumplir los criterios.</p>
+            <a class="cs-vcard__go" href="#solicitud" data-cs-upme="Eléctrico">Solicitar orientación{{i:arrow-right}}</a>
+          </article>
+        </li>
+        <li class="cs-reveal">
+          <article class="cs-vcard cs-hov">
+            <div class="cs-vcard__top"><span class="cs-itile">{{i:plug}}</span><span class="cs-tag cs-tag--warn">{{i:search}}Verificar</span></div>
+            <h3>Híbrido enchufable <span>PHEV</span></h3>
+            <p>Combina una batería recargable desde la red con un motor de combustión. La elegibilidad debe revisarse con la información técnica y los listados vigentes.</p>
+            <a class="cs-vcard__go" href="#solicitud" data-cs-upme="Híbrido enchufable">Solicitar orientación{{i:arrow-right}}</a>
+          </article>
+        </li>
+        <li class="cs-reveal">
+          <article class="cs-vcard cs-hov">
+            <div class="cs-vcard__top"><span class="cs-itile">{{i:leaf}}</span><span class="cs-tag cs-tag--warn">{{i:search}}Verificar</span></div>
+            <h3>Híbrido convencional <span>HEV</span></h3>
+            <p>Integra motor eléctrico y motor de combustión, con recarga principalmente regenerativa. Requiere validar que cumpla las condiciones técnicas aplicables.</p>
+            <a class="cs-vcard__go" href="#solicitud" data-cs-upme="Híbrido convencional">Solicitar orientación{{i:arrow-right}}</a>
+          </article>
+        </li>
+        <li class="cs-reveal">
+          <article class="cs-vcard cs-hov">
+            <div class="cs-vcard__top"><span class="cs-itile">{{i:battery}}</span><span class="cs-tag cs-tag--no">{{i:circle-x}}No aplica</span></div>
+            <h3>Híbrido ligero <span>MHEV</span></h3>
+            <p>Cuenta con asistencia eléctrica limitada y no funciona como un vehículo eléctrico enchufable. En principio, no corresponde a este trámite.</p>
+            <a class="cs-vcard__go" href="#solicitud" data-cs-upme="Otro">Consultar mi caso{{i:arrow-right}}</a>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= Cierre ================= -->
+  <section class="cs-section cs-section--flush" aria-labelledby="cs-upme-cta-title">
+    <div class="cs-wrap">
+      <div class="cs-cta cs-reveal" data-reveal="zoom">
+        <div>
+          <h2 id="cs-upme-cta-title">¿Prefieres revisarlo con un asesor?</h2>
+          <p>Agenda una asesoría y resolvemos tus dudas sobre el trámite.</p>
+        </div>
+        <a class="cs-btn cs-btn--primary cs-btn--lg" href="https://wa.me/573015719459?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa%20sobre%20el%20tr%C3%A1mite%20ante%20la%20UPME." data-cs-agenda target="_blank" rel="noopener">{{i:calendar}}Agenda una asesoría</a>
+      </div>
+    </div>
+  </section>
+
+</div>

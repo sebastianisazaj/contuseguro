@@ -1,0 +1,89 @@
+/* ContuSeguro · piezas que comparten la página de inicio y las páginas internas.
+   Va después de base.css en cada una de esas páginas. */
+
+/* ---------- Vista de página ---------- */
+.cs.cs-view{position:relative;isolation:isolate;width:auto;max-width:none;margin-block-start:calc(var(--cs-header-h,0px)*-1);padding-top:var(--cs-header-h,0px);overflow-x:clip;background-color:var(--cs-page);background-image:linear-gradient(180deg,var(--cs-sky-top) 0,transparent min(1100px,130vh));background-repeat:no-repeat}
+.cs.cs-view > .cs-section:last-child{padding-bottom:clamp(28px,3.4vw,44px)}
+
+/* Brillos de fondo: dos manchas grandes que se desvanecen solas hasta transparente (no hay recortes
+   ni líneas donde terminan) y se desplazan muy despacio. Viven detrás de todo el contenido. */
+.cs.cs-view::before,.cs.cs-view::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.cs.cs-view::before{top:-260px;right:-16vw;width:clamp(440px,74vw,1240px);height:clamp(440px,60vw,920px);background:radial-gradient(closest-side,var(--cs-glow-a),transparent);animation:cs-drift-a 24s ease-in-out infinite alternate}
+.cs.cs-view::after{top:clamp(240px,30vw,440px);left:-24vw;width:clamp(400px,62vw,1000px);height:clamp(400px,54vw,860px);background:radial-gradient(closest-side,var(--cs-glow-b),transparent);animation:cs-drift-b 30s ease-in-out infinite alternate}
+@keyframes cs-drift-a{to{transform:translate(-6vw,40px) scale(1.08)}}
+@keyframes cs-drift-b{to{transform:translate(7vw,-30px) scale(1.1)}}
+
+/* ---------- Piezas comunes de la página ---------- */
+.cs .cs-section{padding:clamp(40px,6vw,84px) 0;scroll-margin-top:calc(var(--cs-header-h,76px) - 8px)}
+.cs .cs-section--flush{padding-top:0}
+.cs .cs-head{max-width:720px;margin:0 auto clamp(24px,4vw,44px);text-align:center}
+.cs .cs-head h2{font-size:clamp(28px,16px + 2.2vw,52px);letter-spacing:-.03em}
+.cs .cs-head p{margin-top:12px;font-size:clamp(16px,15px + .3vw,19px);color:var(--cs-muted)}
+.cs .cs-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:7px 14px 7px 11px;border-radius:999px;background:var(--cs-surface-3);color:var(--cs-accent);font-size:13.5px;font-weight:700;line-height:1.2}
+.cs .cs-kicker .cs-i{width:17px;height:17px}
+.cs .cs-kicker--dark{background:rgba(255,255,255,.14);color:#fff}
+.cs .cs-itile{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;flex:none;background:var(--cs-surface-3);color:var(--cs-accent);transition:background-color var(--cs-t2) ease,color var(--cs-t2) ease,transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-itile .cs-i{width:26px;height:26px;stroke-width:1.6}
+.cs .cs-itile--sm{width:42px;height:42px;border-radius:14px}
+.cs .cs-itile--sm .cs-i{width:22px;height:22px;stroke-width:1.7}
+.cs .cs-link{padding:8px 10px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--cs-accent);text-decoration:underline;text-decoration-color:var(--cs-line-3);text-underline-offset:3px;transition:text-decoration-color var(--cs-t1) ease,background-color var(--cs-t1) ease}
+.cs .cs-link:hover{text-decoration-color:currentColor;background:var(--cs-hover)}
+
+/* ---------- Aparición al hacer scroll (solo si hay JavaScript) ----------
+   comun.js pone el retraso --d para que los elementos de una misma fila entren en cascada
+   y quita estas clases al terminar, para no estorbar a los efectos de cursor. */
+.cs.cs-anim .cs-reveal{opacity:0;transform:translateY(26px);transition:opacity var(--cs-t3) var(--cs-ease),transform var(--cs-t3) var(--cs-ease);transition-delay:var(--d,0ms)}
+.cs.cs-anim .cs-reveal[data-reveal="zoom"]{transform:translateY(18px) scale(.96)}
+.cs.cs-anim .cs-reveal.is-in{opacity:1;transform:none}
+
+/* ---------- Entrada al cargar ----------
+   Cada pieza sube y aparece un poco después de la anterior (--i es su turno). */
+.cs .cs-enter{animation:cs-enter .8s var(--cs-ease) backwards;animation-delay:calc(var(--i,0)*85ms + 80ms)}
+.cs .cs-enter--zoom{animation-name:cs-enter-zoom;animation-duration:1s}
+@keyframes cs-enter-zoom{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+.cs .cs-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 14px 7px 10px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.25;color:var(--cs-heading)}
+.cs .cs-eyebrow .cs-i{width:18px;height:18px;color:var(--cs-accent)}
+@media (max-width:400px){.cs .cs-eyebrow{gap:6px;padding:6px 12px 6px 9px;font-size:12.5px}}
+/* Frase resaltada de un titular: el marcador se traza al cargar. En el inicio cambia con el tipo de
+   seguro (.is-swap): el texto sube y el marcador se vuelve a trazar. */
+.cs .cs-hl{display:inline-block;color:var(--cs-accent);background:linear-gradient(var(--cs-mark),var(--cs-mark)) no-repeat 0 var(--cs-mark-y)/100% var(--cs-mark-h);animation:cs-mark .8s var(--cs-ease) 1.05s backwards}
+.cs .cs-hl.is-swap{animation:cs-swap .5s var(--cs-ease),cs-mark .7s var(--cs-ease) .12s backwards}
+@keyframes cs-mark{from{background-size:0% var(--cs-mark-h)}to{background-size:100% var(--cs-mark-h)}}
+@keyframes cs-swap{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+.cs .cs-lead{margin-top:16px;max-width:31em;font-size:clamp(16.5px,15px + .45vw,20px);line-height:1.5;color:var(--cs-muted)}
+
+/* ---------- Asesoría 1 a 1 ---------- */
+.cs .cs-advice{--cs-focus:#F6C231;position:relative;overflow:hidden;display:grid;gap:28px;align-items:center;padding:clamp(28px,5vw,60px) clamp(20px,4vw,56px);border-radius:clamp(28px,4vw,44px);border:1px solid var(--cs-panel-line);color:#fff;background:radial-gradient(720px 380px at 94% -5%,rgba(18,165,207,.6),transparent 65%),radial-gradient(520px 320px at -5% 105%,rgba(18,165,207,.22),transparent 60%),linear-gradient(150deg,var(--cs-panel-1) 0%,var(--cs-panel-2) 70%)}
+.cs .cs-advice > *{min-width:0}
+.cs .cs-advice h2{font-size:clamp(27px,18px + 2.2vw,44px);letter-spacing:-.03em;color:#fff}
+.cs .cs-advice > div > p:not(.cs-kicker){margin-top:12px;max-width:30em;font-size:17px;color:rgba(255,255,255,.82)}
+.cs .cs-advice__opts{display:grid;gap:12px}
+.cs .cs-opt{display:flex;align-items:center;gap:14px;padding:14px;border-radius:24px;color:#fff;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:background-color var(--cs-t2) ease,transform .35s var(--cs-ease),border-color var(--cs-t2) ease,box-shadow .35s ease}
+.cs .cs-opt:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 22px 36px -22px rgba(0,0,0,.6)}
+.cs .cs-opt:active{transform:scale(.98)}
+.cs .cs-opt__icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.14);color:#F6C231;transition:transform var(--cs-t2) var(--cs-spring),background-color var(--cs-t2) ease}
+.cs .cs-opt__icon .cs-i{width:26px;height:26px;stroke-width:1.6}
+.cs .cs-opt:hover .cs-opt__icon{background:rgba(255,255,255,.24);transform:scale(1.08) rotate(-5deg)}
+.cs .cs-opt__txt{flex:1;min-width:0}
+.cs .cs-opt__txt strong{display:block;font-size:17px;line-height:1.25}
+.cs .cs-opt__txt span{display:block;margin-top:2px;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.78)}
+.cs .cs-opt__go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:#F6C231;color:#0A2A4A;transition:transform var(--cs-t2) var(--cs-spring)}
+.cs .cs-opt__go .cs-i{width:19px;height:19px}
+.cs .cs-opt:hover .cs-opt__go{transform:translateX(4px) scale(1.06)}
+@media (min-width:900px){.cs .cs-advice{grid-template-columns:1.05fr .95fr;gap:48px}}
+
+/* ---------- Cierre ---------- */
+.cs .cs-cta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(26px,4vw,46px) clamp(22px,4vw,54px);border-radius:clamp(26px,3.6vw,40px);color:#fff;background:linear-gradient(110deg,#0B5E9C 0%,#0D79B0 55%,#0F8FBD 100%)}
+.cs .cs-cta::before{content:"";position:absolute;right:-18%;top:-70%;width:76%;height:240%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent);pointer-events:none;animation:cs-drift-b 12s ease-in-out infinite alternate}
+.cs .cs-cta > *{position:relative}
+.cs .cs-cta h2{font-size:clamp(26px,18px + 2vw,42px);letter-spacing:-.03em;color:#fff}
+.cs .cs-cta p{margin-top:6px;font-size:17px;color:rgba(255,255,255,.9)}
+@media (min-width:760px){.cs .cs-cta{flex-direction:row;align-items:center;justify-content:space-between}}
+
+/* ---------- Teléfonos muy angostos ---------- */
+@media (max-width:379px){
+  .cs .cs-opt{gap:10px;padding:12px}
+  .cs .cs-opt__icon{width:44px;height:44px;border-radius:14px}
+  .cs .cs-opt__go{width:32px;height:32px}
+  .cs .cs-opt__txt strong{font-size:16px}
+}
